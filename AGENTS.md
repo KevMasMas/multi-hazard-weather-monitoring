@@ -36,7 +36,7 @@ Professor-issued project and workshop documents outrank repository notes. Record
 - Preserve source provenance, UTC timestamps, WGS84 coordinates, severity units, raw identifiers, and content hashes.
 - Design historical and incremental paths for idempotency and failure recovery. Advance a watermark only after a successful commit.
 - Quarantine invalid records with reasons; do not silently drop them in production paths.
-- The dashboard must ultimately read from the database or analytical views, not directly from live APIs.
+- The final-project monitoring interface must read from the database or analytical views, never live APIs. For Workshop 4, the user-selected guide path is two independent Dash apps reading verified Gold Parquet only (8050/8051). Keep that scoped requirement and the unresolved final database-read obligation explicit; Gold provenance is not equivalent to direct database reads. See the active W4 plan and 2026-11-27 requirement review.
 
 ## Git workflow
 

@@ -1,0 +1,59 @@
+{
+  "verified_at_utc": "2026-11-27T23:45:45.312Z",
+  "desktop": {
+    "governance": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1905,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "width": 1920
+    },
+    "storytelling": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1905,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "width": 1920
+    }
+  },
+  "narrow_storytelling": {
+    "chartHeights": [
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "clientWidth": 375,
+    "height": 844,
+    "scrollWidth": 375,
+    "width": 390
+  },
+  "interactions": {
+    "governanceRefresh": true,
+    "zeroIqrMessage": "Review rate unavailable: no matching population or zero/missing scale",
+    "noTextMessage": "No narrative coverage for this selection",
+    "storytellingRefresh": true
+  },
+  "console_errors": {
+    "governance": [],
+    "storytelling": []
+  },
+  "full_page_images_visually_reviewed": true,
+  "weather_api_requests": 0,
+  "notes": "Actual saved Gold; no Airflow execution or live weather claim. Narrow widths checked after Plotly resize completed."
+}

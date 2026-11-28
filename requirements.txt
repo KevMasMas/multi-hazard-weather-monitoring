@@ -1,0 +1,2 @@
+# Dashboard environment only. Airflow uses its separate workshop runtime requirements.
+-r requirements-workshop4.txt

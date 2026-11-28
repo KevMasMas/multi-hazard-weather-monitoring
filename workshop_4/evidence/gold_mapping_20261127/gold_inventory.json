@@ -1,0 +1,77 @@
+{
+  "batch_id": "w3_runtime_gold_20261125T000455",
+  "schema_version": "weather-gold-v2-course-eda",
+  "gold_generated_at_utc": "2026-11-25T00:06:29.249298+00:00",
+  "periods": [
+    "2021-01",
+    "2025-12"
+  ],
+  "sources": [
+    "ghcn_daily",
+    "noaa_storm_events"
+  ],
+  "stations": [
+    "USW00013967"
+  ],
+  "scope_counts": {
+    "Oklahoma_state": 427,
+    "station_only": 180
+  },
+  "unique_source_records": {
+    "ghcn_daily": 5478,
+    "noaa_storm_events": 13561
+  },
+  "governance_status_rows": {
+    "available": 624,
+    "unavailable_no_text": 16,
+    "unavailable_zero_or_missing_scale": 10
+  },
+  "narrative": {
+    "rows_with_text": 85,
+    "periods": [
+      "2021-01",
+      "2021-02",
+      "2021-03",
+      "2021-04",
+      "2021-05",
+      "2021-06",
+      "2021-07",
+      "2021-08",
+      "2021-09",
+      "2021-10",
+      "2021-11",
+      "2021-12"
+    ],
+    "sources": [
+      "noaa_storm_events"
+    ],
+    "text_records": 1324,
+    "positive": 445,
+    "neutral": 456,
+    "negative": 423,
+    "keyword_entries": 424
+  },
+  "missing_capabilities": [
+    "county_geometry_and_allocation",
+    "current_nws_gold",
+    "current_seasonal_comparison",
+    "chi",
+    "live_source_health",
+    "exact_global_keyword_ranking",
+    "full_2010_2025_baseline"
+  ],
+  "outputs": {
+    "governance": {
+      "path": "workshop_3/samples/eda_20261124/governance_20261125_000455_f6258c571a43.parquet",
+      "sha256": "E5D7E1F9AC1DB100DF9E3BB50991D3C4B7BE653CBA28841E46682E56378FD7E7",
+      "rows": 650,
+      "columns": 13
+    },
+    "storytelling": {
+      "path": "workshop_3/samples/eda_20261124/storytelling_20261125_000455_f6258c571a43.parquet",
+      "sha256": "FD610E13DC96D3A6CE190D0C981D3B6909C98D51B27B216D967BDC1067BC490A",
+      "rows": 607,
+      "columns": 22
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "verified_at_utc": "2026-11-27T23:53:46.756847+00:00",
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "base_commit": "8f2fb38",
+  "tests_passed": 55,
+  "test_breakdown": {
+    "loader_publication": 36,
+    "apps_calculations_http": 19
+  },
+  "skipped": 0,
+  "runtime_http": {
+    "8050": {
+      "/": 200,
+      "/_dash-layout": 200,
+      "/_dash-dependencies": 200,
+      "/assets/dashboard.css": 200
+    },
+    "8051": {
+      "/": 200,
+      "/_dash-layout": 200,
+      "/_dash-dependencies": 200,
+      "/assets/dashboard.css": 200
+    }
+  },
+  "screenshots": {
+    "governance_1080p.jpg": {
+      "pixels": [
+        1905,
+        1072
+      ],
+      "sha256": "5465A2FD8FF9BC3E58BD2E9F0D56C04800CB09B56FA760349E1453289B88A8A5"
+    },
+    "governance_full.jpg": {
+      "pixels": [
+        1905,
+        2462
+      ],
+      "sha256": "98074F1C8E595A082F73594C570D4F5ADFD86A9E345BB3E96D9A4D1C360118C3"
+    },
+    "storytelling_1080p.jpg": {
+      "pixels": [
+        1905,
+        1072
+      ],
+      "sha256": "C14433329278BC49AB46B8FA38E203A84EB9B963C126A48A01A3D0941F0234AC"
+    },
+    "storytelling_full.jpg": {
+      "pixels": [
+        1905,
+        2898
+      ],
+      "sha256": "EB90C79837AF672AE4BFF4D17E59A5DCE4836CE094DED013AD8609FAB0C4C95E"
+    }
+  },
+  "markdown_files_checked": 17,
+  "broken_local_links": [],
+  "w3_artifacts_unchanged": 10,
+  "recognizable_secret_findings": [],
+  "secret_scan_scope": "New dashboard source/CSS/requirements/test files; recognizable GitHub/AWS/private-key patterns only.",
+  "documentation_sha256": {
+    "README.md": "A55B12E138DDC9463BB1635932AFB8F80919E865F8D3368A7EEF43E53751497F",
+    "WORK_BOARD.md": "6BE0070656729ECF8911ED705EEA7F4F1EADD82976B1B5BF0F019984B35302A2",
+    "PROJECT_CONTEXT.md": "6721BABB5DEFEF2CA16230D85F3431CC4C3FB19239B6178F9797BC762FC168A0",
+    "dashboard/README.md": "0AE3F46FDA53B10549150179B63D6079A84C2833F40BA07BA1D188A68E2D0A12",
+    "tests/README.md": "28EFEFA24D3D31C9D996C67F72BDDBAD58200AFF0E5BEA0CC0759BD24C27E285",
+    "workshop_4/README.md": "E721F70C41F39602D4F4E0784634CCD7CEA9097AE475FD736CF20F3C41591C18",
+    "workshop_4/DASHBOARDS.md": "DB3FBA58A44F25D7D52ECCC75B5E7D8571705E77311FB0F420DA4CA5BE16888C",
+    "workshop_4/DATA_LAYER.md": "8A9135B90787F6376814A938A3390A4BFC2A44B848BA14AF1AD673CB44A761C4",
+    "workshop_4/GOLD_DASHBOARD_MAPPING.md": "AF1C6A03D339A57FE0DB9BF0A76C54F8C7C3CD5E42BDADEA03063E012134DDEF",
+    "workshop_4/screenshots/README.md": "9C9D02C9311847947187E6A0E9F9F393C42C41FAB64A69036E4B01ACA3A1B0B9",
+    "workshop_4/design/DASHBOARD_DESIGN.md": "9C7016B80541EC3C19C8BF1ECD186AABF09ABC1FBF48A020CBD4490DE1B38598",
+    "docs/plans/semester-roadmap.md": "0BFA42973A28087E21EBA15A74C047561FDC3B5C14AAC6C1E47B98A26F12A404",
+    "docs/reports/2026-11-27-workshop4-dashboard-review.md": "8243FE14ECD554B64D8D225E0F3A7D078824CEB5A09B5D83CBE962E815D99DC4",
+    "deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md": "C84C901717B68E448B040BEEEB43867FF17CB474B575C5E316000C19EF2F003D",
+    "deliveries/04-workshop-4/CHANGE_LOG.md": "D6F952AE45C8A5D0E08F3A20E2EE00901F02B6A03534F9469F3DCF195E574A60",
+    "deliveries/04-workshop-4/EVIDENCE_REGISTER.md": "53F1194023385DC848648B346999FACD458461C2CB2B88D5A0BB94002227B97A",
+    "deliveries/04-workshop-4/DEMO_GUIDE.md": "94812F832C9BA09A7BC07B3A617BC10B7D3B101A4667B386CA14C004C4B5B0B9"
+  },
+  "weather_api_requests": 0,
+  "new_airflow_runs": 0,
+  "commit_or_push_performed": false
+}

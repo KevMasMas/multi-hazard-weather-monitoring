@@ -1,0 +1,14 @@
+{
+  "storytelling": {
+    "url": "http://127.0.0.1:8051",
+    "command": ".venv-w4/Scripts/python.exe dashboard/storytelling_app.py",
+    "pid": 29084
+  },
+  "governance": {
+    "url": "http://127.0.0.1:8050",
+    "command": ".venv-w4/Scripts/python.exe dashboard/governance_app.py",
+    "pid": 18304
+  },
+  "started_at_utc": "2026-11-27T23:50:48.1884519Z",
+  "note": "Local loopback only; observed PIDs must be reverified before stopping any process."
+}

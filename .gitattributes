@@ -43,3 +43,9 @@ workshop_3/samples/eda_20261124/*.json -text
 workshop_3/samples/eda_20261124/*.parquet binary
 workshop_3/profiling/*.html -text
 workshop_3/archive/*.zip binary
+
+# W4 saved dashboard publication and verification receipts preserve their hashes.
+workshop_4/samples/**/*.parquet binary
+workshop_4/samples/**/*.json -text
+workshop_4/evidence/**/*.json -text
+workshop_4/evidence/**/*.csv -text

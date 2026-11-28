@@ -1,0 +1,48 @@
+{
+  "executed_at_utc": "2026-11-27T23:50:11.880982+00:00",
+  "tests_run": 55,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    "test_workshop4_gold.py",
+    "test_workshop4_dashboards.py"
+  ],
+  "python_version": "3.12.14",
+  "packages": {
+    "dash": "3.2.0",
+    "plotly": "6.3.0",
+    "dash-bootstrap-components": "2.0.4",
+    "pandas": "2.3.3",
+    "pyarrow": "18.1.0"
+  },
+  "browser_evidence_present": true,
+  "w3_artifacts_unchanged": 10,
+  "source_and_artifact_sha256": {
+    "dashboard/analytics.py": "98C9075B614804B81461242ADFE03FA791B5696D260E1084630F7ABE894993A4",
+    "dashboard/application.py": "4540490FF0AAACEE2CDA7FA30082EADC242E4ED700B6CB275C5E2F3DDE0F7113",
+    "dashboard/components.py": "A17859B3990FF3FD29F85D50546CCA162D94F4E4D60F8DC51A5C9D459D137EBA",
+    "dashboard/data.py": "64D4A06970BD3A0C4C394F5542A28C1D0FEFC08E0C007E8433EF8887B845619D",
+    "dashboard/governance_app.py": "887408BFD25EBDF3021984835E0E1C709A26B58CBD19D95DF5EBAEA2CB5CCEB0",
+    "dashboard/storytelling_app.py": "DE50026F20E454EF03437A4E2F03F18218C65751ED7EF2F48CAAF01BD9A33CE7",
+    "dashboard/views.py": "3A358DE461C44E87AC4CB06B8629F9AC5697788BCDA3B1431D74CCEBE072BBC2",
+    "dashboard/assets/dashboard.css": "9DBE0F3D3FEFC4C781F13332AEC2F983B9E9D1279F5655F80FC35A1A319DBF9E",
+    "tests/test_workshop4_dashboards.py": "48FC7C5299E4121D956B4ECE4B09E925B37FD2F62528A56F0172B8C362ECFC95",
+    "tests/test_workshop4_gold.py": "FCC10261C23550922E5787515C2421700AA40286553585C085ADFB008C22DA50",
+    "src/multi_hazard_weather_monitoring/dashboard_gold.py": "3C8521C6F5C599C99A1E7CBEB6C9383A9F8379AC707A8F5746A4E377C8002E4D",
+    "src/multi_hazard_weather_monitoring/dashboard_publication.py": "8DFE07E907B39DD79C79081AA0D1BF7B8E069C27984AC52A7676AD3F22DBC865",
+    "requirements-workshop4.txt": "33A022D7D05C27C65AB59A81CD5B35E92A7ED9C031D9D1F709F6304BD0A6B4C0",
+    "scripts/workshop_4/verify_dashboards.py": "3DC38976873D5EB4A6C1D2AE57D326F758365C0C4F88B696E3E676624A955BA4",
+    "workshop_4/evidence/dashboards_20261127/browser_review.json": "0B8CB510D4BA74F3D7D2C995033E2EA07A4C5DE0876A177C99ECE197FAD67F50",
+    "workshop_4/screenshots/governance_1080p.jpg": "5465A2FD8FF9BC3E58BD2E9F0D56C04800CB09B56FA760349E1453289B88A8A5",
+    "workshop_4/screenshots/governance_full.jpg": "98074F1C8E595A082F73594C570D4F5ADFD86A9E345BB3E96D9A4D1C360118C3",
+    "workshop_4/screenshots/storytelling_1080p.jpg": "C14433329278BC49AB46B8FA38E203A84EB9B963C126A48A01A3D0941F0234AC",
+    "workshop_4/screenshots/storytelling_full.jpg": "EB90C79837AF672AE4BFF4D17E59A5DCE4836CE094DED013AD8609FAB0C4C95E"
+  },
+  "weather_api_requests": 0,
+  "new_airflow_runs": 0,
+  "limitations": [
+    "Saved historical/replay Gold; current/county/CHI still pending.",
+    "No clean-clone or pipeline-triggered UI refresh claim."
+  ]
+}

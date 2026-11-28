@@ -1,0 +1,24 @@
+{
+  "verified_at_utc": "2026-11-27T22:55:44.261716+00:00",
+  "index_sha256": "9F513EF5C9033795611E993FD0366A3700480C0E1F4B3C4989A066A5CA0816F6",
+  "manifest_sha256": "7B2E8A78F355AD655117E540F1CB257EC4C1446B6C12118C3293BAA783FF4889",
+  "audit_script_sha256": "C357ED7B86DD5BC65F7630105B0183D103F56A1059954D8914F1DC868079FBBB",
+  "pandas_version": "3.0.1",
+  "checks": [
+    "original_manifest_hash",
+    "two_output_hashes",
+    "same_batch",
+    "row_counts_and_columns",
+    "unique_gold_grains",
+    "cross_dataset_source_counts",
+    "tone_count_reconciliation",
+    "keyword_json_shape"
+  ],
+  "generated_files": {
+    "gold_fields.csv": "A0D536A63FAFD3C2297E9191B2CF908EC342E8A488934CC72FE98FA41B92FC98",
+    "gold_inventory.json": "F79D834B207126B1FF8A1B9A1496B0EEA98B199DAEC358C48966EBF31C5E5344",
+    "gold_metrics.csv": "57A11BA270D23FF4A607B1E85EA419767CDA3F9DD9ADF148A88180EF25E5F600"
+  },
+  "weather_api_requests": 0,
+  "pipeline_or_app_runs": 0
+}

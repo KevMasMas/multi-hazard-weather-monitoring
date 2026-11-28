@@ -1,0 +1,18 @@
+{
+  "executed_at_utc": "2026-11-27T23:26:31.316633+00:00",
+  "tests_run": 36,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "pandas": "2.3.3",
+  "pyarrow": "18.1.0",
+  "sha256": {
+    "tests/test_workshop4_gold.py": "FCC10261C23550922E5787515C2421700AA40286553585C085ADFB008C22DA50",
+    "src/multi_hazard_weather_monitoring/dashboard_gold.py": "3C8521C6F5C599C99A1E7CBEB6C9383A9F8379AC707A8F5746A4E377C8002E4D",
+    "src/multi_hazard_weather_monitoring/dashboard_publication.py": "8DFE07E907B39DD79C79081AA0D1BF7B8E069C27984AC52A7676AD3F22DBC865",
+    "dashboard/data.py": "64D4A06970BD3A0C4C394F5542A28C1D0FEFC08E0C007E8433EF8887B845619D",
+    "config/workshop4_gold.json": "1E7376DBD4C3A68A9F3CDE8EADE76A764F30AB5945F3910C9BE4C413280A67C0",
+    "config/workshop4_dashboard.json": "FDA881735B964F700FC69CC3A31730894B81E757816F38FDA85C5978B7C1D5C0"
+  },
+  "weather_api_requests": 0
+}

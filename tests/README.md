@@ -27,3 +27,25 @@ permissions. Tests use a fresh UUID schema and clean it up; without that URL,
 database tests are skipped, not counted as successful integration checks.
 See `docs/WSL_SETUP.md`. Synthetic invalid inputs are test fixtures, not observed
 weather measurements.
+
+
+## Workshop 4 shared Gold data layer
+
+With requirements-workshop4-data.txt installed and PYTHONPATH pointing to src,
+run `python -m unittest discover -s tests -p test_workshop4_gold.py`.
+These tests use isolated copies of real saved W3 Parquets and deliberately
+corrupt only temporary fixtures. They check manifest/hash/schema/grain/batch,
+record/tone reconciliation, path containment, last-good refresh recovery,
+recorded-context semantics, idempotency and failed-publication cleanup.
+Current 36-test receipt is workshop_4/evidence/loader_20261127/tests.json.
+They make no weather requests and are not a new Spark/PostgreSQL/Airflow suite.
+
+
+## Workshop 4 dashboard regressions
+
+Run `python scripts/workshop_4/verify_dashboards.py` in the isolated dashboard
+environment from requirements.txt. It discovers test_workshop4*.py: 36 loader and
+19 dashboard tests, separate from the previous 55-test Linux W3 verification.
+App tests reconcile saved-Gold calculations, initial/error/empty states, actual
+Flask Dash callback POSTs, filters, refresh failure and local resource routes.
+Browser layout/filter checks and real screenshots are registered separately.

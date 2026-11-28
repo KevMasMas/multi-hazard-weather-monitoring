@@ -1,5 +1,40 @@
 # Team Work Board
 
+## Active Workshop 4 kickoff - 2026-11-27
+
+W4 branch: `feat/workshop-4-analytics-dashboard`, based on committed W3 revision
+`8f2fb38`. Kevin authorized branch creation and updated planning, with no commit
+or push. Gold mapping/layouts are drafted. Recorded-context Gold and shared loading are
+implemented. Both Dash applications now run with saved Gold and browser evidence;
+55 W4 tests pass (36 loader + 19 app checks), zero skips. CHI/current/county,
+full pipeline integration and personal cross-review remain pending. Earlier dated W3 checkpoints below
+remain historical; W3 outputs are inputs, not new W4 results.
+
+The selected W4 working path is two separate Gold-backed Dash apps at 8050/8051,
+following the workshop guide and visualization slides. Final-project database
+monitoring, regional coverage and CHI obligations remain explicit. No professor
+clarification or personal Pablo approval is inferred.
+
+| Task | Next action / output | Owner | Reviewer | Dependency/status |
+| --- | --- | --- | --- | --- |
+| W4-00 | Branch and documented kickoff | Kevin | Pablo | Planning checks recorded; review pending |
+| W4-01 | Gold-to-chart/user-story matrix; same-batch/availability contract | Kevin | Pablo | Draft + real-file audit prepared; Pablo cross-review pending |
+| W4-02 | Two layout sketches, chart narrative, filters and palette | Pablo | Kevin | Two wireframes/design prepared; Kevin cross-review pending |
+| W4-03 | Required Gold additions, provenance and DAG/dependency gap review | Kevin | Pablo | Recorded context published; live/regional/CHI/orchestration gaps open |
+| W4-04 | Shared validated loader and compatible dependencies/startup | Kevin | Pablo | Data/app dependencies and independent startup verified; review pending |
+| W4-05 | Governance app, cards/charts/table and refresh | Pablo | Kevin | Implemented; HTTP/browser checked; personal cross-review pending |
+| W4-06 | Storytelling app, supported text charts and weather narrative | Pablo | Kevin | Implemented; HTTP/browser checked; unsupported comparison remains explicit |
+| W4-07 | History/current comparability and county/station coverage | Kevin | Pablo | Before scores/maps; broader coverage remains a gap |
+| W4-08 | Versioned CHI, missingness and sensitivity | Kevin | Pablo | W4-07; preliminary ADR 0002 is not validated output |
+| W4-09 | Calculation/loading tests and UI value reconciliation | Kevin | Pablo | Loader/app checks run; future CHI/integration checks remain |
+| W4-10 | Isolated pipeline rehearsal and two-app visual QA | Pablo | Kevin | W4-05/06/09; shared demonstration understanding |
+| W4-11 | English PDF, screenshots, README and delivery checklist | Pablo | Kevin | Actual runtime/visual evidence ready |
+| W4-12 | Final-project database-read compatibility and remaining gaps | Kevin | Pablo | Resolve before final-project acceptance |
+
+Both members review material contracts/CHI/design and must understand both apps.
+Keep shared decisions and personal approvals separate from technical checks.
+Detailed acceptance criteria: `deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md`.
+
 ## Current W3 course revision - 2026-11-24
 
 Kevin reported a submission extension and requested the instructor's latest EDA
@@ -209,9 +244,8 @@ Every observation must be indexed in `deliveries/01-workshop-1/EVIDENCE_REGISTER
 
 ## Milestone queue
 
-Workshop 3 is active at technical review and delivery preparation. The
-specification conflict remains recorded. Workshop 4 has not started. The table
-below retains workstream ownership; the current review actions are listed above.
+The active W4 assignment table above supersedes this historical queue. Earlier
+W2/W3 entries are retained for workflow context; they are not current assignments.
 
 | Gate/ID | Planned next action | Owner | Reviewer | Start condition |
 | --- | --- | --- | --- | --- |
@@ -221,8 +255,8 @@ below retains workstream ownership; the current review actions are listed above.
 | W2-P | Implement GHCN historical adapter, raw landing and orchestration | Pablo | Kevin | W2-00 accepted |
 | W3-K | Implement NWS Alerts polling, change detection and event grouping | Kevin | Pablo | Workshop 2 accepted |
 | W3-P | Implement station polling, state/overlap and scheduling | Pablo | Kevin | Workshop 2 accepted |
-| W4-K | Implement historical/current analytical views and CHI | Kevin | Pablo | Workshop 3 accepted |
-| W4-P | Implement county/data-health presentation and Dash application | Pablo | Kevin | Workshop 3 accepted |
+| W4-K | Historical workstream reference; use active W4 task table above | Kevin | Pablo | W4-01/W4-07 |
+| W4-P | Historical workstream reference; use active W4 task table above | Pablo | Kevin | W4-02/W4-04 |
 
 Detailed P0/P1/out-of-scope tasks, evidence gates and acceptance criteria are in
 the corresponding proposed delivery plans. This table is the operational order.

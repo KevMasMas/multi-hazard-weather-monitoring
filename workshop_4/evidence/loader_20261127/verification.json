@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-11-27T23:26:31.462633+00:00",
+  "manifest_path": "workshop_4/samples/dashboard_context_610823b55660/manifest.json",
+  "manifest_sha256": "57625EA9720B4BCC1A80B021160DB8E45C45A82C9B7E3F67A1166D5864F2A982",
+  "batch_id": "w3_runtime_gold_20261125T000455",
+  "schema": "weather-dashboard-gold-v1",
+  "data_mode": "historical_snapshot",
+  "context_generated_at_utc": "2026-11-27T23:24:03.793726+00:00",
+  "spark_gold_generated_at_utc": "2026-11-25T00:06:29.249298+00:00",
+  "rows": {
+    "governance": 650,
+    "storytelling": 607,
+    "ingestion_runs": 12,
+    "source_health": 2,
+    "quality_policy": 25
+  },
+  "saved_run_time_range": [
+    "2026-11-17T02:02:41.783411+00:00",
+    "2026-11-24T00:33:08.039981+00:00"
+  ],
+  "saved_run_read_rows": 21458,
+  "replay_only": true,
+  "numeric_thresholds_configured": 0,
+  "idempotent_retry": true,
+  "original_w3_artifacts_verified": 10,
+  "source_hashes": {
+    "dashboard/data.py": "64D4A06970BD3A0C4C394F5542A28C1D0FEFC08E0C007E8433EF8887B845619D",
+    "scripts/workshop_4/verify_dashboard_gold.py": "0B8D59730C7ABA95048A718378D23BAD1663BBACF3471D8B4833AB0DDA2A1519",
+    "src/multi_hazard_weather_monitoring/dashboard_gold.py": "3C8521C6F5C599C99A1E7CBEB6C9383A9F8379AC707A8F5746A4E377C8002E4D",
+    "src/multi_hazard_weather_monitoring/dashboard_publication.py": "8DFE07E907B39DD79C79081AA0D1BF7B8E069C27984AC52A7676AD3F22DBC865"
+  },
+  "weather_api_requests": 0,
+  "airflow_runs": 0,
+  "dash_app_runs": 0
+}

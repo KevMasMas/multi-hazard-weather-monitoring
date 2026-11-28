@@ -1,14 +1,14 @@
 # Semester Roadmap
 
-Status: Workshop 1 evidence, profiles, accepted Oklahoma/time decisions and draft
-contracts are committed through `3304d4b`. Final cross-review, a fresh locked
-notebook rerun, the English PDF and submission commit remain open. Proposed plans
-for Workshops 2-4 exist, but implementation has not started.
+Status (2026-11-27): W1-W3 implementations/evidence exist; committed W3 revision
+`8f2fb38` is the base for the active W4 planning branch. This does not infer
+personal W3 approval or platform submission. W4 dashboards now run with saved Gold; CHI/current/county and full pipeline
+integration remain pending. Current ownership is only in WORK_BOARD.
 
-Specification note: the Workshop 2-4 PDFs published on 2026-11-05 are labeled
-2026-I and describe a public-opinion/NLP project. The Team 9 plans prioritize the
-2026-II natural-hazard course contract and isolate incompatible PDF items pending
-professor clarification. See `docs/reports/workshops-2-4-specification-review.md`.
+W4 follows the guide's two independent Gold-backed Dash applications; final
+CourseProject database-read/CHI monitoring obligations remain explicit. See
+`docs/reports/2026-11-27-workshop4-kickoff.md` for the scoped working direction
+and the earlier specification review for historical conflict context.
 
 Each phase below is executed through a numbered folder in `deliveries/`. The roadmap provides semester direction; delivery plans contain the actionable checklist and evidence gate.
 
@@ -66,17 +66,19 @@ Gate: repeated incremental runs are idempotent and recovery does not skip or dup
 
 Proposed plan: `deliveries/03-workshop-3/IMPLEMENTATION_PLAN.md`.
 
-## Workshop 4 - analytics and dashboard
+## Workshop 4 - analytics and dashboards
 
-1. Create regional and seasonal historical baselines.
-2. Implement temporal/geographic comparison and parameterized Compound Hazard Index components.
-3. Run sensitivity and limitation analysis; do not claim prediction.
-4. Build database-backed views and a Plotly Dash application with map, trends, current/historical comparison, indicator, recent events, and data-health status.
-5. Test calculations and review dashboard usability with the functional-user goals.
+1. Map real Gold metrics to guide components/user stories and design both layouts.
+2. Add required, traceable Gold aggregates and a verified same-batch data loader.
+3. Build independent governance (8050) and storytelling (8051) Dash applications.
+4. Validate regional/history/current coverage and implement the parameterized CHI
+   without forecasts or implicit missing-as-zero scores.
+5. Rehearse pipeline/refresh, reconcile charts, run relevant tests and visual QA.
+6. Deliver English PDF, real screenshots and README-only reproducibility.
 
-Gate: every displayed value is traceable to database records and documented transformations.
-
-Proposed plan: `deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md`.
+Gate: every displayed value is traceable to a successful Gold batch and source
+provenance; final-project database-interface compatibility stays separately open.
+Active plan: `deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md`.
 
 ## Final integration
 

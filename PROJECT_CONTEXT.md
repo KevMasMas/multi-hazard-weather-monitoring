@@ -1,5 +1,37 @@
 # Project Context
 
+## Active Workshop 4 working direction - 2026-11-27
+
+Kevin authorized starting W4 on `feat/workshop-4-analytics-dashboard` from
+committed W3 revision `8f2fb38`, with no commit/push. Follow-up work authorizes Gold mapping/design and then missing supported fields
+and a shared loader. A separate recorded-context publication preserves W3 bytes,
+adding 12 historical run rows, two replay-health rows and 25 unconfigured policy
+rows. The shared loader/data entry point passed 36 tests with zero skips and a
+saved-package verification. Both independent Dash apps now use that loader and
+have actual browser evidence and 55 passing W4 tests (36 data + 19 app, no skips).
+CHI/current/county, personal cross-review and Airflow integration of the context
+publication remain pending. Follow Workshop_4.pdf for two independent Plotly Dash
+applications: governance 8050 and storytelling 8051, both reading verified Gold
+Parquet. Current v2 inputs are `workshop_3/evidence/eda_20261124/gold_samples.json`.
+This supersedes earlier notes that treated two W4 apps/Gold as merely optional;
+it does not establish a professor clarification or personal review approval.
+
+The CourseProject final database/analytical-view interface remains an unresolved
+compatibility requirement. Gold provenance alone does not satisfy direct DB
+reads. Preserve the database and record the final interface/resolution separately.
+The workshop template's sentiment examples are limited here to actual 2021 NOAA
+narrative lexical tone, never public opinion or hazard severity. Unsupported
+source comparisons/fields remain explicit gaps, not fabricated charts.
+
+The four analysis perspectives guide communication, not four required models.
+Keep descriptive/diagnostic evidence and explicitly explain the predictive
+perspective as historical context plus future work requiring a target, suitable
+data and temporal validation. Do not omit it or claim hazard forecasts. Restrict
+prescriptive discussion to review priorities/limitations.
+Current historical Gold is 2021-2025, not full 2010-2025 coverage or current
+weather. County coverage/current comparisons/CHI require validation before display.
+See `docs/reports/2026-11-27-workshop4-kickoff.md` and the active W4 plan.
+
 ## Reopened W3 delivery and selected course methods - 2026-11-24
 
 Kevin reported extra submission time and authorized revision using the latest
@@ -162,7 +194,7 @@ The exact Team 9 domain tables, regional entity model, station-to-region mapping
 
 ## Workshop sequence
 
-### Specification conflict recorded 2026-11-10
+### Historical specification conflict recorded 2026-11-10
 
 The professor repository published `Workshop_2.pdf`, `Workshop_3.pdf`, and
 `Workshop_4.pdf` in commit `5a6ec8d`. These files are labeled Semester 2026-I and
@@ -170,6 +202,10 @@ describe a Public Opinion and Sentiment Analysis project based on API + scraping
 NLP, Bronze/Silver/Gold Parquet, PySpark, and two dashboards. This conflicts with
 the Semester 2026-II natural-hazard `CourseProject.pdf`, Team 9 assignment, and
 Workshop 1 specification.
+
+The following paragraph records the 2026-11-10 planning position. The active
+2026-11-27 W4 direction above supersedes its conditional app/Gold scope; the
+final-project compatibility issue remains unresolved.
 
 Until the professor clarifies the conflict, the 2026-II common technical contract
 below remains authoritative for Team 9. Compatible engineering guidance from the

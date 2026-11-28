@@ -3,6 +3,8 @@
 .venv/
 .venv-eda/
 .venv-wsl/
+.venv-w4/
+.venv-w4-linux/
 venv/
 __pycache__/
 *.py[cod]
@@ -46,6 +48,7 @@ data/gold/
 !workshop_3/samples/silver_text/*.parquet
 !workshop_3/samples/runtime_20261123/*.parquet
 !workshop_3/samples/eda_20261124/*.parquet
+!workshop_4/samples/dashboard_context_*/*.parquet
 *.duckdb
 *.sqlite
 *.db

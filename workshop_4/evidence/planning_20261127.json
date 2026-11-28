@@ -1,0 +1,100 @@
+{
+  "checked_at_utc": "2026-11-27T22:45:14.519576+00:00",
+  "local_review_date": "2026-11-27",
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "base_commit": "8f2fb38",
+  "course_snapshot": "d938aa2acb2d33067588aece5bb9e10f6951a692",
+  "academic_cached_files": [
+    {
+      "local_cache_path": "data/curated/course_review_20261127/CourseProject.pdf",
+      "sha256": "EE4361C937AACE4776890EAF4D0FBE838BB8687C0700E8E4875A385106DD2E01",
+      "tracked_copy": false
+    },
+    {
+      "local_cache_path": "data/curated/course_review_20261127/DataAnalysis.pdf",
+      "sha256": "178AEEF11F8640D68BBAAFDB3728BDB6CD277BCADAB1049A2B3A6E20969BBD00",
+      "tracked_copy": false
+    },
+    {
+      "local_cache_path": "data/curated/course_review_20261127/DataVisualization.pdf",
+      "sha256": "1E8E1707536812F9F61307B92E7AA3DF81066DE042E7626639B62F3BE1289E37",
+      "tracked_copy": false
+    },
+    {
+      "local_cache_path": "data/curated/course_review_20261127/ExploratoryDataAnalysis.pdf",
+      "sha256": "4A3388E4003CB578C631E0ACF8133F03756AE899010C38DDCE42DE4792FA3777",
+      "tracked_copy": false
+    },
+    {
+      "local_cache_path": "data/curated/course_review_20261127/IntroductionToDataScience.pdf",
+      "sha256": "1F5A7AD54094A61696BDD070034711AB1EFC8213149A9F9EE2A426199364DE4F",
+      "tracked_copy": false
+    },
+    {
+      "local_cache_path": "data/curated/course_review_20261127/Workshop_4.pdf",
+      "sha256": "BD03749B03A49846A66E99279B7E742311B577B177DF585DDD376702F010F0A5",
+      "tracked_copy": false
+    }
+  ],
+  "w3_artifacts_verified": [
+    {
+      "path": "workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf",
+      "sha256": "548F29F3D9806E8B4B412D490868FD7018AF6B11397BF17440C19EDCD5383958",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/Workshop_3_Pipeline_Output_Samples.zip",
+      "sha256": "6E34E921A548155EBFB1E475818D6EBA15448646AB8657C6DB80737B943EC533",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/Workshop_3_LaTeX_Source.zip",
+      "sha256": "D9A2CCE3333283B150453E5FEEE24BC9280BBD9C028B86BF8E6E41CF98A427E1",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/Workshop_3_Silver_Reproduction_Inputs.zip",
+      "sha256": "B01835F142E7A85F8387421AFBC44CA853C65E8D908E8355523F5C708DCC905F",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "notebooks/03_silver_quality_review.ipynb",
+      "sha256": "4B059C35AE2F289C7B365E41FA4CFD56807AFC698CA52404E142E3BB48E0374C",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "notebooks/04_gold_review.ipynb",
+      "sha256": "70A370C5F08E868B4F2CAA767E2C2151959CA98D6C6B994DE9912C268AA1883B",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/samples/eda_20261124/governance_20261125_000455_f6258c571a43.parquet",
+      "sha256": "E5D7E1F9AC1DB100DF9E3BB50991D3C4B7BE653CBA28841E46682E56378FD7E7",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/samples/eda_20261124/storytelling_20261125_000455_f6258c571a43.parquet",
+      "sha256": "FD610E13DC96D3A6CE190D0C981D3B6909C98D51B27B216D967BDC1067BC490A",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/profiling/ghcn_station_quality.html",
+      "sha256": "23BE939223E922D477C9EEDFB5456DDFB8E725866E05A7AF1AA6143B8F3A39A6",
+      "matches_w3_receipt": true
+    },
+    {
+      "path": "workshop_3/profiling/silver_source_quality.html",
+      "sha256": "DFE189C6F4E7F9DC1E30ACB65B00BDB60F990C9F46BCF54F131754CD26488887",
+      "matches_w3_receipt": true
+    }
+  ],
+  "w3_artifact_count": 10,
+  "new_w4_runtime_tests": 0,
+  "w4_app_implemented": false,
+  "chi_implemented": false,
+  "weather_api_requests": 0,
+  "commit_or_push_performed": false,
+  "professor_resolution_or_personal_approval_recorded": false,
+  "planning_markdown_files_checked": 11,
+  "broken_relative_links": []
+}

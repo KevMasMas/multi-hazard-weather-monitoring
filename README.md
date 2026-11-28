@@ -1,5 +1,20 @@
 # Multi-Hazard Weather Impact Monitoring
 
+## Active work: Workshop 4
+
+Planning started on **27 November** on `feat/workshop-4-analytics-dashboard`,
+from W3 commit `8f2fb38`. See the [W4 index](workshop_4/README.md),
+[implementation plan](deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md) and
+[current task ownership](WORK_BOARD.md). The [Gold-to-chart contract](workshop_4/GOLD_DASHBOARD_MAPPING.md) and
+[two layout designs](workshop_4/design/DASHBOARD_DESIGN.md) are drafted with a
+real-file audit. Their personal cross-review remains pending; implementation
+of the independent apps at 8050/8051 was subsequently authorized by Kevin. The [shared Gold data layer](workshop_4/DATA_LAYER.md) now publishes bounded
+recorded context and passes 36 tests without skips. Both [Dash applications](workshop_4/DASHBOARDS.md) are now implemented and
+browser-reviewed with actual saved Gold. CHI/current/county and pipeline-to-app
+integration remain pending.
+The W4 Gold-read requirement and final-project database-read difference are
+[documented explicitly](docs/reports/2026-11-27-workshop4-kickoff.md).
+
 Semester project for **Data Analysis Programming (2026-II)**, Universidad Distrital
 Francisco Jose de Caldas. Team 9: Kevin David Rincon Valencia (20232020356) and
 Pablo Garzon Gomez (20232020341).
@@ -8,6 +23,21 @@ We are building an Oklahoma county-level monitoring system from NOAA Storm
 Events, GHCN-Daily, NWS Alerts and NWS station observations. The planned analytical
 output is a Compound Hazard Index. The accepted semester target is 2010-2025,
 with a rolling 24-hour current window and separate seven-day context.
+
+### Run the W4 dashboards
+
+After installing `requirements.txt` into `.venv-w4`, run each command in a
+separate terminal from the repository root:
+
+```powershell
+.\.venv-w4\Scripts\python.exe dashboard/governance_app.py
+.\.venv-w4\Scripts\python.exe dashboard/storytelling_app.py
+```
+
+Open governance at `http://127.0.0.1:8050` and storytelling at
+`http://127.0.0.1:8051`. See the [dashboard guide](workshop_4/DASHBOARDS.md) for
+setup, WSL notes, checks and limitations. Refresh validates saved Gold; it does
+not poll weather APIs or trigger the pipeline.
 
 ## Workshop 3 review package
 
