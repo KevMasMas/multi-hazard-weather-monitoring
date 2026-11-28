@@ -1,0 +1,29 @@
+{
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "base_commit": "a47e745f10533f03b8894726e481bc504fbc472d",
+  "status": "Final Workshop 4 submission files; historical analytical scope documented",
+  "uncommitted_changes": true,
+  "personal_approval_recorded": false,
+  "commit_push_tag_performed": false,
+  "delivery_tag": "v1.0-workshop4",
+  "gold_run_id": "w4_integration_gold_20261128T152829",
+  "compressed_files_allowed": false,
+  "editable_sources": "workshop_4/report/",
+  "artifacts": [
+    {
+      "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
+      "bytes": 695096,
+      "sha256": "D9F3FE6ED39F0E3F315C8EC665698BA9CC910DB3E65699DD7C8C7BAB5A69803F"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.pdf",
+      "bytes": 4076415,
+      "sha256": "A1B5C1432FCC2ACF9AAFE0ADCD855C542299F7BD6D47B1C2C5A870C62EE745EF"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.html",
+      "bytes": 4492107,
+      "sha256": "A529F4E1B0C617D8DAB22E20C47F32700B9849A78672F185E5A70DF16C5E26B8"
+    }
+  ]
+}

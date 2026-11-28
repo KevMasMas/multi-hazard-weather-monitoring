@@ -1,0 +1,137 @@
+{
+  "verified_at_utc": "2026-11-28T17:33:38.034860+00:00",
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "head": "a47e745f10533f03b8894726e481bc504fbc472d",
+  "artifacts": [
+    {
+      "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
+      "bytes": 695096,
+      "sha256": "D9F3FE6ED39F0E3F315C8EC665698BA9CC910DB3E65699DD7C8C7BAB5A69803F"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.pdf",
+      "bytes": 4076415,
+      "sha256": "A1B5C1432FCC2ACF9AAFE0ADCD855C542299F7BD6D47B1C2C5A870C62EE745EF"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.html",
+      "bytes": 4492107,
+      "sha256": "A529F4E1B0C617D8DAB22E20C47F32700B9849A78672F185E5A70DF16C5E26B8"
+    }
+  ],
+  "artifact_hashes_match": true,
+  "tests_run": 58,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "current_source_clone_tests": 58,
+  "clean_volume_pipeline": "success",
+  "clean_volume_evidence": "workshop_4/evidence/clean_stack_20261128T172001/verification.json",
+  "clean_volume_evidence_sha256": "A7DE38A91B32841BAB41DB6BB11D119E797A8985A341A80EC24C5B5ED92F9123",
+  "test_only_cleanup": "success; no isolated volumes remain",
+  "existing_container_image_and_python_dependencies_reused": true,
+  "registered_w3_files_unchanged": 10,
+  "w1_w2_w3_delivery_changes": false,
+  "original_profile_hashes_match": true,
+  "pdf_page_counts": {
+    "Workshop_4_Dashboard_Implementation_Report.pdf": 7,
+    "Workshop_4_Visual_Documentation.pdf": 5
+  },
+  "pdf_geometry": {
+    "Workshop_4_Dashboard_Implementation_Report.pdf": [
+      {
+        "page": 1,
+        "words": 43,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 2,
+        "words": 477,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 3,
+        "words": 494,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 4,
+        "words": 344,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 5,
+        "words": 353,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 6,
+        "words": 463,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 7,
+        "words": 493,
+        "out_of_bounds_words": 0
+      }
+    ],
+    "Workshop_4_Visual_Documentation.pdf": [
+      {
+        "page": 1,
+        "words": 84,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 2,
+        "words": 38,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 3,
+        "words": 36,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 4,
+        "words": 68,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 5,
+        "words": 93,
+        "out_of_bounds_words": 0
+      }
+    ]
+  },
+  "all_pages_rendered_and_visually_inspected": true,
+  "latex_overfull_boxes": 0,
+  "embedded_original_jpegs_verified": 10,
+  "screenshot_provenance": {
+    "governance_and_storytelling": "Four newly captured views after final scope wording, browser_review.json",
+    "airflow_and_profile": "Six original captures preserved from screenshots/delivery_20261128; not retaken or relabeled as fresh test-stack UI"
+  },
+  "scripts_sha256": {
+    "scripts/workshop_4/build_delivery.py": "ACB2BD207013C79399FE306FB59E14AC5A6F5D79824E6CA98F8A62D05B2100C6",
+    "scripts/workshop_4/build_visual_pdf.py": "3AC6676F2059133260055524135DC4DC67CFBAE52E36ABC8D4D2F90DB4D27061",
+    "scripts/workshop_4/create_wireframes.py": "561CE3D85ED7849F5D55B739DDC0C8F1B5E4E0A05A1B781A3B300BC7F1C61970",
+    "scripts/workshop_4/publish_dashboard_gold.py": "94334FFF01CDF8ED13E439414C79DFA0C744A1F8089263C49491A5384D57EE36",
+    "scripts/workshop_4/rehearse_clean_stack.py": "F673C8E6B6AB8FC3996CB71DFE72E6B73E3E7373771DE2D33D26E63BC93D1549",
+    "scripts/workshop_4/reproduce_saved_delivery.py": "B2FDDC9939F213B274DAFCD73B8013DF950DF3D465A68AFE6C1AFEABDDFE748C",
+    "scripts/workshop_4/review_gold.py": "C357ED7B86DD5BC65F7630105B0183D103F56A1059954D8914F1DC868079FBBB",
+    "scripts/workshop_4/run_integration.py": "72B3F272514813A8A7B82C745D17DD0A1D3BF78ED5566975D3A88E2CDA92169A",
+    "scripts/workshop_4/verify_dashboards.py": "B3775666013CA15B284878842FEDE32C851A9EFB952D2371AF9EDD77D72D159C",
+    "scripts/workshop_4/verify_dashboard_gold.py": "0B8D59730C7ABA95048A718378D23BAD1663BBACF3471D8B4833AB0DDA2A1519"
+  },
+  "compressed_submission_files": 0,
+  "work_in_progress_wording_in_pdf": false,
+  "secret_check": {
+    "scope": "Tracked and unignored text; bounded private-key/AWS/GitHub/OpenAI token patterns; not exhaustive",
+    "files_scanned": 451,
+    "findings": []
+  },
+  "git_diff_check": "pass",
+  "no_commit_push_tag_upload_performed": true,
+  "weather_api_requests": 0,
+  "scientific_scope": "Historical NOAA/GHCN aggregate dashboards; current anomalies, county risk, validated CHI and direct DB dashboard are not implemented by this publication",
+  "acceptance": "Technical verification only; personal/professor approval is not inferred"
+}

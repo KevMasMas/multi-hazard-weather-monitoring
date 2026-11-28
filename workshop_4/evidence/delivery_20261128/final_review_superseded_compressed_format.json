@@ -1,0 +1,117 @@
+{
+  "verified_at_utc": "2026-11-28T15:52:39.002783+00:00",
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "head": "a47e745f10533f03b8894726e481bc504fbc472d",
+  "artifacts": [
+    {
+      "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
+      "bytes": 679119,
+      "sha256": "743419C5FF8AFB34D25D4232181BBCC68FDD667FE8BBEF3124362E683ABF6D62"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.html",
+      "bytes": 6382,
+      "sha256": "4F574461415713897CF9FBE34B3403E4B3AB2662CD1BB764BBE351B31069C674"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.zip",
+      "bytes": 1892788,
+      "sha256": "886EEA941B2964C2D8607413EFAC654ACD4A49C05CC6C241B6858F431C1920F0"
+    },
+    {
+      "path": "workshop_4/Workshop_4_LaTeX_Source.zip",
+      "bytes": 603573,
+      "sha256": "AB5C5A6EE1E8712DA11B0B3F6C4468739EC834A309C5AE7417D2BD6F5EF036E3"
+    }
+  ],
+  "artifact_hashes_match": true,
+  "registered_tests_and_screenshots_hashes_match": true,
+  "registered_w3_files_unchanged": 10,
+  "w1_w2_w3_working_tree_changes": false,
+  "original_profile_hashes_match": true,
+  "pdf_pages": 7,
+  "all_pages_rendered_and_visually_inspected": true,
+  "pdf_geometry": [
+    {
+      "page": 1,
+      "words": 43,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 2,
+      "words": 504,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 3,
+      "words": 494,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 4,
+      "words": 344,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 5,
+      "words": 354,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 6,
+      "words": 461,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    },
+    {
+      "page": 7,
+      "words": 335,
+      "width": 595.28,
+      "height": 841.89,
+      "out_of_bounds_words": 0
+    }
+  ],
+  "latex_overfull_boxes": 0,
+  "zip_checks": [
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.zip",
+      "entries": 13,
+      "crc_ok": true
+    },
+    {
+      "path": "workshop_4/Workshop_4_LaTeX_Source.zip",
+      "entries": 8,
+      "crc_ok": true
+    }
+  ],
+  "visual_html_local_links_valid": true,
+  "secret_check": {
+    "scope": "Tracked and unignored text files; bounded private-key/AWS/GitHub/OpenAI token patterns, not exhaustive",
+    "text_files_scanned": 429,
+    "findings": [],
+    "env_or_virtualenv_in_source_list": false
+  },
+  "git_diff_check": "pass",
+  "no_commit_push_tag_performed": true,
+  "weather_api_requests": 0,
+  "personal_review": "pending",
+  "remaining_gaps": [
+    "Current NWS Gold, county allocation, validated CHI and broader baseline",
+    "Final database-backed monitoring interface",
+    "Unsupported second narrative source comparison",
+    "Clean dependency installation and full Docker/database rebuild not rerun",
+    "Personal cross-review, delivery commit/tag and upload"
+  ],
+  "superseded_by": "final_review.json; direct-file restriction"
+}

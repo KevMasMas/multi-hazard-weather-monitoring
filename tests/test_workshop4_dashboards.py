@@ -113,7 +113,8 @@ class DashboardTests(unittest.TestCase):
             app = create_app(kind)
             client = app.server.test_client()
             for path in ['/', '/_dash-layout', '/_dash-dependencies', '/assets/dashboard.css']:
-                self.assertEqual(client.get(path).status_code, 200, (kind, path))
+                with client.get(path) as response:
+                    self.assertEqual(response.status_code, 200, (kind, path))
 
     def test_governance_real_http_callback_contains_required_charts(self):
         response = render_request(create_app('governance'))
@@ -130,7 +131,7 @@ class DashboardTests(unittest.TestCase):
         for identifier in ['event-chart', 'station-chart', 'source-chart', 'tone-donut',
                            'tone-trend', 'keyword-chart']:
             self.assertIsNotNone(find_component(body, identifier), identifier)
-        self.assertIn('Predictive modeling remains future work', response.get_data(as_text=True))
+        self.assertIn('Historical patterns are not forecasts', response.get_data(as_text=True))
 
     def test_event_filter_changes_actual_callback_series(self):
         kind = self.story[self.story.source == 'noaa_storm_events'].event_type.iloc[0]
@@ -193,6 +194,15 @@ class DashboardTests(unittest.TestCase):
             'changedPropIds': ['variable.value']})
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()['response']['population']['value'], 'all_days')
+
+    def test_registered_classroom_html_profiles_are_served_unchanged(self):
+        app = create_app('governance')
+        for name, path in [('station', 'workshop_3/profiling/ghcn_station_quality.html'),
+                           ('sources', 'workshop_3/profiling/silver_source_quality.html')]:
+            response = app.server.test_client().get('/profiles/' + name)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.data, (ROOT / path).read_bytes())
+        self.assertEqual(app.server.test_client().get('/profiles/unknown-report').status_code, 404)
 
 
 if __name__ == '__main__':

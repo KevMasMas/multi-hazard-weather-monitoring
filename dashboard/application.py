@@ -7,6 +7,7 @@ import dash_bootstrap_components as dbc
 from dashboard.analytics import SOURCE_LABELS, keyword_groups, tone_summary
 from dashboard.data import ROOT, create_store
 from dashboard.views import governance_view, storytelling_view
+from dashboard.reports import register_profiles
 
 
 def catalog(snapshot):
@@ -39,6 +40,7 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
                update_title='Updating Gold view...')
     app.w4_store = store
     app.w4_kind = kind
+    register_profiles(app, root)
     controls = [dropdown('First observation month', 'start-month', options(months), start),
                 dropdown('Last observation month', 'end-month', options(months), end)]
     if kind == 'governance':

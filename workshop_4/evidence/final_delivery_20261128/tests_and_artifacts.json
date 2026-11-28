@@ -1,0 +1,54 @@
+{
+  "executed_at_utc": "2026-11-28T17:25:48.900795+00:00",
+  "tests_run": 58,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": [
+    "test_workshop4_gold.py",
+    "test_workshop4_dashboards.py"
+  ],
+  "python_version": "3.12.14",
+  "packages": {
+    "dash": "3.2.0",
+    "plotly": "6.3.0",
+    "dash-bootstrap-components": "2.0.4",
+    "pandas": "2.3.3",
+    "pyarrow": "18.1.0"
+  },
+  "browser_evidence_present": true,
+  "w3_artifacts_unchanged": 10,
+  "source_and_artifact_sha256": {
+    "dashboard/analytics.py": "98C9075B614804B81461242ADFE03FA791B5696D260E1084630F7ABE894993A4",
+    "dashboard/application.py": "50E285A709F1FDEAC533E41F3C5C4E17CF8E0708CBC9E89F466B14C5DF9E5A68",
+    "dashboard/components.py": "A17859B3990FF3FD29F85D50546CCA162D94F4E4D60F8DC51A5C9D459D137EBA",
+    "dashboard/data.py": "64D4A06970BD3A0C4C394F5542A28C1D0FEFC08E0C007E8433EF8887B845619D",
+    "dashboard/governance_app.py": "887408BFD25EBDF3021984835E0E1C709A26B58CBD19D95DF5EBAEA2CB5CCEB0",
+    "dashboard/reports.py": "7DD473F59B53531EFD0FF1CBC2698C301C191836F33CAF1482BFBC771690F0EB",
+    "dashboard/storytelling_app.py": "DE50026F20E454EF03437A4E2F03F18218C65751ED7EF2F48CAAF01BD9A33CE7",
+    "dashboard/views.py": "E749E9330C7EB7CBBE0AD80DECAD8698CD0E01D7E32C0FF93D15055F4DA7712E",
+    "dashboard/assets/dashboard.css": "9DBE0F3D3FEFC4C781F13332AEC2F983B9E9D1279F5655F80FC35A1A319DBF9E",
+    "tests/test_workshop4_dashboards.py": "7E33581CD35B0177F7BCBB1BC992EA2F4B0A0BECA1CC43C086B9DFED83B31EF0",
+    "tests/test_workshop4_gold.py": "EA937319337AD22297881E44BEE292B4B5592AEE51D8CC9BA8EA73E975D3521E",
+    "src/multi_hazard_weather_monitoring/dashboard_gold.py": "CEE637F6FBC527EAAF568603457A7D6F3B827B6BB9DAA00F40C55FEEA8DD35FD",
+    "src/multi_hazard_weather_monitoring/dashboard_publication.py": "E86A8E7BA2861B2C61DEB9DA629B15B9CDCA7BE8B476C1EC007B10AFE1BCC07A",
+    "requirements-workshop4.txt": "33A022D7D05C27C65AB59A81CD5B35E92A7ED9C031D9D1F709F6304BD0A6B4C0",
+    "scripts/workshop_4/verify_dashboards.py": "B3775666013CA15B284878842FEDE32C851A9EFB952D2371AF9EDD77D72D159C",
+    "workshop_4/evidence/final_delivery_20261128/browser_review.json": "0A1EAF0530F6025B7285BB30C7582E3E1A795FBF18987358663B71A158D0EE6A",
+    "workshop_4/screenshots/final_delivery_20261128/airflow_bronze_runs.jpg": "765980CAB77406A5D64E2E7D9F0A0E5ED73B987EC059B8A17577FCA4C6424A79",
+    "workshop_4/screenshots/final_delivery_20261128/airflow_dags.jpg": "960BD5306012845AC8491D2433835E19C33C4E6197E3F4A802E036B2FBB6D7D2",
+    "workshop_4/screenshots/final_delivery_20261128/airflow_gold.jpg": "932BEB65ED535B868BBC3CE4DA884D56D52449DEE6C3A7778704FAB0B14E8FFB",
+    "workshop_4/screenshots/final_delivery_20261128/airflow_gold_run.jpg": "32F8FFFA229F2F59A57FEF7B42959FA8A65AF8DB13EA784AFFCBE0EA7BB76649",
+    "workshop_4/screenshots/final_delivery_20261128/airflow_silver_runs.jpg": "E5C182EC0E6BF278B74CF9D6C3A87077C48828FE1718871B62304E114FB6745C",
+    "workshop_4/screenshots/final_delivery_20261128/governance_1080p.jpg": "7A9CD7265BAD05814C63D7CAF4D52EDCEF60A9251DDB959828E21025D8D19E48",
+    "workshop_4/screenshots/final_delivery_20261128/governance_full.jpg": "558CF791ACC5A309B71EC87465FF4AB00424B58F50F5B77B56CFBFFCA9468E7F",
+    "workshop_4/screenshots/final_delivery_20261128/profile_station.jpg": "6746D0FB5F46504CF1794F384AF37AEE65D528D8904BCE24C6A7B409D4FC992C",
+    "workshop_4/screenshots/final_delivery_20261128/storytelling_1080p.jpg": "307340F3FC7CE76A86C8A75F965F0A77CDE22DADA644EB8E6B5DB1B9F88634DD",
+    "workshop_4/screenshots/final_delivery_20261128/storytelling_full.jpg": "B9BD253A08850FF72082CDCFC15C79B00D4355E48F0320D307765D78B4605528"
+  },
+  "weather_api_requests": 0,
+  "limitations": [
+    "Saved historical/replay Gold; current/county/CHI still pending.",
+    "See separately recorded integration/browser/source-export evidence."
+  ]
+}

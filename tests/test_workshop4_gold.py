@@ -342,6 +342,26 @@ class GoldLoaderTests(unittest.TestCase):
         with self.assertRaisesRegex(GoldValidationError, 'invalid_ingestion_counts'):
             load_manifest(self.root, path)
 
+    def test_pipeline_publication_uses_actual_new_gold_manifest(self):
+        self.prepare_publication()
+        config_path = self.root / 'config/workshop4_gold.json'
+        config = json.loads(config_path.read_text())
+        config['policy_mode'] = 'technical_invariants'
+        config_path.write_text(json.dumps(config))
+        base = copy.deepcopy(self.manifest)
+        gold = self.root / 'datalake_gold' / 'new_fixture'
+        gold.mkdir(parents=True)
+        (gold / 'manifest.json').write_text(json.dumps(base))
+        path, snapshot = publish_context(self.root, base_manifest_path='datalake_gold/new_fixture/manifest.json')
+        policy = snapshot.frame('quality_policy')
+        self.assertEqual(int(policy.threshold_value.notna().sum()), 2)
+        self.assertTrue(path.exists())
+
+    def test_pipeline_base_cannot_be_raw_or_silver(self):
+        self.prepare_publication()
+        with self.assertRaisesRegex(GoldValidationError, 'pipeline_base_outside_gold'):
+            publish_context(self.root, base_manifest_path='manifest.json')
+
 
 if __name__ == '__main__':
     unittest.main()

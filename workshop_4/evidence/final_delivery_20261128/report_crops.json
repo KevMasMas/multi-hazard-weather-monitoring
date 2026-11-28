@@ -1,0 +1,34 @@
+[
+  {
+    "source": "governance_full.jpg",
+    "region": "null-chart",
+    "box": [
+      38,
+      712,
+      944,
+      1126
+    ],
+    "target": "governance_quality.png"
+  },
+  {
+    "source": "storytelling_full.jpg",
+    "region": "station-chart",
+    "box": [
+      969,
+      752,
+      1882,
+      1166
+    ],
+    "target": "station_context.png"
+  },
+  {
+    "source": "airflow_gold_run.jpg",
+    "box": [
+      190,
+      235,
+      1870,
+      375
+    ],
+    "target": "airflow_run.png"
+  }
+]

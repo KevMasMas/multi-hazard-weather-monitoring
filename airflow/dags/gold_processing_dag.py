@@ -21,7 +21,15 @@ def gold_processing():
         context=get_current_context()
         return build_gold(Path('/opt/weather'),context['run_id'],context['logical_date'].isoformat())
 
-    summarize_silver()
+    @task(execution_timeout=timedelta(minutes=5))
+    def publish_dashboard_context(manifest_path):
+        from multi_hazard_weather_monitoring.dashboard_publication import publish_context
+        root = Path('/opt/weather')
+        path = Path(manifest_path).relative_to(root).as_posix()
+        result, _ = publish_context(root, 'config/workshop4_pipeline_gold.json', path)
+        return str(result)
+
+    publish_dashboard_context(summarize_silver())
 
 
 gold_processing()

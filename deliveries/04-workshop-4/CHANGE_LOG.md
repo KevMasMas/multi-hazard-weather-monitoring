@@ -279,3 +279,143 @@ Append entries; do not silently rewrite historical observations.
   stop your own terminal process with Ctrl+C. Default config pins unchanged saved
   Gold. A failed refresh retains the last good batch with a visible error. Review
   local edits selectively; preserve W3 files and avoid destructive resets.
+
+## 2026-11-28 — W4 pipeline integration and review package
+
+- **Objective:** finish the authorized two-dashboard delivery, expose the
+  classroom-style profiling HTML and generate the implementation PDF.
+- **Status:** technical saved-capture integration and application reproduction
+  verified; report/visual packages prepared for personal review. Final-project
+  gaps and personal/tag gates remain open.
+- **Branch/base:** `feat/workshop-4-analytics-dashboard` / `a47e745` working tree.
+  No commit, push, tag or submission. User confirmed Docker Engine running.
+- **Files:** Gold DAG, Compose mounts, publication/loader policy handling,
+  `config/workshop4_dashboard.json`, new pipeline/profile registries,
+  governance HTML routes/panel, W4 tests and verification/integration/reproduction/
+  packaging scripts. Added report source/assets/PDF, visual HTML/ZIP, LaTeX ZIP,
+  current Gold samples, ten actual screenshots and dated evidence. Updated work
+  board, context, root/W4 README, contracts, ADR 0011, plan, demo, evidence register,
+  submission manifest and dated delivery review. See Git diff for exact paths.
+- **Decisions:** consume the manifest returned by this exact Spark run; publish
+  complete validated snapshots atomically; default to latest complete W4 samples.
+  Configure only two existing technical invariants, retain 23 unavailable limits.
+  Serve original profiles after checksum checks; preserve all W3 submission bytes.
+- **Verification:** `w4_integration_gold_20261128T152829`; two Bronze + two Silver
+  + two-task Gold = 16 first-attempt successful tasks. 650/607 Gold rows,
+  14 audit rows; 27,391 snapshots -> 19,039 source records, 8,352 repeated exports.
+  Both browser headers refreshed to the same batch, no console errors or horizontal
+  overflow at 1920x1080. 58 application tests pass without errors/failures/skips;
+  the fresh local source clone plus current overlay passes 58 using the prepared
+  dependencies. Ten registered W3 artifact hashes remain unchanged.
+- **Evidence:** `workshop_4/evidence/integration_20261128/`,
+  `workshop_4/evidence/delivery_20261128/`, actual screenshots under
+  `workshop_4/screenshots/delivery_20261128/`, submission manifest and
+  `docs/reports/2026-11-28-workshop4-delivery-review.md`.
+- **Errors/corrections:** sandbox access initially made six existing sample files
+  appear deleted; elevated inspection confirmed they exist, with no restore/delete.
+  Windows long paths prevented an initial clone in the deep workspace; the source
+  reproduction now uses a validated short temporary directory with Git long paths.
+  A CSS response ResourceWarning was fixed by closing the test response; the rerun
+  was clean. Initial report references caused an almost empty last page; linked
+  reference labels and compact tables produced seven inspected pages. Tectonic
+  emitted underfull-box/fontconfig notices but generated the PDF without overflow.
+- **Limitations:** not a clean Docker/database rebuild; no current/county/CHI,
+  broader baseline or final DB interface; no supported second-source text comparison.
+  Personal review/acceptance is not inferred. No weather API calls were made.
+- **Input/handoff:** user started Docker externally and requested the final PDF
+  and course-style HTML. Kevin/Pablo should review the artifact index and documented
+  gaps, then choose a delivery commit/tag and push themselves if satisfied.
+- **Recovery:** preserve receipts and immutable W3 samples. Follow the dated review
+  and demo commands; do not reset volumes or enable live polling to view evidence.
+
+## 2026-11-28 — Direct submission files; no compressed archives
+
+- **Objective/input:** user clarified that compressed files are not accepted.
+- **Status:** submission adapted to two direct PDFs and GitHub, with supplementary
+  self-contained visual HTML. Sources remain individual repository files.
+- **Branch/base:** `feat/workshop-4-analytics-dashboard`, `a47e745`; no commit/push/tag.
+- **Files/decisions:** replaced ZIP generation with direct file registration in
+  `build_delivery.py`; added `build_visual_pdf.py`. Updated report submission
+  wording, regenerated implementation PDF and visual HTML; added visual PDF.
+  Updated README, work board, context, delivery review, plan, demo, report README,
+  evidence register and manifest. Two previously generated ZIPs were preserved
+  in ignored `data/curated/w4_superseded_archives_20261128/`, outside the delivery.
+- **Verification:** rendered both PDFs and checked page geometry; verified all ten
+  embedded JPEGs byte-for-byte against original captures and all manifest hashes.
+  Results are in the current final-review receipt. The previous 58 app tests and
+  successful pipeline are unchanged; they were not rerun for this format-only edit.
+- **Correction/limits:** supersedes earlier instructions to submit/extract ZIPs.
+  HTML profile hyperlinks point to separate repository files and require network
+  access; embedded screenshots remain available offline. HTML platform acceptance
+  is not assumed; the visual PDF is the direct submission artifact.
+- **Handoff/recovery:** submit the implementation PDF, visual PDF and GitHub link
+  after personal review; keep editable LaTeX/profile files in GitHub. Previous
+  archive receipts are historical. No API calls, personal approval or upload.
+
+## 2026-11-28 — Final delivery closure and clean-state verification
+
+- **Objective/input:** user requested the final delivery, removal of obsolete
+  work-in-progress wording and a commit suggestion, without automatic Git operations.
+- **Status:** direct implementation PDF (7 pages), visual PDF (5 pages), standalone
+  HTML, source files, presentation guide and current artifact manifest generated.
+  Technical scope is explicitly historical; absent calculations are not presented
+  as implemented or approved. Earlier working plans/evidence remain historical.
+- **Branch/base:** `feat/workshop-4-analytics-dashboard`, `a47e745`; no commit/push/tag/upload.
+- **Files/decisions:** consolidated current plan into a delivery implementation
+  record, preserving the prior plan in `deliveries/04-workshop-4/archive/`.
+  Updated root/W4/dashboard README, work board, context, demo, presentation guide,
+  dated review, report, visual generators and evidence register. Changed the
+  storytelling status card to Analysis scope / Historical; predictive wording
+  defines interpretation without an unfinished-task label. Technical invariants
+  retain their actual policy states. Fixed damaged Markdown encoding.
+- **Integration correction:** `run_integration.py` now accepts a validated loopback
+  `AIRFLOW_API_URL`, allowing an isolated Compose rehearsal at 18880/55433.
+  New `rehearse_clean_stack.py` clones/overlays sources, restores registered inputs
+  offline, checks its generated project identity, uses fresh volumes and cleans
+  up only that project. Source reproduction accepts a separate evidence folder.
+- **Exact verification:** final code passes 58 application tests, zero failures,
+  errors or skips; a current-source clone also passes 58. Main browser views
+  retain batch `w4_integration_gold_20261128T152829`, no console errors or horizontal
+  overflow at 1920x1080, and five/six chart roots of 320 pixels. Four new Dash
+  captures plus six preserved earlier pipeline/profile images form the visual set.
+- **Clean state:** project `w4clean20261128t172001` had new database/log volumes.
+  NOAA accepted 1,324 and GHCN 1,095 records; rejected and unchanged were zero.
+  Manual Gold `w4_integration_gold_20261128T172301` succeeded; 24,972 snapshots
+  reconciled to 19,039 unique records and 5,933 repeated exports, with 650/607
+  summary rows. The source-clone app suite passed 58. A first scheduled Gold also
+  ran when the new DAG was unpaused; the wrapper awaited the explicitly requested
+  manual run, preserving its actual identifier. Cleanup returned 0 with no isolated
+  volumes left. The existing built image/dependencies were reused, not reinstalled.
+- **Evidence:** `workshop_4/evidence/final_delivery_20261128/`,
+  `workshop_4/evidence/clean_stack_20261128T172001/`, current screenshots, final
+  submission manifest and dated review. Command output is preserved as `.txt`
+  because generic `.log` is ignored. Both PDF page sets were rendered/inspected;
+  final artifact hashes, embedded-image checks and bounded secret/diff checks are
+  registered in the final-review receipt. Ten W3 artifact hashes stay unchanged.
+- **Errors/corrections:** an initial fresh-DAG scheduled Gold preceded the manual
+  run; this was observed and allowed to complete rather than relabeled/removed.
+  Existing plan language was obsolete despite completed technical evidence; the
+  final plan now separates implemented components from interpretation boundaries.
+- **Limits:** historical 2021–2025 aggregates, one GHCN station and NOAA 2021 text;
+  live anomalies, county risk, validated CHI and a direct DB dashboard are not
+  implemented by this product. The report states this rather than hiding it.
+  No weather API calls, personal approvals or professor acceptance are invented.
+- **Handoff/recovery:** submit the two direct PDFs and GitHub link; use the
+  presentation guide and original main stack for the demonstration. Git release
+  actions are user-controlled. Reproduction creates only its isolated disposable
+  project; existing source evidence and original Docker volumes are preserved.
+
+## 2026-11-28 — Personal script excluded from the repository
+
+- **Objective/input:** user specified that the speaking script must not be on GitHub.
+- **Status/branch:** moved the untracked personal script outside the repository;
+  `feat/workshop-4-analytics-dashboard`, no commit or push.
+- **Changes:** removed active documentation links to the personal script; retained
+  the reproducible technical DEMO_GUIDE.md. Added an ignore rule for the former
+  script path to prevent accidental reintroduction. Earlier log mentions describe
+  historical work, not a submitted artifact.
+- **Verification:** personal copy preserved byte-for-byte; no script tracked in the
+  Git index; former path ignored; direct PDF/HTML artifact hashes unchanged.
+  No application or data changes; previous test evidence remains applicable.
+- **Handoff/recovery:** personal speaking material is maintained outside Git;
+  technical demonstration/setup instructions remain part of the repository.

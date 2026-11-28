@@ -1,36 +1,28 @@
 # Project Context
 
-## Active Workshop 4 working direction - 2026-11-27
+## Verified delivery checkpoint - 2026-11-28
 
-Kevin authorized starting W4 on `feat/workshop-4-analytics-dashboard` from
-committed W3 revision `8f2fb38`, with no commit/push. Follow-up work authorizes Gold mapping/design and then missing supported fields
-and a shared loader. A separate recorded-context publication preserves W3 bytes,
-adding 12 historical run rows, two replay-health rows and 25 unconfigured policy
-rows. The shared loader/data entry point passed 36 tests with zero skips and a
-saved-package verification. Both independent Dash apps now use that loader and
-have actual browser evidence and 55 passing W4 tests (36 data + 19 app, no skips).
-CHI/current/county, personal cross-review and Airflow integration of the context
-publication remain pending. Follow Workshop_4.pdf for two independent Plotly Dash
-applications: governance 8050 and storytelling 8051, both reading verified Gold
-Parquet. Current v2 inputs are `workshop_3/evidence/eda_20261124/gold_samples.json`.
-This supersedes earlier notes that treated two W4 apps/Gold as merely optional;
-it does not establish a professor clarification or personal review approval.
+The final W4 submission files are generated on
+`feat/workshop-4-analytics-dashboard`, with uncommitted work above `a47e745`.
+Saved captures passed two Bronze runs, two Silver runs and the two-task Gold run
+`w4_integration_gold_20261128T152829` (16 successful task instances).
+Both browser interfaces refreshed to that exact publication. Gold contains
+650 governance rows, 607 storytelling rows and 14 selected ingestion audits.
+The 58 W4 application tests pass without failures, errors or skips; a fresh
+local source clone with the current working-tree overlay also passes them using
+the prepared dependency environment. A separate isolated clone with fresh database volumes also completed Bronze,
+Silver, Gold and 58 application tests; its test containers/volumes were cleaned
+up without altering the demonstration database. The built image and prepared
+Python dependencies were reused.
+Ten registered W3 delivery files retain their hashes.
 
-The CourseProject final database/analytical-view interface remains an unresolved
-compatibility requirement. Gold provenance alone does not satisfy direct DB
-reads. Preserve the database and record the final interface/resolution separately.
-The workshop template's sentiment examples are limited here to actual 2021 NOAA
-narrative lexical tone, never public opinion or hazard severity. Unsupported
-source comparisons/fields remain explicit gaps, not fabricated charts.
-
-The four analysis perspectives guide communication, not four required models.
-Keep descriptive/diagnostic evidence and explicitly explain the predictive
-perspective as historical context plus future work requiring a target, suitable
-data and temporal validation. Do not omit it or claim hazard forecasts. Restrict
-prescriptive discussion to review priorities/limitations.
-Current historical Gold is 2021-2025, not full 2010-2025 coverage or current
-weather. County coverage/current comparisons/CHI require validation before display.
-See `docs/reports/2026-11-27-workshop4-kickoff.md` and the active W4 plan.
+The PDF, direct visual-documentation PDF/HTML and editable LaTeX sources are
+indexed in `workshop_4/README.md` and the submission manifest. Classroom-style
+YData HTML reports are linked from governance and remain unchanged as individual
+repository files. The standalone visual HTML embeds screenshots of the real apps. No weather API call, commit, push, tag, upload or personal approval
+is performed or inferred. This historical product does not calculate current NWS anomalies, county risk
+or a validated CHI and does not directly query the database. Tone analysis applies
+to NOAA only; NOAA/GHCN source comparison uses separate record volumes. Earlier dated checkpoints below are historical.
 
 ## Reopened W3 delivery and selected course methods - 2026-11-24
 

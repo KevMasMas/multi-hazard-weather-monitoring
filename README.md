@@ -1,19 +1,17 @@
 # Multi-Hazard Weather Impact Monitoring
 
-## Active work: Workshop 4
+## Workshop 4 — Final delivery
 
-Planning started on **27 November** on `feat/workshop-4-analytics-dashboard`,
-from W3 commit `8f2fb38`. See the [W4 index](workshop_4/README.md),
-[implementation plan](deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md) and
-[current task ownership](WORK_BOARD.md). The [Gold-to-chart contract](workshop_4/GOLD_DASHBOARD_MAPPING.md) and
-[two layout designs](workshop_4/design/DASHBOARD_DESIGN.md) are drafted with a
-real-file audit. Their personal cross-review remains pending; implementation
-of the independent apps at 8050/8051 was subsequently authorized by Kevin. The [shared Gold data layer](workshop_4/DATA_LAYER.md) now publishes bounded
-recorded context and passes 36 tests without skips. Both [Dash applications](workshop_4/DASHBOARDS.md) are now implemented and
-browser-reviewed with actual saved Gold. CHI/current/county and pipeline-to-app
-integration remain pending.
-The W4 Gold-read requirement and final-project database-read difference are
-[documented explicitly](docs/reports/2026-11-27-workshop4-kickoff.md).
+The [Workshop 4 delivery index](workshop_4/README.md) links the implementation
+PDF, visual PDF/HTML and editable LaTeX. On 28 November, saved captures passed
+Bronze → Silver → Gold in Airflow and both dashboards refreshed to the new batch.
+58 application tests pass without skips; ten registered W3 artifacts are unchanged.
+See [current ownership](WORK_BOARD.md), [implementation plan](deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md)
+and [delivery review](docs/reports/2026-11-28-workshop4-delivery-review.md).
+The delivered product analyzes historical NOAA/GHCN data and explicitly defines
+its station, text and aggregation scope. It does not calculate live anomalies,
+county risk or CHI. See the [demonstration instructions](deliveries/04-workshop-4/DEMO_GUIDE.md).
+No commit, push or tag is performed by this workflow.
 
 Semester project for **Data Analysis Programming (2026-II)**, Universidad Distrital
 Francisco Jose de Caldas. Team 9: Kevin David Rincon Valencia (20232020356) and
@@ -155,7 +153,7 @@ capture fails rather than silently constructing an unregistered partial file.
 | `deliveries/` | Per-workshop plans, change logs and demo guide |
 | `docs/` | Decisions, references, architecture and dated reviews |
 | `tests/` | Offline and isolated real-PostGIS checks |
-| `dashboard/` | Planned later-workshop dashboard |
+| `dashboard/` | Independent governance/storytelling Dash apps and shared utilities |
 
 Only the three selected sample Parquet files are exempted from the bulk-data
 ignore rules. Database/log volumes, environments and real credentials are not
@@ -167,7 +165,7 @@ committed.
 Kevin leads NOAA/database/CLI; Pablo leads GHCN/orchestration, with reciprocal
 review. Read [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for requirements,
 [AGENTS.md](AGENTS.md) for working rules and the active delivery change log for
-verified work. Current branch: `feat/workshop-3-quality-gold`; Kevin performs commit/push after review.
+verified work. Current branch: `feat/workshop-4-analytics-dashboard`; Git release operations are performed by the team.
 
 [Workshop 1](workshop_1/README.md) remains preserved, including its approved report,
 [source notebook](notebooks/01_source_profiling.ipynb), [mapping](workshop_1/mapping.md)

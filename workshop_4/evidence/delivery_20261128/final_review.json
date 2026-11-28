@@ -1,0 +1,124 @@
+{
+  "branch": "feat/workshop-4-analytics-dashboard",
+  "head": "a47e745f10533f03b8894726e481bc504fbc472d",
+  "artifact_hashes_match": true,
+  "registered_tests_and_screenshots_hashes_match": true,
+  "registered_w3_files_unchanged": 10,
+  "w1_w2_w3_working_tree_changes": false,
+  "original_profile_hashes_match": true,
+  "latex_overfull_boxes": 0,
+  "visual_html_local_links_valid": true,
+  "secret_check": {
+    "scope": "Tracked and unignored text files; bounded private-key/AWS/GitHub/OpenAI token patterns, not exhaustive",
+    "text_files_scanned": 429,
+    "findings": [],
+    "env_or_virtualenv_in_source_list": false
+  },
+  "git_diff_check": "pass",
+  "no_commit_push_tag_performed": true,
+  "weather_api_requests": 0,
+  "personal_review": "pending",
+  "remaining_gaps": [
+    "Current NWS Gold, county allocation, validated CHI and broader baseline",
+    "Final database-backed monitoring interface",
+    "Unsupported second narrative source comparison",
+    "Clean dependency installation and full Docker/database rebuild not rerun",
+    "Personal cross-review, delivery commit/tag and upload"
+  ],
+  "verified_at_utc": "2026-11-28T17:13:09.752412+00:00",
+  "artifacts": [
+    {
+      "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
+      "bytes": 679296,
+      "sha256": "FB63E6F4EAFD1AF0EC2620DF361D6C970C646E55859BCBAF37CABDF195045EED"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.pdf",
+      "bytes": 2520796,
+      "sha256": "743EAF3AF5E5606F88C96C42D310AACE0701569D75B44FD28DE61747C7D3B8D7"
+    },
+    {
+      "path": "workshop_4/Workshop_4_Visual_Documentation.html",
+      "bytes": 2865268,
+      "sha256": "52CF0CC35595F2348B93B26ED382EAD17FF932152AF315370469FE6AFA126E7E"
+    }
+  ],
+  "submission_format": "Two direct PDFs plus GitHub link; supplementary standalone HTML; no archives",
+  "pdf_geometry": {
+    "Workshop_4_Dashboard_Implementation_Report.pdf": [
+      {
+        "page": 1,
+        "words": 43,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 2,
+        "words": 504,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 3,
+        "words": 494,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 4,
+        "words": 344,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 5,
+        "words": 354,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 6,
+        "words": 466,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 7,
+        "words": 349,
+        "out_of_bounds_words": 0
+      }
+    ],
+    "Workshop_4_Visual_Documentation.pdf": [
+      {
+        "page": 1,
+        "words": 84,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 2,
+        "words": 38,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 3,
+        "words": 36,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 4,
+        "words": 68,
+        "out_of_bounds_words": 0
+      },
+      {
+        "page": 5,
+        "words": 92,
+        "out_of_bounds_words": 0
+      }
+    ]
+  },
+  "pdf_page_counts": {
+    "Workshop_4_Dashboard_Implementation_Report.pdf": 7,
+    "Workshop_4_Visual_Documentation.pdf": 5
+  },
+  "all_pages_rendered": true,
+  "visual_inspection": "All 7 report pages and all 5 visual-documentation pages inspected after rendering; no clipping or overlap observed",
+  "embedded_original_jpegs_verified": 10,
+  "compressed_submission_files": 0,
+  "format_only_change": true,
+  "application_and_pipeline_checks": "Previous successful checks preserved; not rerun for presentation-only changes",
+  "all_pages_rendered_and_visually_inspected": true
+}

@@ -1,0 +1,39 @@
+{
+  "verified_at_utc": "2026-11-28T17:24:09.065Z",
+  "manual_refresh": true,
+  "weather_api_requests": 0,
+  "desktop": {
+    "governance": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1905,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "width": 1920
+    },
+    "storytelling": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1905,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "width": 1920
+    }
+  },
+  "console_errors": {
+    "governance": [],
+    "storytelling": []
+  },
+  "scope": "Final presentation wording; same verified integration batch"
+}

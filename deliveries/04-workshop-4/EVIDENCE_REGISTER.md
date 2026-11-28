@@ -1,5 +1,45 @@
 # Workshop 4 evidence register
 
+## Final submission checkpoint — 2026-11-28
+
+- [Final regression and source/screenshot hashes](../../workshop_4/evidence/final_delivery_20261128/tests_and_artifacts.json): 58 passing tests, no skips; ten W3 hashes preserved.
+- [Final browser checks](../../workshop_4/evidence/final_delivery_20261128/browser_review.json): both apps, historical scope labels, 1920x1080 without overflow or console errors.
+- [Current-source clone check](../../workshop_4/evidence/final_delivery_20261128/source_reproduction.json): 58 passing application tests.
+- [Fresh-volume pipeline rehearsal](../../workshop_4/evidence/clean_stack_20261128T172001/verification.json): first insertion into an empty isolated database, successful source paths and Gold, 58 tests, successful test-only cleanup. Existing image/dependencies reused.
+- [Original final UI screenshots](../../workshop_4/screenshots/final_delivery_20261128/): four newly captured Dash views plus six preserved earlier pipeline/profile images, with capture provenance recorded in the final review.
+- [Submission manifest](SUBMISSION_MANIFEST.json), [final artifact review](../../workshop_4/evidence/final_delivery_20261128/final_review.json).
+
+Earlier dated checkpoints below retain their original validation scope and are
+not claims about the final current file hashes. The delivery uses direct PDF/HTML
+files; no archive is submitted. Personal/professor acceptance is not inferred.
+
+
+## Submission format correction — 2026-11-28
+
+User confirmed compressed files are not allowed. Current deliverables are the
+implementation PDF, separate visual documentation PDF and GitHub link. The
+supplementary visual HTML embeds original screenshots and opens directly; LaTeX
+and original profiling HTML remain individual repository files. No ZIP is listed
+in the current submission manifest. Prior dated compressed-format notes are
+superseded by this correction; analytical/test/pipeline results are unchanged.
+See the format-correction entry in the change log and
+`workshop_4/evidence/delivery_20261128/final_review.json` for current hashes.
+
+
+## Current delivery checkpoint — 2026-11-28
+
+This supersedes pending statements in the historical sections below. Personal
+approval and final-project monitoring gaps remain open.
+
+- [Integration receipt](../../workshop_4/evidence/integration_20261128/integration_20261128T152829.json): five successful DAG runs / 16 tasks, actual new Gold/context, exact counts/hashes and pause states.
+- [58 application tests and hashes](../../workshop_4/evidence/delivery_20261128/tests_and_artifacts.json): zero failures/errors/skips, browser evidence present, ten W3 hashes unchanged.
+- [Local source-clone reproduction](../../workshop_4/evidence/delivery_20261128/source_reproduction.json): 58 passing tests; prepared dependency environment reused, no clean database rebuild.
+- [Browser observations](../../workshop_4/evidence/delivery_20261128/browser_review.json): matching new run after refresh, no console errors, no horizontal overflow, station profiling HTML opened.
+- [Current publication](../../workshop_4/samples/dashboard_context_5a1be3af49c6/manifest.json): exact new Spark files and three recorded context tables, registered hashes/counts.
+- [Original screenshots](../../workshop_4/screenshots/delivery_20261128/), [crop coordinates](../../workshop_4/evidence/delivery_20261128/report_crops.json) and [PDF/package review](../../workshop_4/evidence/delivery_20261128/final_review.json).
+- [Submission artifact hashes](SUBMISSION_MANIFEST.json) and [delivery review](../../docs/reports/2026-11-28-workshop4-delivery-review.md).
+
+
 ## Latest application checkpoint - 2026-11-27
 
 Both Dash apps now have actual HTTP/browser evidence; earlier pending statements

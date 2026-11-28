@@ -1,0 +1,30 @@
+{
+  "schema_version": "dashboard-context-config-v1",
+  "base_index": "workshop_3/evidence/eda_20261124/gold_samples.json",
+  "base_index_sha256": "9F513EF5C9033795611E993FD0366A3700480C0E1F4B3C4989A066A5CA0816F6",
+  "base_manifest": "workshop_3/samples/eda_20261124/gold_manifest.json",
+  "output_folder": "workshop_4/samples",
+  "receipts": [
+    {
+      "kind": "historical_runs",
+      "path": "workshop_2/evidence/historical_airflow_runs.json",
+      "sha256": "18C17F1EBFDA7751BECBC1B77A9FABAD84D1435A02373565B08A40B33CCF1EEF"
+    },
+    {
+      "kind": "historical_runs",
+      "path": "workshop_3/evidence/runtime_20261123/historical_20261124T003243.json",
+      "sha256": "FAB0C76C8435B52F051E857AE493F7D3834427DC6C3745D1109664238DAAE8D6"
+    },
+    {
+      "kind": "incremental_replay",
+      "path": "workshop_3/evidence/incremental_replay.json",
+      "sha256": "FBDE7A133BC43DCE26BA27140897F204AAD0B8B6BA825B4D7507E6CB021C87CE"
+    },
+    {
+      "kind": "historical_runs",
+      "path": "workshop_4/evidence/integration_20261128/historical_20261128T152829.json",
+      "sha256": "C560F5AF4B61FC946F8AD857B94E402E5CB02FC2C468B4E2F56C1E245516A7BD"
+    }
+  ],
+  "policy_mode": "technical_invariants"
+}

@@ -73,21 +73,37 @@ def recorded_context(config, root, base):
         policy_status='unconfigured', policy_version='unconfigured-v1',
         reason='No reviewed numerical acceptance threshold is recorded.',
         batch_id=base.batch_id))
+    if config.get('policy_mode') == 'technical_invariants':
+        for name, value, operator in [('canonical_duplicate_key_fraction', 0.0, '<='),
+                                      ('schema_compliance_fraction', 1.0, '>=')]:
+            mask = policy.metric == name
+            policy.loc[mask, ['threshold_value', 'threshold_operator', 'policy_status',
+                              'policy_version', 'reason']] = [value, operator, 'technical_invariant',
+                'technical-invariants-v1', 'Existing canonical-key/structural validation invariant; not a meteorological threshold.']
     return {'ingestion_runs': pd.DataFrame(runs),
             'source_health': pd.DataFrame(health), 'quality_policy': policy}, evidence
 
 
-def publish_context(root, config_path='config/workshop4_gold.json'):
+def publish_context(root, config_path='config/workshop4_gold.json', base_manifest_path=None):
     root = Path(root).resolve()
     config_file = contained(root, config_path)
     config_body = read_bytes(config_file)
     config = json.loads(config_body)
-    base = load_portable(root, config['base_index'], config['base_index_sha256'])
+    if base_manifest_path is None:
+        base = load_portable(root, config['base_index'], config['base_index_sha256'])
+        original = json.loads(read_bytes(contained(root, config['base_manifest'])))
+        if digest(read_bytes(contained(root, config['base_manifest']))) != base.manifest_sha256:
+            raise GoldValidationError('base_manifest_mismatch')
+        index = json.loads(read_bytes(contained(root, config['base_index'])))
+    else:
+        base_path = contained(root, base_manifest_path)
+        if not base_path.is_relative_to(root / 'datalake_gold'):
+            raise GoldValidationError('pipeline_base_outside_gold')
+        base = load_manifest(root, base_manifest_path)
+        original = json.loads(read_bytes(base_path))
+        index = dict(outputs={n: dict(v, sample_path=v['path'])
+                              for n, v in original['outputs'].items()})
     extras, evidence = recorded_context(config, root, base)
-    original = json.loads(read_bytes(contained(root, config['base_manifest'])))
-    if digest(read_bytes(contained(root, config['base_manifest']))) != base.manifest_sha256:
-        raise GoldValidationError('base_manifest_mismatch')
-    index = json.loads(read_bytes(contained(root, config['base_index'])))
     identity = dict(batch_id=base.batch_id,
         config={'schema_version': SCHEMA, 'kind': 'recorded_dashboard_context'},
         base_manifest_sha256=base.manifest_sha256,
@@ -126,10 +142,13 @@ def publish_context(root, config_path='config/workshop4_gold.json'):
         manifest = dict(signature=token, identity=identity, outputs=outputs,
             generated_at_utc=datetime.now(timezone.utc).isoformat(),
             parent_gold_generated_at_utc=base.generated_at_utc,
-            limitations=['Offline context publication; not a new Spark/Airflow run.',
+            limitations=[('Context follows the selected new Spark Gold manifest; see the Airflow receipt.'
+                          if base_manifest_path else 'Offline context publication; not a new Spark/Airflow run.'),
                          'Ingestion chart covers selected recorded runs only.',
                          'Replay health is not live source freshness.',
-                         'Thresholds are explicitly unconfigured; no automatic pass/fail.',
+                         ('Two existing technical invariants are configured; other limits remain unconfigured.'
+                          if config.get('policy_mode') == 'technical_invariants' else
+                          'Thresholds are explicitly unconfigured; no automatic pass/fail.'),
                          'County/current/CHI/global keyword/record drill-down gaps remain.'])
         (staging / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n',
                                               encoding='utf-8', newline='\n')

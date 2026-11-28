@@ -31,6 +31,9 @@ x-airflow-common: &airflow-common
     - ./data:/opt/weather/data
     - ./datalake_silver:/opt/weather/datalake_silver
     - ./datalake_gold:/opt/weather/datalake_gold
+    - ./datalake_dashboard:/opt/weather/datalake_dashboard
+    - ./workshop_4:/opt/weather/workshop_4
+    - ./workshop_2/samples:/opt/weather/workshop_2/samples:ro
     - ./workshop_2/evidence:/opt/weather/workshop_2/evidence
     - ./workshop_3:/opt/weather/workshop_3
     - ./tests:/opt/weather/tests:ro

@@ -1,0 +1,453 @@
+{
+  "signature": "5A1BE3AF49C6F18B295AACC33964FADECF8E3EB3CA6EEBBC53B016E0DC157102",
+  "identity": {
+    "batch_id": "w4_integration_gold_20261128T152829",
+    "config": {
+      "schema_version": "weather-dashboard-gold-v1",
+      "kind": "recorded_dashboard_context"
+    },
+    "base_manifest_sha256": "73E74E7B1742C39F6EB723ABAB0ABF92717AD599D42B307AF7CA9C65E00B73D6",
+    "base_signature": "04A37A58A0499765EA5C8BA35B9B19CDC2C3D8E64D35B37F591866DD72EEFEF5",
+    "config_sha256": "C107A059843372C9EA7B90060BB86EF5977848B3B1F76B9FDF99D3A9F85C32EA",
+    "receipts": {
+      "workshop_2/evidence/historical_airflow_runs.json": "18C17F1EBFDA7751BECBC1B77A9FABAD84D1435A02373565B08A40B33CCF1EEF",
+      "workshop_3/evidence/runtime_20261123/historical_20261124T003243.json": "FAB0C76C8435B52F051E857AE493F7D3834427DC6C3745D1109664238DAAE8D6",
+      "workshop_3/evidence/incremental_replay.json": "FBDE7A133BC43DCE26BA27140897F204AAD0B8B6BA825B4D7507E6CB021C87CE",
+      "workshop_4/evidence/integration_20261128/historical_20261128T152829.json": "C560F5AF4B61FC946F8AD857B94E402E5CB02FC2C468B4E2F56C1E245516A7BD"
+    },
+    "implementation_sha256": "E86A8E7BA2861B2C61DEB9DA629B15B9CDCA7BE8B476C1EC007B10AFE1BCC07A"
+  },
+  "outputs": {
+    "governance": {
+      "path": "workshop_4/samples/dashboard_context_5a1be3af49c6/governance.parquet",
+      "rows": 650,
+      "sha256": "37A1501729861F95148A4E6C5A44C6C58B3D620263C488A6E990A5F0810728DE",
+      "bytes": 10140,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "population",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "numerator",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "denominator",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          }
+        ]
+      },
+      "writer": "spark_parquet_linux"
+    },
+    "storytelling": {
+      "path": "workshop_4/samples/dashboard_context_5a1be3af49c6/storytelling.parquet",
+      "rows": 607,
+      "sha256": "6E817156DE69CD328125E85B1E0B2254F11F14D9EA72F0D9DA235473E7588E9C",
+      "bytes": 25457,
+      "schema": {
+        "type": "struct",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "event_type",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "geographic_scope",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "severity_unit",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "record_count",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "measured_count",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "mean_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "min_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "max_value",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "observed_dates",
+            "type": "long",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "missing_point_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "precipitation_total_mm",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "analysis_type",
+            "type": "string",
+            "nullable": false,
+            "metadata": {}
+          },
+          {
+            "name": "text_record_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "mean_sentiment_score",
+            "type": "double",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "positive_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "neutral_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "negative_count",
+            "type": "long",
+            "nullable": true,
+            "metadata": {}
+          },
+          {
+            "name": "top_keywords_json",
+            "type": "string",
+            "nullable": true,
+            "metadata": {}
+          }
+        ]
+      },
+      "writer": "spark_parquet_linux"
+    },
+    "ingestion_runs": {
+      "path": "workshop_4/samples/dashboard_context_5a1be3af49c6/ingestion_runs.parquet",
+      "rows": 14,
+      "bytes": 9883,
+      "sha256": "48AC3112152BB03B44CFCAFA097F6A72DBC7C21BEADE1462A30A42585B7988C6",
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "run_id",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "started_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "finished_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "rows_read",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_accepted",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_unchanged",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_rejected",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_path",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_sha256",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "data_mode",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "source_health": {
+      "path": "workshop_4/samples/dashboard_context_5a1be3af49c6/source_health.parquet",
+      "rows": 2,
+      "bytes": 7771,
+      "sha256": "FC93E1D6DA1BCF945010F666376B6261388F612DC5013C69A1C99E51D22743CA",
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "namespace",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recorded_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_successful_query_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_recorded_query_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_complete",
+            "type": "bool",
+            "nullable": true
+          },
+          {
+            "name": "health_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_path",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_sha256",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "quality_policy": {
+      "path": "workshop_4/samples/dashboard_context_5a1be3af49c6/quality_policy.parquet",
+      "rows": 25,
+      "bytes": 5583,
+      "sha256": "D9A997B0AABA24A0C48D123689EA399B510E871F0F2A3D4F67928BD4F25FA546",
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "metric",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "threshold_value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "threshold_operator",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "policy_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "policy_version",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    }
+  },
+  "generated_at_utc": "2026-11-28T15:30:40.775734+00:00",
+  "parent_gold_generated_at_utc": "2026-11-28T15:30:36.576945+00:00",
+  "limitations": [
+    "Context follows the selected new Spark Gold manifest; see the Airflow receipt.",
+    "Ingestion chart covers selected recorded runs only.",
+    "Replay health is not live source freshness.",
+    "Two existing technical invariants are configured; other limits remain unconfigured.",
+    "County/current/CHI/global keyword/record drill-down gaps remain."
+  ]
+}

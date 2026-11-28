@@ -1,6 +1,7 @@
 """Run W4 regression checks and register app/browser evidence, without live APIs."""
 from datetime import datetime, timezone
 import hashlib
+import argparse
 import importlib.metadata
 import json
 from pathlib import Path
@@ -17,6 +18,10 @@ def sha(path):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--evidence-dir', default='workshop_4/evidence/dashboards_20261127')
+    parser.add_argument('--screenshots', default='workshop_4/screenshots')
+    args = parser.parse_args()
     suite = unittest.defaultTestLoader.discover(str(ROOT / 'tests'), pattern='test_workshop4*.py')
     result = unittest.TextTestRunner(verbosity=1).run(suite)
     if not result.wasSuccessful():
@@ -30,7 +35,9 @@ def main():
         ROOT / 'src/multi_hazard_weather_monitoring/dashboard_gold.py',
         ROOT / 'src/multi_hazard_weather_monitoring/dashboard_publication.py',
         ROOT / 'requirements-workshop4.txt', Path(__file__)]
-    out = ROOT / 'workshop_4/evidence/dashboards_20261127'
+    out = (ROOT / args.evidence_dir).resolve()
+    if not out.is_relative_to((ROOT / 'workshop_4/evidence').resolve()):
+        raise ValueError('Evidence outside W4')
     out.mkdir(parents=True, exist_ok=True)
     browser = out / 'browser_review.json'
     if browser.exists():
@@ -42,7 +49,7 @@ def main():
             assert all(h >= 320 for h in size['chartHeights'])
             assert review['console_errors'][name] == []
         files.append(browser)
-        files += sorted((ROOT / 'workshop_4/screenshots').glob('*.jpg'))
+        files += sorted((ROOT / args.screenshots).glob('*.jpg'))
     receipt = dict(executed_at_utc=datetime.now(timezone.utc).isoformat(),
         tests_run=result.testsRun, failures=len(result.failures), errors=len(result.errors),
         skipped=len(result.skipped), suites=['test_workshop4_gold.py', 'test_workshop4_dashboards.py'],
@@ -51,9 +58,9 @@ def main():
                   ['dash', 'plotly', 'dash-bootstrap-components', 'pandas', 'pyarrow']},
         browser_evidence_present=browser.exists(), w3_artifacts_unchanged=len(previous['artifacts']),
         source_and_artifact_sha256={p.relative_to(ROOT).as_posix(): sha(p) for p in files},
-        weather_api_requests=0, new_airflow_runs=0,
+        weather_api_requests=0,
         limitations=['Saved historical/replay Gold; current/county/CHI still pending.',
-                     'No clean-clone or pipeline-triggered UI refresh claim.'])
+                     'See separately recorded integration/browser/source-export evidence.'])
     (out / 'tests_and_artifacts.json').write_text(json.dumps(receipt, indent=2) + '\n',
                                                encoding='utf-8', newline='\n')
     print(json.dumps({k: receipt[k] for k in ['tests_run', 'failures', 'errors', 'skipped',

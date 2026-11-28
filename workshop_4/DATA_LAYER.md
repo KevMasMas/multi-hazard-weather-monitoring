@@ -1,5 +1,22 @@
 # Shared dashboard Gold data layer
 
+## Current publication - 2026-11-28
+
+The earlier dated snapshot descriptions below remain historical. Gold now runs
+`publish_dashboard_context` after `summarize_silver` in Airflow and produces
+`workshop_4/samples/dashboard_context_5a1be3af49c6/manifest.json` for the successful
+W4 integration run. Both apps default to the latest complete verified manifest
+in `workshop_4/samples` (`config/workshop4_dashboard.json`). No raw/Silver reads
+occur in application callbacks. The publication copies the exact new Spark Gold
+files and adds 14 recorded audit rows, two saved-replay health rows and 25
+policy rows. Two existing technical invariants are explicit: duplicate key
+fraction <= 0 and structural compliance fraction >= 1. The remaining 23 are
+unconfigured; these are not meteorological thresholds or personal approvals.
+`config/workshop4_pipeline_gold.json` registers exact saved receipts and this
+policy mode. Legacy frozen publication remains reproducible with its original
+configuration. See the current delivery review and integration receipt.
+
+
 Status (2026-11-27): implemented and verified locally; UI, Airflow integration
 of this publication and personal cross-review remain pending. This extends the
 W4-01 mapping without modifying the previous W3 delivery.

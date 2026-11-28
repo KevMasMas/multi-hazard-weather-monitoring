@@ -1,18 +1,11 @@
-# Dash applications
+# Dashboard applications
 
-Two independent local applications share dashboard/data.py and the validated
-Gold snapshot loader. Full [startup, chart and evidence documentation](../workshop_4/DASHBOARDS.md)
-explains filters, refresh behavior and remaining monitoring gaps.
+Two independent Plotly Dash entry points use the shared verified Gold loader:
+`governance_app.py` on 8050 and `storytelling_app.py` on 8051.
+Start them from the repository root with the isolated `.venv-w4` Python.
 
-With .venv-w4 prepared using requirements.txt, start each in its own terminal:
-
-```powershell
-.\.venv-w4\Scripts\python.exe dashboard/governance_app.py
-.\.venv-w4\Scripts\python.exe dashboard/storytelling_app.py
-```
-
-Governance runs at 127.0.0.1:8050; storytelling at 127.0.0.1:8051.
-Use Ctrl+C in the corresponding terminal to stop your own process.
-Both read Gold Parquet only, serve local assets, use debug=False and make no
-weather API calls. Current data is a historical snapshot with recorded replay
-context; county/current/CHI outputs are not implemented.
+See `../workshop_4/DASHBOARDS.md` for setup, data semantics, refresh and verification.
+The delivered dataset contains historical NOAA/GHCN aggregates and saved processing
+context. It does not provide live anomalies, county risk or CHI calculations.
+Callbacks read only validated Gold; profiling links serve separately registered
+unchanged HTML evidence. No dashboard calls weather APIs.

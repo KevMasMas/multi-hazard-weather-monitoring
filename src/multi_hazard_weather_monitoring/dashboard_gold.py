@@ -187,10 +187,20 @@ def _validate_values(frames):
             raise GoldValidationError('invalid_replay_health')
     if 'quality_policy' in frames:
         policy = frames['quality_policy']
-        if (policy.metric.duplicated().any() or set(policy.metric) != set(gov.metric)
-                or not (policy.policy_status == 'unconfigured').all()
-                or policy[['threshold_value', 'threshold_operator']].notna().any().any()):
+        if policy.metric.duplicated().any() or set(policy.metric) != set(gov.metric):
             raise GoldValidationError('unsupported_threshold_policy')
+        for row in policy.itertuples():
+            if row.policy_status == 'unconfigured':
+                if pd.notna(row.threshold_value) or pd.notna(row.threshold_operator):
+                    raise GoldValidationError('unsupported_threshold_policy')
+            elif row.policy_status == 'technical_invariant':
+                allowed = {'canonical_duplicate_key_fraction': (0.0, '<='),
+                           'schema_compliance_fraction': (1.0, '>=')}
+                if ((row.threshold_value, row.threshold_operator) != allowed.get(row.metric)
+                        or row.policy_version != 'technical-invariants-v1'):
+                    raise GoldValidationError('unsupported_threshold_policy')
+            else:
+                raise GoldValidationError('unsupported_threshold_policy')
 
 
 def _load(root, body, overrides=None):

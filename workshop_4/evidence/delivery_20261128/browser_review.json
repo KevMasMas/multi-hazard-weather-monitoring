@@ -1,0 +1,46 @@
+{
+  "verified_at_utc": "2026-11-28T15:36:30.874Z",
+  "desktop": {
+    "governance": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1905,
+      "height": 1080,
+      "scrollWidth": 1905,
+      "width": 1920
+    },
+    "storytelling": {
+      "chartHeights": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "clientWidth": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "width": 1920
+    }
+  },
+  "console_errors": {
+    "governance": [],
+    "storytelling": []
+  },
+  "pipeline_refresh": {
+    "governance_before": "Batch: w3_runtime_gold_20261125T000455 · Spark data generated: 2026-11-25T00:06:29.249298+00:00 · Context published: 2026-11-27T23:24:03.793726+00:00",
+    "storytelling_before": "Batch: w3_runtime_gold_20261125T000455 · Spark data generated: 2026-11-25T00:06:29.249298+00:00 · Context published: 2026-11-27T23:24:03.793726+00:00",
+    "governance_after": "Batch: w4_integration_gold_20261128T152829 · Spark data generated: 2026-11-28T15:30:36.576945+00:00 · Context published: 2026-11-28T15:30:40.775734+00:00",
+    "storytelling_after": "Batch: w4_integration_gold_20261128T152829 · Spark data generated: 2026-11-28T15:30:36.576945+00:00 · Context published: 2026-11-28T15:30:40.775734+00:00",
+    "manual_refresh": true
+  },
+  "profile_html_opened": true,
+  "airflow_run_id": "w4_integration_gold_20261128T152829",
+  "weather_api_requests": 0
+}

@@ -1,0 +1,72 @@
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+0/2 Silver runs succeeded
+1/2 Silver runs succeeded
+1/2 Silver runs succeeded
+1/2 Silver runs succeeded
+2/2 Silver runs succeeded
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: queued
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: running
+W4 Gold: success
+Evidence: workshop_4/evidence/integration_20261128/integration_20261128T172301.json

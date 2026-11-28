@@ -1,0 +1,12 @@
+{
+  "reports": {
+    "station": {
+      "path": "workshop_3/profiling/ghcn_station_quality.html",
+      "sha256": "23BE939223E922D477C9EEDFB5456DDFB8E725866E05A7AF1AA6143B8F3A39A6"
+    },
+    "sources": {
+      "path": "workshop_3/profiling/silver_source_quality.html",
+      "sha256": "DFE189C6F4E7F9DC1E30ACB65B00BDB60F990C9F46BCF54F131754CD26488887"
+    }
+  }
+}

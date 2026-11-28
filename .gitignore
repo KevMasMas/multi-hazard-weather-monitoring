@@ -40,6 +40,9 @@ data/processed/
 data/curated/
 datalake_silver/
 datalake_gold/
+datalake_dashboard/
+workshop_4/report/main.pdf
+workshop_4/report/*.xdv
 data/bronze/
 data/gold/
 *.parquet
@@ -65,3 +68,6 @@ docker/package-cache/*.tar.gz
 postgres-data/
 airflow/logs/
 airflow/plugins/__pycache__/
+
+# Personal presentation script is maintained outside this repository.
+/workshop_4/PRESENTATION_GUIDE.md

@@ -94,9 +94,16 @@ def governance_view(snapshot, error, sources, field, start, end, variable, popul
     ledger = g[['source', 'metric', 'variable', 'unit', 'population', 'period', 'value',
                 'numerator', 'denominator', 'method', 'status']].copy()
     if 'quality_policy' in snapshot.datasets:
-        ledger = ledger.merge(snapshot.frame('quality_policy')[['metric', 'policy_status']], on='metric', how='left')
+        ledger = ledger.merge(snapshot.frame('quality_policy')[['metric', 'threshold_value',
+            'threshold_operator', 'policy_status', 'reason']], on='metric', how='left')
     sections.append(panel('Quality ledger', [table(ledger, 'quality-table')],
-        'Full batch · filter/sort the table. Numerical acceptance thresholds are unconfigured; no automatic pass/fail.'))
+        'Full batch · technical invariant limits are shown when configured; other metrics are descriptive review indicators without operational acceptance limits.'))
+    sections.append(panel('Classroom-style exploratory HTML reports', [html.P(
+        'YData Profiling reports generated in Workshop 3 following the instructor notebook. '
+        'They describe the recorded Silver review population, not live weather or the newest Gold batch.'),
+        html.A('Open station profile HTML', href='/profiles/station', target='_blank', rel='noopener'),
+        html.Span(' · '), html.A('Open source-quality profile HTML', href='/profiles/sources',
+                               target='_blank', rel='noopener')]))
     return html.Div(sections)
 
 
@@ -152,7 +159,7 @@ def storytelling_view(snapshot, error, start, end, event_type, variable, keyword
         html.Div([metric('NOAA reported records', number(count) if len(noaa) else 'No matching data', 'Selected months and event type'),
             metric('Station scope', 'USW00013967', f'{variable} · station-only measurements'),
             metric('Narratives in selection', number(int(text.text_record_count.sum())) if len(text) else 'Unavailable', 'Registered NOAA 2021 text only'),
-            metric('Current / county / CHI', 'Pending', 'No validated current or regional score in this Gold')], className='metrics'),
+            metric('Analysis scope', 'Historical', 'NOAA records and USW00013967 station measurements')], className='metrics'),
         html.Div([panel('What was reported over time?', [graph(event_fig, 'event-chart')],
                         f'{start} to {end} · {event_type if event_type != "__all__" else "all available NOAA types"}'),
                   panel('Station measurements through the observed years', [graph(station_fig, 'station-chart')],
@@ -170,7 +177,8 @@ def storytelling_view(snapshot, error, start, end, event_type, variable, keyword
             'No automated emergency recommendation is generated.')], 'Descriptive context and exploratory diagnostic interpretation.'),
         panel('Predictive perspective and limitations', [html.P(
             'This system does not forecast future weather hazards. Historical seasonal patterns provide context '
-            'for interpreting current conditions, but they are not predictions. Predictive modeling remains '
-            'future work and would require a defined prediction target, suitable data, and temporal validation.'),
-            html.P('This version displays historical observations; it does not yet compare live conditions '
-                     'with a seasonal baseline. County allocation, CHI and operational freshness remain pending.')])])
+            'for interpreting observed conditions. Historical patterns are not forecasts. No trained prediction '
+            'model or operational warning is represented in these views.'),
+            html.P('The displayed results cover recorded historical observations. Station averages describe '
+                     'USW00013967; these aggregate views do not calculate county risk, a Compound Hazard Index '
+                     'or live-condition anomalies.')])])

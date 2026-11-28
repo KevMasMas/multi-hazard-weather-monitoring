@@ -49,3 +49,9 @@ workshop_4/samples/**/*.parquet binary
 workshop_4/samples/**/*.json -text
 workshop_4/evidence/**/*.json -text
 workshop_4/evidence/**/*.csv -text
+
+# W4 submitted artifacts preserve their recorded bytes.
+workshop_4/*.pdf binary
+workshop_4/*.zip binary
+workshop_4/*.html -text
+workshop_4/screenshots/**/*.jpg binary

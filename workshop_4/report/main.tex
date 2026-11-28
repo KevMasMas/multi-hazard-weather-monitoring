@@ -1,0 +1,438 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=1.65cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,array,tabularx,ragged2e,enumitem,caption}
+\usepackage[table]{xcolor}
+\usepackage{hyperref,xurl,amsmath,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{HeaderBlue}{HTML}{1F4E79}
+\hypersetup{colorlinks=true,linkcolor=HeaderBlue,urlcolor=HeaderBlue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.24em}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\setlist{leftmargin=*,nosep}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\input{results.tex}
+\begin{document}
+\input{cover.tex}
+\pagenumbering{arabic}
+{\Large\bfseries Workshop No. 4: Dashboard Implementation Report}
+
+\section{Executive summary}
+Team 9 implements two independent Plotly Dash applications for the Oklahoma
+Multi-Hazard Weather Impact Monitoring project: a technical governance dashboard
+at port 8050 and a functional storytelling dashboard at port 8051. Both use
+Pandas to read a single validated Gold publication; neither calls weather APIs
+or reads raw/Silver data in its callbacks. Local assets make the presentation
+independent of a chart or stylesheet CDN.
+
+On 28 November 2026, registered NOAA and GHCN captures were reprocessed through
+Bronze and Silver, followed by a successful two-task Airflow Gold run. PySpark
+consolidated \SnapshotRows{} exported rows into \UniqueRecords{} unique source
+records, retaining \GovernanceRows{} governance and \StoryRows{} storytelling
+summaries. The added publication task then produced the context Parquet tables
+needed by the interfaces. Both live browser interfaces changed from the previous
+W3 batch to \GoldRun{} after manual refresh.
+
+The current application test suite passes \TestsPassed{} tests without skips.
+A fresh local Git clone with the current working files also passes the
+application suite without copying ignored datasets or environments. Execution
+evidence separates the presentation batch from the isolated reproduction test.
+The delivery includes real screenshots, this report, editable LaTeX, visual
+documentation in HTML, and the original classroom-style YData Profiling reports.
+
+\textbf{Scope.} These are historical analytical dashboards, not a live regional
+warning service. County allocation, a validated Compound Hazard Index (CHI),
+current-versus-baseline monitoring and the final project's database-read interface
+are outside the calculations represented by this historical publication. The weather-specific adaptation and
+the unsupported second-text-source comparison are stated explicitly below.
+
+\section{Course correspondence and functional user}
+The Workshop 4 guide requires two separate Gold-backed dashboards, professional
+visual design, integration verification, real visual evidence and reproducibility
+\cite{w4}. The visualization slides distinguish governance for a technical
+audience from storytelling for a functional user and introduce Dash layouts,
+callbacks and chart interaction \cite{visualization}. The implementation follows
+that division and the layouts prepared before coding.
+
+The functional user is an analyst reviewing reported weather conditions and
+source coverage in Oklahoma. The governance audience additionally needs to
+inspect missingness, duplicate keys, methods and processing evidence. Existing
+W1 user stories cover regional recent events, seasonal comparison, provenance,
+filters, freshness/completeness and optional evidence export. This delivery
+supports source/time/type filtering, historical context, batch traceability and
+quality review; it does not claim all regional/current stories are complete.
+
+The workshop template describes opinion data from an API and a scraper, whereas
+the assigned project uses NOAA Storm Events, GHCN-Daily and NWS
+\cite{project}. We retain the requested dashboard architecture and show
+lexical tone/keywords only for the actual registered NOAA narratives. A
+NOAA/GHCN volume comparison is available; it is not a claim to implement a
+two-source public-opinion sentiment comparison. These narrative labels measure
+neither meteorological severity nor public opinion.
+
+\section{Technical architecture and integration adjustments}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[box/.style={draw=HeaderBlue,rounded corners,align=center,
+  font=\small,text width=2.25cm,minimum height=1cm},>=Latex]
+\node[box](capture){Registered\ saved captures};
+\node[box,right=0.32cm of capture](bronze){Bronze DAG\ raw + manifest};
+\node[box,right=0.32cm of bronze](silver){Silver DAG\ FileSensor, DB};
+\node[box,right=0.32cm of silver](gold){Gold DAG\ PySpark};
+\node[box,right=0.32cm of gold](publish){Context task\ atomic manifest};
+\draw[->](capture)--(bronze);\draw[->](bronze)--(silver);
+\draw[->](silver)--(gold);\draw[->](gold)--(publish);
+\node[box,below=0.85cm of gold](gov){Governance\ Dash :8050};
+\node[box,below=0.85cm of publish](story){Storytelling\ Dash :8051};
+\node[box,below=0.85cm of silver](html){Saved YData\ HTML profiles};
+\draw[->](publish.south west)--(gov.north east);
+\draw[->](publish)--(story);\draw[dashed,->](html)--(gov);
+\end{tikzpicture}
+\caption{Verified saved-capture workflow. The integration command waits for the
+two historical source paths before triggering Gold; it does not imply a new
+automatic Silver-to-Gold trigger. The Gold-to-context dependency is implemented
+inside the Gold DAG. HTML profiles are saved supporting evidence.}
+\end{figure}
+
+\subsection{Changes made in this workshop}
+The original W3 Gold aggregation remains in PySpark. W4 adds a dependent
+\path{publish_dashboard_context} task after \path{summarize_silver}. It consumes
+the exact manifest returned by that run rather than the frozen W3 sample index.
+It copies the two core Parquet files unchanged and materializes three small
+context tables from checksum-registered execution receipts. A staging directory
+is validated before atomic publication; identical retries verify and reuse the
+same publication instead of duplicating it.
+
+Compose now mounts the bounded W4 publication area and the referenced saved
+samples. Dash remains in a separate Python environment; its dependency stack is
+not installed into the Airflow image. The integration command executes the
+historical DAG paths, registers their actual receipts, triggers Gold and records
+task states and hashes. Demonstrated DAGs are paused afterwards and NWS polling
+is disabled. No weather network request was made.
+
+\subsection{Shared loader and publication contract}
+Both applications call \path{dashboard/data.py}. The loader checks the manifest
+identity checksum, schema version and roles, relative path containment, physical
+types/columns, file hashes, row counts, required values, same batch identity and
+unique aggregation keys. It reconciles source counts and narrative populations,
+and checks keyword JSON and context semantics before exposing a snapshot.
+The checksum is a reproducibility mechanism, not an authenticated signature.
+
+The default now selects the latest complete publication under the configured
+W4 samples folder. Governance and storytelling files are never selected by
+independent filename globs. The loader reads and hashes the same in-memory bytes
+that Pandas opens. Callbacks receive frame copies. A failed refresh retains the
+last good snapshot while displaying an error; an initial failure displays no
+verified data. Publication time, upstream Spark generation time and source
+observation time are distinct concepts.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{L{3.5cm}rY}\toprule
+Gold table & Rows & Interpretation \\\midrule
+Governance & \GovernanceRows & Source-aware quality and distribution metric rows. \\
+Storytelling & \StoryRows & Monthly source/type/unit weather and bounded text summaries. \\
+Ingestion runs & \RunAudits & Selected recorded run times and read/accepted/unchanged/rejected counts. \\
+Source health & 2 & Saved NWS replay state, not current source availability. \\
+Quality policy & 25 & Two technical invariants; other acceptance thresholds unconfigured. \\
+\bottomrule\end{tabularx}
+\caption{The verified Gold publication. Metric rows and replay exports are not
+independent weather events.}\end{table}
+
+\section{Governance dashboard}
+\subsection{Layout and KPI mapping}
+The technical interface begins with explicit source/period controls and a
+historical-data badge, followed by four cards, source-aware charts and a paged
+quality ledger. The ledger supports native filtering/sorting and retains the
+metric population, period, units, method, numerator/denominator and status.
+The source selector applies to compatible quality panels. Month controls apply
+to weather-volume charts, not to full-batch cards or independent audit dates.
+
+{\small
+\begin{longtable}{L{3.4cm}L{4.9cm}L{8.0cm}}
+\toprule Component & Gold mapping & Interpretation and control \\\midrule\endhead
+Summary cards & unique\_records; null\_fraction; canonical\_duplicate\_key\_fraction; schema\_compliance\_fraction &
+\UniqueRecords{} unique source records; selected-field missingness is a ratio of
+summed numerators/denominators. Duplicate keys are post-selection; structural
+compliance does not certify all meteorological QC. \\
+Missingness bars & null\_fraction by source/variable & Ordered horizontal bars;
+expected daily-date versus UTC-instant exclusivity is labeled not-applicable. \\
+Weather-record volume & monthly\_records & Source/event observation months;
+this is not ingestion frequency. \\
+Outlier review & iqr\_review\_fraction; zscore\_review\_fraction & Select variable,
+unit-compatible population and period. Undefined scale stays unavailable;
+extreme observations are retained for review. \\
+Replay comparison & snapshot\_rows; unique\_records & Repeated exports are
+distinguished from duplicate business keys or independent storms. \\
+Ingestion-date volume & ingestion\_runs rows\_read & Real recorded UTC run dates,
+including unchanged processing; the selected receipt history is not complete. \\
+Health and ledger & source\_health; quality\_policy & Replay namespace and
+incomplete KOKC coverage remain visible; policy provenance accompanies limits. \\
+\bottomrule
+\end{longtable}}
+
+\subsection{Quality thresholds and unavailable states}
+Two configured limits represent existing technical invariants: canonical
+duplicate-key fraction must be at most 0 and structural-schema compliance
+fraction must be at least 1. They follow the implemented canonical uniqueness
+and structural validation checks. They are not official NOAA thresholds or a
+claim of personal team approval. Remaining numerical acceptance limits are
+explicitly unconfigured. In particular, the class IQR multiplier 1.5 and absolute
+Z-score threshold 3 define flagging methods, not acceptable outlier-rate limits.
+
+Missing or stale required measurements are not converted into zero hazard.
+For all-days precipitation, a zero IQR makes that review rate unavailable; the
+positive-precipitation population remains separately selectable. Source nulls
+and undefined values are reported rather than silently clipped or imputed.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.84\textwidth]{assets/governance_quality.png}
+\caption{Actual source-specific missingness chart from the integrated publication.
+The large expected timestamp/date null fractions are not automatically errors.}
+\end{figure}
+
+\section{Storytelling dashboard}
+\subsection{Narrative layout and user-story coverage}
+The functional interface proceeds from overview cards to historical activity,
+station context, source comparisons, narrative text and limitations. Titles use
+plain language and each chart identifies its source and unit/window. NOAA
+reported event records and GHCN station measurements have different populations;
+they are not combined into a common severity total.
+
+{\small
+\begin{longtable}{L{3.8cm}L{5.3cm}L{7.2cm}}
+\toprule View & Data/aggregation & Rationale and limitation \\\midrule\endhead
+Event activity & Monthly NOAA record\_count, filtered by type & Reported records,
+not independent storms; statewide reporting scope. \\
+Station context & GHCN monthly TMAX/TMIN mean\_value or PRCP total & One station,
+USW00013967. Temperature means and rain totals retain their physical units. \\
+Source comparison & Separate monthly source record counts & Explains coverage
+and volume; does not measure relative hazard intensity or two-source sentiment. \\
+Tone distribution & Sum positive/neutral/negative counts & Three-category donut
+for the actual 1,324 registered NOAA 2021 narratives only. \\
+Tone trend & Sum(score $\times$ text count) / sum(text count) & Population-weighted
+monthly lexical score; months without text are unavailable, not neutral. \\
+Top keywords & Stored top five in one month/type/unit group & Sort by frequency
+with deterministic ties. Color uses the stored associated lexical score;
+truncated group lists cannot establish an exact global corpus ranking. \\
+Summary and limits & Deterministic wording from visible figures & Descriptive
+context, source coverage and explicit predictive/monitoring limitations. \\
+\bottomrule
+\end{longtable}}
+
+The actual tone labels are 445 positive, 456 neutral and 423 negative, totaling
+1,324 narratives. Labels retain the W3 VADER convention with boundaries
+$\pm0.05$. They concern language in official narratives, not risk, public
+sentiment or confirmed causal explanation. The keyword selector retains a valid
+group after filtering; it resets only when that group becomes unavailable.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.84\textwidth]{assets/station_context.png}
+\caption{Actual station-only temperature context. The curve is a historical
+monthly mean, not a forecast or an Oklahoma-wide measurement.}
+\end{figure}
+
+\subsection{Four analytical perspectives}
+\begin{tabularx}{\textwidth}{L{2.8cm}Y}\toprule
+Perspective & Implemented interpretation \\\midrule
+Descriptive & Historical counts, monthly series, distributions, source coverage
+and quality metrics. \\
+Diagnostic & Exploratory seasonal/source comparisons and associations that
+help identify groups for review; no causal claim. \\
+Predictive & Explained explicitly: historical patterns provide context but are
+not predictions. No trained forecasting model or operational warning is represented
+by this historical interface. \\
+Prescriptive & Explain monitoring/data-review priorities and missing inputs;
+no automated emergency recommendation or optimization model. \\
+\bottomrule\end{tabularx}
+
+The functional dashboard displays this boundary in plain language:
+``This system does not forecast future weather hazards.'' It also states that
+the current version displays historical observations rather than comparing live
+conditions with a seasonal baseline. The analysis-scope card identifies this historical publication; county risk, CHI
+and live-condition anomalies are not calculated from the displayed aggregates.
+
+\section{Visualization decisions and interaction}
+The applications follow the instructor's audience-specific narrative and
+layout-first approach \cite{visualization}. A local CSS grid prioritizes
+overview cards, then comparisons, then methods and evidence. Cards use readable
+numbers; tables paginate instead of extending the whole page horizontally.
+Bar charts show rates/counts, lines show temporal observations, and the donut
+is limited to three categories. No 3D effects or mixed-unit severity axis is used.
+
+NOAA and GHCN retain consistent blue/orange source encodings. Text tone uses
+green, gray and red-orange with labels and legends, so meaning does not depend
+on color alone. Source annotations, descriptive headings, axes, units and hover
+context accompany charts. Variable controls reset incompatible positive-rain
+populations; month-of-year selection is reserved for calendar-month statistics.
+
+Manual refresh validates a full publication before swapping the cached snapshot.
+Valid filter selections are retained; invalid options are reset. Empty selection,
+no text coverage, undefined scale, checksum/schema failure and unavailable
+current conditions have distinct messages. Both interfaces were browser-reviewed
+at 1920$\times$1080 without page-level horizontal overflow. This is a practical
+layout check, not a formal accessibility certification.
+
+The first browser pass revealed that responsive Dash graphs could collapse
+inside CSS grid columns even though HTTP tests passed. Explicit graph height and
+minimum height resolved it. Final chart root heights are 320 pixels; the updated
+screenshots show complete chart panels rather than the earlier draft defect.
+
+\section{HTML reports following the EDA notebooks}
+The instructor's \path{eda_ydata_profiling.ipynb} constructs a
+\path{ProfileReport} and exports it using \path{to_file()} \cite{profiling}.
+The project already generated two such reports in W3: a 1,826-date station
+projection and a 19,039-record source-quality projection. Their original files
+remain unchanged under \path{workshop_3/profiling/}.
+
+W4 makes them directly accessible through fixed governance links:
+\path{/profiles/station} and \path{/profiles/sources}. The server checks the
+registered SHA-256 before serving each report. An unknown report returns 404;
+a changed registered file is not silently served. These static EDA reports are
+supporting quality evidence for the recorded Silver review, not a newly
+regenerated profile of every subsequent Gold batch.
+
+\begin{verbatim}
+profile = ProfileReport(df, explorative=True, ...)
+profile.to_file("weather_profile_report.html")
+\end{verbatim}
+
+The exported HTML reports complement the interactive Dash applications; they do
+not replace the two application entry points. Automated profiling alerts are
+review prompts. For example, duplicate rows in a projection without source IDs
+must not be interpreted automatically as duplicate canonical events. The visual
+documentation PDF includes actual screenshots; the unchanged HTML reports remain
+available individually in the repository.
+
+\section{Reproducibility and verification evidence}
+\subsection{Executed integration}
+The integration used the existing local Docker stack without resetting database
+volumes. Two partitions were reprocessed: NOAA Oklahoma 2021 and GHCN station
+2021. Their metrics show 1,324 and 1,095 unchanged records respectively, with
+zero new accepted records and zero rejected records in these repetitions.
+Thus the new exported snapshots do not imply new physical events.
+
+The subsequent Gold run \GoldRun{} succeeded at its first attempt for both
+tasks. It published \SnapshotRows{} snapshot rows, \UniqueRecords{} unique source
+records and \RepeatedRows{} repeated export rows, then \RunAudits{} selected
+ingestion-audit rows, two replay-state rows and 25 policy rows. All demonstrated
+DAGs were paused after verification. Full task timestamps, identifiers, counts, file hashes and initial/final pause states are retained in the integration receipt.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{assets/airflow_run.png}
+\caption{Actual Airflow run-list excerpt with the current successful W4 Gold run.
+The original full screenshot remains in the visual documentation; earlier failures
+belong to historical runs and are not hidden or reclassified.}
+\end{figure}
+
+The browser evidence records both interfaces before and after Refresh: they
+changed from the W3 batch to this exact W4 run identifier. Refresh does not query
+weather services. The publication generated by Airflow and the one loaded by
+the applications share a batch and validated manifest. The integration command
+sequences historical stages before Gold; a fully autonomous cross-DAG
+Silver-to-Gold trigger is not claimed.
+
+\subsection{Tests and reproduction}
+The isolated Windows/Python 3.12 dashboard environment uses Dash 3.2.0, Plotly
+6.3.0, Dash Bootstrap Components 2.0.4, Pandas 2.3.3 and PyArrow 18.1.0.
+The 30-distribution pinned installation passed \path{pip check}. Current W4
+regression tests pass \TestsPassed{} cases with zero failures, errors or skips,
+covering data loading/publication, calculations, real Dash callback POSTs,
+filters, refresh failure/recovery, local assets and registered HTML reports.
+The Airflow context task also succeeded with its existing Pandas 2.1.4 stack.
+
+A fresh local clone plus an overlay of the authorized uncommitted work passed
+the same \TestsPassed{} application tests, excluding ignored datasets, database
+state, secrets and environment directories. It reused the prepared dependency
+environment independently of production data. All ten
+registered W3 delivery-artifact hashes remain unchanged.
+
+\subsection{Isolated clean-state rehearsal}
+A second local source clone was tested with its own Compose project, loopback
+ports 18880/55433 and newly created PostgreSQL/Airflow volumes. Registered source
+captures and the reviewed Silver baseline were restored offline using the README
+commands; ignored production data, environments and secrets were not copied.
+The source paths accepted 1,324 NOAA and 1,095 GHCN records into the empty database,
+with zero unchanged and zero rejected records. The manual Gold run
+\path{w4_integration_gold_20261128T172301} succeeded, producing 650 governance
+and 607 storytelling rows and reconciling to 19,039 unique source records.
+Its 24,972 snapshot rows and 5,933 repeated exports belong to this isolated
+rehearsal, not to the main dashboard batch. The application suite also passed
+58 tests in that source clone. The existing built container image and prepared
+Python dependencies were reused; a new image build or dependency installation
+is not asserted. Only the generated test project's containers and volumes were
+removed, with successful cleanup and no modification to the demonstration database.
+The separate clean-state receipt preserves run IDs, output hashes and test results.
+
+\subsection{Commands and delivery files}
+From the repository root, install \path{requirements.txt} in an isolated
+\path{.venv-w4}. Start the applications in separate terminals:
+\begin{verbatim}
+.venv-w4/Scripts/python.exe dashboard/governance_app.py
+.venv-w4/Scripts/python.exe dashboard/storytelling_app.py
+\end{verbatim}
+For Docker integration, use the documented Compose setup, then
+\path{scripts/workshop_4/run_integration.py}; the command uses registered saved
+captures and leaves the demonstrated DAGs paused. Verification commands and
+WSL-specific environment notes are in \path{workshop_4/DASHBOARDS.md} and
+\path{deliveries/04-workshop-4/DEMO_GUIDE.md}. A Windows virtual environment must
+not be reused as a Linux virtual environment.
+
+Submission artifacts are this PDF, a separate visual documentation PDF and the
+GitHub repository link. An additional HTML embeds the screenshots for direct
+offline review. No compressed files are submitted. Editable LaTeX sources remain
+in \path{workshop_4/report/} for Overleaf. The required
+\path{v1.0-workshop4} tag identifies the team-selected delivery commit; no tag,
+commit, push, upload or personal approval is performed or inferred by this report.
+
+\section{Results and interpretation boundaries}
+The two presentation applications, saved-data pipeline rehearsal, registered
+HTML access and review evidence are functional. The guide's core integration
+path is demonstrated without claiming that a historical rerun constitutes fresh
+weather. The analytical boundary remains explicit:
+\begin{itemize}
+\item The numerical Gold covers 2021--2025 and one GHCN station. Station results apply to USW00013967 and are not extrapolated to county or
+statewide exposure.
+\item No current NWS Gold, validated CHI, current anomaly comparison or geographic
+allocation is fabricated to fill the functional interface.
+\item Narrative analysis is limited to registered NOAA 2021 text. The NOAA/GHCN source comparison measures record volume; tone charts apply to
+NOAA narratives only. GHCN numerical measurements have no comparable sentiment
+field, so a two-source sentiment comparison is not defined.
+\item Two technical invariant limits are defined; acceptable null/outlier-rate
+thresholds are not invented. Technical schema compliance is not full domain QC.
+\item Operational source freshness is not inferred from replay state, context
+publication time or a successful historical backfill.
+\item Record-level drill-down, exact global keywords and final-project database
+database queries are not provided by these aggregate Parquet views.
+\end{itemize}
+These boundaries define the delivered analytical product and its valid interpretation. No claim of forecasting hazards, official warning
+status or unrecorded professor/team acceptance is made.
+
+\begin{thebibliography}{9}\small
+\bibitem{w4} C. A. Sierra. Workshop 4: Interactive Dashboards with Plotly Dash.
+\href{https://github.com/EngAndres/ud-public/blob/d938aa2acb2d33067588aece5bb9e10f6951a692/courses/data-analysis-programming/project/Workshop_4.pdf}{Workshop\_4.pdf}.
+\bibitem{project} C. A. Sierra. Course Project: Natural Hazard Monitoring Systems.
+\href{https://github.com/EngAndres/ud-public/blob/d938aa2acb2d33067588aece5bb9e10f6951a692/courses/data-analysis-programming/project/CourseProject.pdf}{CourseProject.pdf}.
+\bibitem{visualization} C. A. Sierra. Data Visualization, logical slides 25--33.
+\href{https://github.com/EngAndres/ud-public/blob/d938aa2acb2d33067588aece5bb9e10f6951a692/courses/data-analysis-programming/slides/DataVisualization.pdf}{DataVisualization.pdf}.
+\bibitem{profiling} C. A. Sierra. EDA notebooks: data curation, visualizations and YData Profiling.
+\href{https://github.com/EngAndres/ud-public/tree/d938aa2acb2d33067588aece5bb9e10f6951a692/courses/data-analysis-programming/notebooks}{Official EDA notebooks}.
+\bibitem{dash} Plotly. Dash application and callback documentation.
+\href{https://dash.plotly.com/minimal-app}{Dash minimal app}; \href{https://dash.plotly.com/basic-callbacks}{Dash callbacks}.
+\bibitem{dbc} Dash Bootstrap Components. Local CSS and themes.
+\href{https://www.dash-bootstrap-components.com/docs/themes/}{Local themes}.
+\bibitem{airflow} C. A. Sierra. Airflow/PostgreSQL ETL guide and practice.
+\href{https://github.com/EngAndres/ud-public/tree/main/courses/data-analysis-programming/practices/airflow_etl}{Official Airflow practice}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,218 @@
+{
+  "started_at_utc": "2026-11-28T15:28:29.146620+00:00",
+  "weather_network": false,
+  "state": "success",
+  "initial_paused_state": {
+    "weather_bronze_ingestion": true,
+    "weather_silver_processing": true,
+    "weather_gold_processing": true
+  },
+  "historical_receipt": "workshop_4/evidence/integration_20261128/historical_20261128T152829.json",
+  "runs": [
+    {
+      "partition": "OK_2021",
+      "bronze_run_id": "w2_delivery_20261128T152830_00_OK_2021",
+      "silver_run_id": "silver__w2_delivery_20261128T152830_00_OK_2021",
+      "bronze": {
+        "state": "success",
+        "start_date": "2026-11-28T15:28:32.321537+00:00",
+        "end_date": "2026-11-28T15:28:37.758653+00:00",
+        "tasks": [
+          {
+            "task_id": "publish_bronze",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "verify_text_coverage",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "trigger_silver",
+            "state": "success",
+            "try_number": 1
+          }
+        ]
+      },
+      "silver": {
+        "state": "success",
+        "start_date": "2026-11-28T15:28:37.729098+00:00",
+        "end_date": "2026-11-28T15:28:52.254179+00:00",
+        "tasks": [
+          {
+            "task_id": "wait_for_exact_bronze",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "load_and_export",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "publish_narrative",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "validate_manifest_path",
+            "state": "success",
+            "try_number": 1
+          }
+        ]
+      },
+      "output": {
+        "bronze_path": "data/bronze/noaa_storm_events_20261128_152830_1c56107e70ee.json",
+        "bronze_sha256": "18D046D21D9B5E45D0FBC9A8940A3F420B4FB514B00C69DA41C90F34D24A8698",
+        "metrics": {
+          "accepted": 0,
+          "read": 1324,
+          "rejected": 0,
+          "run_id": 43,
+          "unchanged": 1324
+        },
+        "native_sha256": "78fb408f7be505b6ad51df631659f7dd70edada826b240398dd6443c3c27e086",
+        "silver": {
+          "bytes": 143533,
+          "partition": "OK_2021",
+          "path": "data/curated/silver/noaa_storm_events_20261128_152830_1c56107e70ee.parquet",
+          "producer": "immutable_database_snapshot_export",
+          "rows": 1324,
+          "run_id": 43,
+          "schema": "silver-v1",
+          "sha256": "C0143C71DEF05A3B86A54A120A551EE0ED78FF01A892943AC9F4A4E0D523A63E",
+          "source": "noaa_storm_events"
+        }
+      },
+      "output_manifest": "data/curated/silver/noaa_storm_events_20261128_152830_1c56107e70ee.manifest.json"
+    },
+    {
+      "partition": "USW00013967_2021_full",
+      "bronze_run_id": "w2_delivery_20261128T152830_01_USW00013967_2021_full",
+      "silver_run_id": "silver__w2_delivery_20261128T152830_01_USW00013967_2021_full",
+      "bronze": {
+        "state": "success",
+        "start_date": "2026-11-28T15:28:37.834790+00:00",
+        "end_date": "2026-11-28T15:28:42.520576+00:00",
+        "tasks": [
+          {
+            "task_id": "verify_text_coverage",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "trigger_silver",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "publish_bronze",
+            "state": "success",
+            "try_number": 1
+          }
+        ]
+      },
+      "silver": {
+        "state": "success",
+        "start_date": "2026-11-28T15:28:52.960561+00:00",
+        "end_date": "2026-11-28T15:29:04.265100+00:00",
+        "tasks": [
+          {
+            "task_id": "load_and_export",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "validate_manifest_path",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "wait_for_exact_bronze",
+            "state": "success",
+            "try_number": 1
+          },
+          {
+            "task_id": "publish_narrative",
+            "state": "success",
+            "try_number": 1
+          }
+        ]
+      },
+      "output": {
+        "bronze_path": "data/bronze/ghcn_daily_20261128_152831_73c75b1ddc67.json",
+        "bronze_sha256": "1B0DF7EFBB35FDB958124C25BF785CFBDA86697666BA4FD847CBA4CC36939EFF",
+        "metrics": {
+          "accepted": 0,
+          "read": 1095,
+          "rejected": 0,
+          "run_id": 44,
+          "unchanged": 1095
+        },
+        "native_sha256": "3af94b20dfcb8276a79c6941a217569c9761470e790d39fab806349866c84d2d",
+        "silver": {
+          "bytes": 58150,
+          "partition": "USW00013967_2021_full",
+          "path": "data/curated/silver/ghcn_daily_20261128_152831_73c75b1ddc67.parquet",
+          "producer": "immutable_database_snapshot_export",
+          "rows": 1095,
+          "run_id": 44,
+          "schema": "silver-v1",
+          "sha256": "589F6F9CC8A29CC1356D13E34226367777A88E68C16314953478FFAAB72B55D9",
+          "source": "ghcn_daily"
+        }
+      },
+      "output_manifest": "data/curated/silver/ghcn_daily_20261128_152831_73c75b1ddc67.manifest.json"
+    }
+  ],
+  "gold": {
+    "dag_id": "weather_gold_processing",
+    "dag_run_id": "w4_integration_gold_20261128T152829",
+    "state": "success",
+    "start_date": "2026-11-28T15:29:08.008789+00:00",
+    "end_date": "2026-11-28T15:30:41.977032+00:00",
+    "tasks": [
+      {
+        "task_id": "summarize_silver",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-11-28T15:29:08.495502+00:00",
+        "end_date": "2026-11-28T15:30:37.800415+00:00"
+      },
+      {
+        "task_id": "publish_dashboard_context",
+        "state": "success",
+        "try_number": 1,
+        "start_date": "2026-11-28T15:30:39.206319+00:00",
+        "end_date": "2026-11-28T15:30:41.029654+00:00"
+      }
+    ]
+  },
+  "gold_manifest": "datalake_gold/20261128_152907_f376ab13ea5d/manifest.json",
+  "gold_manifest_sha256": "73E74E7B1742C39F6EB723ABAB0ABF92717AD599D42B307AF7CA9C65E00B73D6",
+  "dashboard_manifest": "workshop_4/samples/dashboard_context_5a1be3af49c6/manifest.json",
+  "dashboard_manifest_sha256": "1DA3CC708501D223FC8C612540E84358189077056AB4453BA445E28A3D1B1126",
+  "counts": {
+    "snapshot_rows": 27391,
+    "unique_business_records": 19039,
+    "source_counts": {
+      "noaa_storm_events": 13561,
+      "ghcn_daily": 5478
+    },
+    "repeated_snapshot_rows": 8352
+  },
+  "dashboard_rows": {
+    "governance": 650,
+    "storytelling": 607,
+    "ingestion_runs": 14,
+    "source_health": 2,
+    "quality_policy": 25
+  },
+  "paused_after_verification": {
+    "weather_bronze_ingestion": true,
+    "weather_silver_processing": true,
+    "weather_gold_processing": true
+  },
+  "finished_at_utc": "2026-11-28T15:30:46.213502+00:00"
+}

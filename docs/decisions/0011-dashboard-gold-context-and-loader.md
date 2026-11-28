@@ -1,5 +1,15 @@
 # ADR 0011 - Recorded Gold context and shared dashboard loader
 
+## Integration follow-up - 2026-11-28
+
+The context publisher is now an actual dependent Gold task. Its production
+configuration selects the new Spark manifest and two existing technical-invariant
+policies; the remaining 23 thresholds remain unconfigured. The latest complete
+verified publication under `workshop_4/samples` is the application default. The
+legacy frozen mode remains available for its dated evidence. See the W4 delivery
+review. This extends the implemented decision without inferring personal review.
+
+
 - **Date:** 2026-11-27
 - **Status:** implemented working direction at Kevin's request; personal cross-review pending.
 - **Delivery:** W4-03/W4-04; branch feat/workshop-4-analytics-dashboard.

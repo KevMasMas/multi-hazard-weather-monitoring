@@ -1,60 +1,67 @@
-# Workshop 4 - Interactive dashboards and monitoring
+# Workshop 4 — Dashboard implementation
 
-**Status:** Gold mapping and initial designs prepared on 2026-11-27; personal
-cross-review pending. Recorded-context Gold and the shared loader are implemented
-and locally verified. Both Dash applications now run independently with saved
-Gold and browser evidence; current/county/CHI and full integration remain pending.
-Branch: `feat/workshop-4-analytics-dashboard`, based on W3 commit `8f2fb38`.
+Final delivery files — 28 November 2026.
+Branch: `feat/workshop-4-analytics-dashboard`.
 
-## Start here
+## Submission files
 
-- [Implementation plan](../deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md): ordered tasks and acceptance gates.
-- [Team work board](../WORK_BOARD.md): current Kevin/Pablo ownership and cross-review.
-- [Change log](../deliveries/04-workshop-4/CHANGE_LOG.md): work actually done.
-- [Requirement review](../docs/reports/2026-11-27-workshop4-kickoff.md): guide, course examples and unresolved final-project differences.
-- [Evidence register](../deliveries/04-workshop-4/EVIDENCE_REGISTER.md): dated planning, loader, application and browser checks; no new Airflow run claimed.
-
-## Mapping and first designs
-
-- [Gold-to-chart contract](GOLD_DASHBOARD_MAPPING.md): real fields, formulas, filters, coverage and upstream gaps.
-- [Dashboard design](design/DASHBOARD_DESIGN.md): two audience-specific layouts, interactions and predictive perspective.
-- [Gold audit](evidence/gold_mapping_20261127/gold_review.json): saved Parquet/hash/grain/count checks, not a new pipeline run.
-
-The design PNGs are wireframes, not runtime screenshots. Predictive context is
-explicitly explained; no model or hazard forecast is claimed.
-
-## Dashboards now available
-
-[Dashboard guide](DASHBOARDS.md) covers exact independent startup commands,
-filters, data semantics, browser evidence and remaining gaps. Local applications
-were checked at 8050/8051; screenshots are actual app views with saved Gold.
-
-## Shared data layer now available
-
-[Data-layer contract and commands](DATA_LAYER.md) document the shared loader,
-new recorded Gold context tables and explicit missing/unconfigured states.
-[36 passing tests](evidence/loader_20261127/tests.json) and the
-[actual saved-package verification](evidence/loader_20261127/verification.json)
-are recorded. This is not a new Airflow run or a claim of current weather.
-
-## Planned delivery
-
-| Artifact | Intended location/status |
+| Requested item | File |
 | --- | --- |
-| Governance Dash app, port 8050 | `dashboard/governance_app.py` - implemented and locally verified |
-| Storytelling Dash app, port 8051 | `dashboard/storytelling_app.py` - implemented and locally verified |
-| Shared validated Gold loading and UI modules | `dashboard/data.py`, analytics, views/components and local CSS implemented/tested |
-| English implementation PDF and editable LaTeX | `workshop_4/` and `workshop_4/report/` - pending |
-| Real dashboard/Airflow screenshots | `workshop_4/screenshots/` - actual saved-Gold app captures; Airflow integration captures pending |
-| Runtime/checksum evidence | `workshop_4/evidence/` - planning, Gold audit, loader, HTTP and browser receipts; new DAG evidence pending |
-| Exact launch/reproduction instructions | Root README, DASHBOARDS.md and data-only/demo guide; clean-clone gate pending |
+| Dashboard Implementation Report (PDF) | [Workshop_4_Dashboard_Implementation_Report.pdf](Workshop_4_Dashboard_Implementation_Report.pdf) |
+| Visual Documentation | [Workshop_4_Visual_Documentation.pdf](Workshop_4_Visual_Documentation.pdf) — upload directly |
+| Additional visual HTML | [Open HTML](Workshop_4_Visual_Documentation.html) — screenshots are embedded; no extraction or adjacent image files needed |
+| GitHub link | `https://github.com/KevMasMas/multi-hazard-weather-monitoring/tree/feat/workshop-4-analytics-dashboard` — delivery branch; the local changes are not pushed by this workflow |
+| Editable report / Overleaf | [LaTeX source folder](report/), compile `main.tex`; sources remain in GitHub |
 
-Both W4 apps read compatible outputs from a verified Gold batch with
-`pd.read_parquet()`. The default recorded-context manifest is pinned in
-`config/workshop4_dashboard.json`; upstream W3 samples are indexed by
-[the W3 v2 manifest](../workshop_3/evidence/eda_20261124/gold_samples.json).
-Automatic YData HTML profiles are supporting quality evidence, not the apps.
+[Submission manifest](../deliveries/04-workshop-4/SUBMISSION_MANIFEST.json) records
+artifact hashes and the local working-tree status. The guide's delivery tag is
+`v1.0-workshop4`; Git operations remain under the team's control.
 
-Independent launch commands and verification evidence are in DASHBOARDS.md.
-No weather API calls, commits, pushes, tags, uploads or personal approvals were
-performed by this implementation.
+**Submission restriction:** compressed files are not allowed. Submit the two PDF files and the GitHub link. The standalone HTML is supplementary if the platform accepts HTML; no ZIP is needed. Original profiling HTML files remain under `workshop_3/profiling/`.
+
+## Run and review
+
+Follow [dashboard setup](DASHBOARDS.md) and the [demonstration guide](../deliveries/04-workshop-4/DEMO_GUIDE.md).
+Two independent Dash apps use the shared verified Gold loader: governance 8050,
+storytelling 8051. Default loading selects the latest complete publication in
+`samples/`. The current batch is `w4_integration_gold_20261128T152829`.
+The governance HTML links serve the original W3 profiles with SHA-256 validation.
+Profiling HTML supports quality review; the final interactive interfaces are Dash.
+
+## Verified evidence
+
+- [Airflow integration](evidence/integration_20261128/integration_20261128T152829.json): two Bronze, two Silver and one two-task Gold run; 16 successful task instances; saved captures only.
+- [Isolated clean-stack rehearsal](evidence/clean_stack_20261128T172001/verification.json): fresh database volumes, first source insertion, successful Bronze/Silver/Gold and 58 application tests; the existing image/dependencies were reused, and only test volumes were removed.
+- [58 passing tests](evidence/final_delivery_20261128/tests_and_artifacts.json), no failures/errors/skips; ten registered W3 artifact hashes unchanged.
+- [Source clone check](evidence/delivery_20261128/source_reproduction.json): clean local clone plus working-tree overlay, prepared dependencies reused; not a new Docker/DB rebuild.
+- [Browser review](evidence/final_delivery_20261128/browser_review.json): matching refreshed batch, desktop layout, no browser console errors, actual profiling HTML opened.
+- [Original screenshots](screenshots/final_delivery_20261128/) and [delivery review](../docs/reports/2026-11-28-workshop4-delivery-review.md).
+
+## Delivered analytical scope
+
+Historical Gold contains 650 governance and 607 storytelling rows, with 14 selected
+ingestion audits, two saved-replay state rows and 25 metric-policy definitions.
+Two technical invariants have numerical limits. Other metrics are descriptive
+review indicators without operational acceptance limits. Source volumes count
+records, not independent matched events. Lexical tone describes NOAA 2021
+narratives; the source-volume comparison uses NOAA/GHCN observations.
+
+The two dashboards analyze 2021–2025 historical records and one GHCN station.
+They do not calculate live anomalies, county risk or a validated Compound Hazard
+Index. They read aggregate Gold Parquet, not direct database queries. Historical
+patterns are not forecasts. These boundaries are part of the product definition,
+not a representation that every semester-project capability has been implemented.
+
+## Demonstrate the delivery
+
+Use [the demonstration commands](../deliveries/04-workshop-4/DEMO_GUIDE.md) to start
+the stack and two apps. The direct visual HTML embeds all ten screenshots;
+profile HTML reports remain separate files linked from governance.
+
+## Project documentation
+
+[Implementation plan](../deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md) ·
+[Work board](../WORK_BOARD.md) · [Change log](../deliveries/04-workshop-4/CHANGE_LOG.md) ·
+[Evidence register](../deliveries/04-workshop-4/EVIDENCE_REGISTER.md) ·
+[Gold mapping](GOLD_DASHBOARD_MAPPING.md) · [Data layer](DATA_LAYER.md) ·
+[Design](design/DASHBOARD_DESIGN.md)
