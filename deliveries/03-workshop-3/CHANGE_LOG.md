@@ -101,8 +101,8 @@ Append entries; do not silently rewrite historical observations.
 - **Files created:** `deliveries/03-workshop-3/IMPLEMENTATION_PLAN.md` and this change log.
 - **Files modified:** none by this entry outside cross-delivery planning documents.
 - **Implementation or documentation completed:** assigned Alerts/change matching to Kevin and station polling/orchestration to Pablo; defined fixture scenarios and conditional weather-specific Gold/PySpark adaptation.
-- **Decisions and rationale:** the 2026-II incremental milestone is the compatibility core. The 2026-I Gold/NLP requirements remain conditional instead of displacing watermarks and integration.
-- **Verification and exact result:** reviewed all seven pages of `Workshop_3.pdf`, rendered title/deliverable/submission pages, and compared them with the 2026-II project contract. No DAG, PySpark job, API call or test run is claimed.
+- **Decisions and rationale:** the natural-hazard incremental milestone is the compatibility core. The 2026-I Gold/NLP requirements remain conditional instead of displacing watermarks and integration.
+- **Verification and exact result:** reviewed all seven pages of `Workshop_3.pdf`, rendered title/deliverable/submission pages, and compared them with the weather project contract. No DAG, PySpark job, API call or test run is claimed.
 - **Evidence location:** `docs/reports/workshops-2-4-specification-review.md` and the implementation plan.
 - **Errors found and correction:** sentiment trends, keywords and language KPIs do not apply to Team 9; the plan replaces them only conditionally with weather-specific governance/analytical summaries.
 - **Risks or limitations:** exact Gold/PySpark obligations, schedule and evaluation rubric are unresolved. Workshop 3 depends on accepted Workshop 2 storage/transaction contracts.

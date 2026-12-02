@@ -1,0 +1,108 @@
+{
+  "planned_seconds": 570,
+  "limit_seconds": 600,
+  "language": "English",
+  "method": "Speaker-specific planning pace (Kevin 108 wpm, Pablo 96 wpm), rounded up per slide, plus pointing and transitions. Estimate pending rehearsal.",
+  "english_script_words": 738,
+  "speaker_seconds": {
+    "Kevin": 295,
+    "Pablo": 275
+  },
+  "private_rehearsal_material_in_repository": false,
+  "private_speaking_guide_stored_outside_git": true,
+  "slides": [
+    {
+      "slide": 1,
+      "title": "What did Oklahoma report and what did we measure?",
+      "english_script_words": 50,
+      "speaker": "Kevin",
+      "speech_seconds": 30,
+      "demo_and_transition_seconds": 5,
+      "planned_seconds": 35,
+      "action": "Introduce the case-study question and dates.",
+      "words_per_minute": 108
+    },
+    {
+      "slide": 2,
+      "title": "The analyst’s view of Oklahoma",
+      "english_script_words": 97,
+      "speaker": "Kevin",
+      "speech_seconds": 55,
+      "demo_and_transition_seconds": 10,
+      "planned_seconds": 65,
+      "action": "Point to the statewide and station scopes and hand over to Pablo.",
+      "words_per_minute": 108
+    },
+    {
+      "slide": 3,
+      "title": "Hail was the most reported event type",
+      "english_script_words": 109,
+      "speaker": "Pablo",
+      "speech_seconds": 70,
+      "demo_and_transition_seconds": 20,
+      "planned_seconds": 90,
+      "action": "Point to both count cards, then to the first bar in the ranking.",
+      "words_per_minute": 96
+    },
+    {
+      "slide": 4,
+      "title": "The station recorded more rain than a year earlier",
+      "english_script_words": 113,
+      "speaker": "Pablo",
+      "speech_seconds": 75,
+      "demo_and_transition_seconds": 30,
+      "planned_seconds": 105,
+      "action": "Compare the bars, show coverage, and point to April before the handoff.",
+      "words_per_minute": 96
+    },
+    {
+      "slide": 5,
+      "title": "How we prepared the data",
+      "english_script_words": 104,
+      "speaker": "Kevin",
+      "speech_seconds": 60,
+      "demo_and_transition_seconds": 15,
+      "planned_seconds": 75,
+      "action": "Trace the three layers and distinguish event time from a station date.",
+      "words_per_minute": 108
+    },
+    {
+      "slide": 6,
+      "title": "Clipping would remove over one third of recorded rain",
+      "english_script_words": 112,
+      "speaker": "Kevin",
+      "speech_seconds": 65,
+      "demo_and_transition_seconds": 15,
+      "planned_seconds": 80,
+      "action": "Point to the dry-day share, then compare the two bars.",
+      "words_per_minute": 108
+    },
+    {
+      "slide": 7,
+      "title": "How to assess an unusually wet month",
+      "english_script_words": 104,
+      "speaker": "Pablo",
+      "speech_seconds": 65,
+      "demo_and_transition_seconds": 15,
+      "planned_seconds": 80,
+      "action": "Locate April 2025 in the heatmap and walk through the three checks.",
+      "words_per_minute": 96
+    },
+    {
+      "slide": 8,
+      "title": "What the analyst can take from the dashboard",
+      "english_script_words": 49,
+      "speaker": "Kevin",
+      "speech_seconds": 30,
+      "demo_and_transition_seconds": 10,
+      "planned_seconds": 40,
+      "action": "Point to the governance cards and close with the historical scope.",
+      "words_per_minute": 108
+    }
+  ],
+  "demo_mode": "static_captures",
+  "words_per_minute_by_speaker": {
+    "Kevin": 108,
+    "Pablo": 96
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "branch": "feat/final-project-delivery",
+  "baseline_commit": "d71f2c71deb742f5453dd0beb563590d4ad676c3",
+  "baseline_tag": "v1.0-workshop4",
+  "delivery_tag": "v1.0-final",
+  "uncommitted_changes": true,
+  "release_operations_performed": false,
+  "compressed_files_required": false,
+  "artifacts": [
+    {
+      "path": "final_project/Final_IEEE_Paper.pdf",
+      "bytes": 254344,
+      "sha256": "735F22FEBE50797F0DB07072A9F4BAB4A86D0CA361F82C2477EC8E458928BDEB"
+    },
+    {
+      "path": "final_project/Final_Poster_A1.pdf",
+      "bytes": 248746,
+      "sha256": "F9E8B722B6C3EE9FC8321707F68980D542E8BC4BD19447C2E701067DC78552F6"
+    },
+    {
+      "path": "final_project/Final_Project_Report.pdf",
+      "bytes": 431440,
+      "sha256": "C7B18A15EA1D5E55061885D65F88E2F184ABD810584B2BBF0589754DAD8F5032"
+    },
+    {
+      "path": "final_project/Final_Presentation.pptx",
+      "bytes": 342491,
+      "sha256": "ACA04EF8A74A49D01F54C1321C31A022C38E84B20F948C1848CC9E441F6C18E3"
+    },
+    {
+      "path": "final_project/Final_Presentation.pdf",
+      "bytes": 2062471,
+      "sha256": "530A3C601FBCB74E8E0EB78DFC09230C64118A2AEE299C06D9B46C746743029F"
+    }
+  ],
+  "private_speaking_material_included": false,
+  "scope": "Publication package for the recorded historical prototype; see requirement/evidence matrix for unimplemented engineering capabilities"
+}

@@ -1,5 +1,24 @@
 # Project Context
 
+The team uses **2026-III** in current project materials, as confirmed by Kevin
+on 2 December 2026. Instructor handouts are cited by title and kept in their
+original form. Earlier released submission bytes remain under `v1.0-workshop4`.
+
+## Final publication direction — 2026-11-30
+
+User requested IEEE LaTeX paper, poster, integrated report, slides for at most ten
+minutes and the complete repository. All public material is English. A private
+English/Spanish rehearsal aid is split between Kevin/Pablo and kept outside Git,
+with each English intervention followed by its Spanish translation for practice
+before Thursday 3 December. The current business-focused deck has eight slides and a 570-second estimate from word count and demo actions. Poster uses editable A1 portrait LaTeX, with a direct vector PDF.
+The IEEE paper uses real IEEEtran conference mode. No extra venue template or
+poster dimensions were provided; defaults are stated rather than attributed to
+the professor. Final branch: `feat/final-project-delivery`, baseline `d71f2c7`.
+No automatic commit/push/tag; no weather API calls. Final materials describe the
+recorded historical prototype and retain material scientific/system limitations.
+See `final_project/README.md` and the final requirement/evidence matrix.
+
+
 ## Verified delivery checkpoint - 2026-11-28
 
 The final W4 submission files are generated on
@@ -90,7 +109,7 @@ This file is the durable context for Team 9's semester project. Update it when t
 ## Identity
 
 - Course: Data Analysis Programming
-- Semester: 2026-II
+- Semester: 2026-III
 - Institution: Universidad Distrital Francisco Jose de Caldas
 - Team: 9 (the only two-person team)
 - Students: Pablo Garzon Gomez (20232020341) and Kevin David Rincon Valencia (20232020356)
@@ -192,14 +211,14 @@ The professor repository published `Workshop_2.pdf`, `Workshop_3.pdf`, and
 `Workshop_4.pdf` in commit `5a6ec8d`. These files are labeled Semester 2026-I and
 describe a Public Opinion and Sentiment Analysis project based on API + scraping,
 NLP, Bronze/Silver/Gold Parquet, PySpark, and two dashboards. This conflicts with
-the Semester 2026-II natural-hazard `CourseProject.pdf`, Team 9 assignment, and
+the natural-hazard `CourseProject.pdf`, Team 9 assignment, and
 Workshop 1 specification.
 
 The following paragraph records the 2026-11-10 planning position. The active
 2026-11-27 W4 direction above supersedes its conditional app/Gold scope; the
 final-project compatibility issue remains unresolved.
 
-Until the professor clarifies the conflict, the 2026-II common technical contract
+Until the professor clarifies the conflict, the natural-hazard technical contract
 below remains authoritative for Team 9. Compatible engineering guidance from the
 new PDFs may be adopted, but NLP, sentiment, scraping, PySpark Gold outputs, and
 two separate dashboards are conditional rather than assumed requirements. See

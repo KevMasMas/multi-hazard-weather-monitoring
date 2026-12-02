@@ -9,8 +9,8 @@ Read the public `EngAndres/ud-public` `main` branch at `7a54da476f500bdd80a48fec
 | Commit | Observed course change | Consequence for Team 9 |
 | --- | --- | --- |
 | `3f7010d` | Revised all three earthquake Airflow DAGs and added two Gold Parquet example files. | Use the newer interval, trigger, transaction and versioning patterns as references. The example outputs are not Team 9 evidence. |
-| `5a6ec8d` | Added Workshop 2, 3 and 4 handouts, all labeled 2026-I public opinion/sentiment. | Apply compatible pipeline requirements while retaining the 2026-II weather domain and recording the specification conflict. |
-| `387ec69` | Added the 2026-II CourseProject, TeamDistribution and Workshop 1 PDFs. | The weather-domain source and milestone contract is explicit. |
+| `5a6ec8d` | Added Workshop 2, 3 and 4 handouts, all labeled 2026-I public opinion/sentiment. | Apply compatible pipeline requirements while retaining the weather domain and recording the specification conflict. |
+| `387ec69` | Added the natural-hazard CourseProject, TeamDistribution and Workshop 1 PDFs. | The weather-domain source and milestone contract is explicit. |
 | `90be38e` | Updated Open Data/ETL slides. | Use raw landing, validation and orchestration concepts, not the example's domain schema. |
 | `86710d7` and `814b66a` | Added the current `practices/airflow_etl` exercise and Airflow/PostgreSQL guide. | These are teaching references for the local stack and pipeline stages. |
 
@@ -20,7 +20,7 @@ Read the public `EngAndres/ud-public` `main` branch at `7a54da476f500bdd80a48fec
 - `earthquake_ingestion.py`: a daily deterministic interval, API response saved to Bronze JSON, then `TriggerDagRunOperator` starts curation. The revised schedule is `0 0 * * *`, with catchup enabled.
 - `earthquake_curation.py`: processes only Bronze files in the requested interval, stages records, closes changed versions and inserts new current versions in a single database transaction; current rows have a unique identifier. It fails when an expected file is absent.
 - `earthquake_analysis.py`: reads current database rows for an explicit weekly interval and writes a dated Gold Parquet aggregate. The two committed example Parquet files demonstrate the practice, not a Silver layer for this team.
-- The practice uses `PythonOperator` and `TriggerDagRunOperator`. It has **no TaskFlow decorators or FileSensor**, despite the separate Workshop 2 handout requesting both. It also drops invalid earthquake rows; Team 9 must quarantine invalid weather rows under its 2026-II contract.
+- The practice uses `PythonOperator` and `TriggerDagRunOperator`. It has **no TaskFlow decorators or FileSensor**, despite the separate Workshop 2 handout requesting both. It also drops invalid earthquake rows; Team 9 must quarantine invalid weather rows under its natural-hazard contract.
 
 ## Related classes and design translation
 
@@ -36,7 +36,7 @@ The Airflow/PostgreSQL guide explains Compose startup, metadata versus applicati
 
 ## Current evidence boundary
 
-No Team 9 Docker service, DAG execution, database load, Bronze run file, Silver Parquet or Airflow screenshot was produced by this read-only source review. The latest practice commit does not resolve the 2026-I/2026-II domain conflict. The next implementation step is the offline historical slice from saved Workshop 1 samples, followed by the Docker/Airflow stack when available.
+No Team 9 Docker service, DAG execution, database load, Bronze run file, Silver Parquet or Airflow screenshot was produced by this read-only source review. The latest practice commit does not resolve the public-opinion/weather domain conflict. The next implementation step is the offline historical slice from saved Workshop 1 samples, followed by the Docker/Airflow stack when available.
 
 ## Primary sources
 

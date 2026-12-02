@@ -71,3 +71,17 @@ airflow/plugins/__pycache__/
 
 # Personal presentation script is maintained outside this repository.
 /workshop_4/PRESENTATION_GUIDE.md
+
+# Final publication build intermediates; final PDFs are kept at final_project/.
+final_project/paper/main.pdf
+final_project/report/main.pdf
+final_project/paper/*.xdv
+final_project/report/*.xdv
+# Personal bilingual speaking material is kept outside the repository.
+final_project/Final_Defense_EN_ES.*
+
+# Publication chart-workbook staging is not project source.
+/.chart-data-*/
+
+final_project/poster/main.pdf
+final_project/poster/*.xdv

@@ -1,0 +1,11 @@
+{
+  "reviewed_on": "2026-11-30",
+  "course_project_url": "https://raw.githubusercontent.com/EngAndres/ud-public/main/courses/data-analysis-programming/project/CourseProject.pdf",
+  "sha256": "EE4361C937AACE4776890EAF4D0FBE838BB8687C0700E8E4875A385106DD2E01",
+  "unchanged_from_reviewed_workshop4_course_document": true,
+  "paper_format_reference": "https://conferences.ieeeauthorcenter.ieee.org/write-your-paper/authoring-tools-and-templates/",
+  "paper_mode": "IEEEtran conference; no venue-specific template supplied",
+  "poster_size": "A1 selected, not an instructor-specified size",
+  "user_language_instruction": "All public materials English; private English/Spanish practice outside Git",
+  "weather_api_requests": 0
+}

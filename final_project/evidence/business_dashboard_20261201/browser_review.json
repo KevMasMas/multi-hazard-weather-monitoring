@@ -1,0 +1,112 @@
+{
+  "verified_at_utc": "2026-12-01T20:32:43.081Z",
+  "browser": "Chromium 158.0.8127.37",
+  "url": "http://127.0.0.1:18051",
+  "process": "Isolated storytelling_app.py",
+  "batch_id": "w4_integration_gold_20261128T152829",
+  "desktop": {
+    "width": 1920,
+    "height": 1080,
+    "client_width": 1920,
+    "scroll_width": 1920,
+    "plots": {
+      "event-chart": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "event-ranking": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "station-chart": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "station-heatmap": {
+        "height": 320,
+        "width": 654.609375
+      }
+    }
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "client_width": 390,
+    "scroll_width": 390,
+    "plots": {
+      "event-chart": {
+        "height": 320,
+        "width": 336
+      },
+      "event-ranking": {
+        "height": 320,
+        "width": 336
+      },
+      "station-chart": {
+        "height": 320,
+        "width": 336
+      },
+      "station-heatmap": {
+        "height": 320,
+        "width": 336
+      }
+    }
+  },
+  "console_errors": [],
+  "http_errors": [],
+  "external_requests": [],
+  "detail_sections": [
+    "NOAA narratives and keywords · registered 2021 sample",
+    "Source coverage and Gold publication",
+    ""
+  ],
+  "manual_refresh_preserves_filters": true,
+  "baseline": {
+    "period": [
+      "2025-01",
+      "2025-12"
+    ],
+    "noaa_records": 2892,
+    "top_event": "Hail",
+    "top_event_count": 836,
+    "heatmap_cells": [
+      5,
+      12
+    ]
+  },
+  "prepared_demo": {
+    "period": [
+      "2025-04",
+      "2025-06"
+    ],
+    "noaa_records": 1320,
+    "event_filter": "Hail",
+    "filtered_noaa_records": 675,
+    "station": "USW00013967",
+    "variable": "PRCP",
+    "precipitation_mm_by_month": [
+      318.7,
+      142,
+      189.8
+    ],
+    "total_mm": 650.5,
+    "previous_year_same_months_mm": 271.7,
+    "change_mm": 378.8,
+    "observed_and_expected_days": 91
+  },
+  "screenshots": [
+    {
+      "path": "final_project/evidence/business_dashboard_20261201/01-overview-2025.jpg",
+      "sha256": "0F7086B788226E72AB510707AE8A33BA52AC31AE681A2D4118B891AD8E2961FA"
+    },
+    {
+      "path": "final_project/evidence/business_dashboard_20261201/02-precipitation-heatmap.jpg",
+      "sha256": "C9A034543EEF1DC0196B9D89D28C64C93F088129369EC2945C7C17816FBDDE6B"
+    },
+    {
+      "path": "final_project/evidence/business_dashboard_20261201/03-filtered-demo.jpg",
+      "sha256": "7C11E1B7163D5DD64BD57B691082F855A78D26598AED490EA0F857021460043B"
+    }
+  ],
+  "scope": "Verified saved historical Gold."
+}

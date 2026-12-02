@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "request": "Replace rejected PowerPoint poster with LaTeX; redesign defense deck and review IEEE figures",
+  "design_references": [
+    {
+      "url": "https://github.com/anishathalye/gemini",
+      "use": "Academic poster composition reference; original LaTeX layout, no copied theme code"
+    },
+    {
+      "url": "https://github.com/matze/mtheme",
+      "use": "Academic deck hierarchy, restrained colour and progress indication; original editable PowerPoint layout"
+    },
+    {
+      "url": "https://conferences.ieeeauthorcenter.ieee.org/become-an-ieee-conference-author/present-your-paper/",
+      "use": "Focus on context, main findings, graphics and time limit"
+    }
+  ],
+  "course_methods": [
+    "Pandas descriptive/grouped statistics",
+    "SciPy biased skewness and Fisher excess kurtosis",
+    "1.5-IQR boxplots and fences",
+    "Absolute Z-score > 3",
+    "P5\u2013P95 clipping trial on a copy"
+  ],
+  "figure_provenance": {
+    "seasonal_temperature": "Stored seasonal_review.csv: monthly mean and Q1/Q3 for TMAX/TMIN; bands are observed spread, not CI",
+    "rainfall_distribution": "13 frozen Silver exports checked against silver_review.json; 19,039 unique source/key records; PRCP n=1,826, positive=390; all-day total reconciled",
+    "clipping_consequence": "Stored clipping_experiment.csv; experiment not applied",
+    "architecture": "Actual historical DAG/SQL/Gold contracts with NWS replay audit context separately labelled"
+  },
+  "histogram_semantics": "Unequal numeric bins plotted categorically as counts, not a density histogram",
+  "original_rejected_artifacts_preserved": "Ignored data/curated/final_redesign_previous/",
+  "presentation": {
+    "slides": 10,
+    "planned_seconds": 570,
+    "native_editable_charts": 4,
+    "personal_script_in_notes": false
+  },
+  "public_language": "English",
+  "private_guide": "English followed by Spanish per slide; outside Git; Kevin/Pablo allocation retained",
+  "scientific_limits": [
+    "One historical station, 2021\u20132025",
+    "No current county risk, validated regional CHI, trained forecast or adjudicated event labels",
+    "Dash reads verified Gold Parquet; no direct DB monitoring claim"
+  ],
+  "weather_api_requests": 0,
+  "commit_push_tag_performed": false
+}

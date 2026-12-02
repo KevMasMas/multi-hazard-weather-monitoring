@@ -32,3 +32,32 @@ details code { overflow-wrap: anywhere; }
 .keyword-control { max-width: 100%; }
 @media (max-width: 1000px) { .controls, .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .controls, .metrics { grid-template-columns: minmax(0, 1fr); } .hero { padding: 20px; } .page { padding: 14px; } .panel { padding: 12px; } }
+
+.business-dashboard { background: #f3f6f8; }
+.business-dashboard .hero {
+    background: #14374b;
+    border-bottom: 4px solid #0072b2;
+    padding-block: 20px;
+}
+.business-dashboard .page { max-width: 1480px; padding-top: 16px; }
+.business-dashboard .controls-panel { padding: 14px 16px 11px; margin-bottom: 8px; }
+.business-dashboard .refresh-button { margin-top: 10px; }
+.business-dashboard .keyword-control { margin: 0 0 14px; }
+.business-dashboard .keyword-control[open] { padding: 10px 14px; background: white; }
+.business-dashboard summary { color: #14374b; font-weight: bold; cursor: pointer; }
+.business-dashboard .keyword-control .control { margin-top: 8px; max-width: 500px; }
+.business-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 9px; }
+.business-selection h2 { margin: 0; }
+.business-dashboard .metrics { gap: 12px; }
+.business-dashboard .metric-card { padding: 13px 15px; border-top: 3px solid #0072b2; }
+.business-dashboard .metric-label { font-size: 13px; }
+.business-dashboard .metric-value { font-size: clamp(21px, 2.2vw, 32px); }
+.business-section { margin: 20px 0 8px; }
+.business-section > h2 { font-size: 22px; margin-bottom: 3px; }
+.business-caption { margin: 0 0 10px; font-size: 13px; color: #43596a; }
+.business-section .panel { margin-bottom: 8px; }
+.business-section .panel h2 { font-size: 16px; }
+.business-interpretation { border-left: 4px solid #0072b2; }
+.business-interpretation p:last-child { margin-bottom: 0; }
+.business-detail[open] > summary { margin-bottom: 12px; }
+.business-detail > .panel { margin-bottom: 8px; }

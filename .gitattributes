@@ -54,4 +54,12 @@ workshop_4/evidence/**/*.csv -text
 workshop_4/*.pdf binary
 workshop_4/*.zip binary
 workshop_4/*.html -text
+workshop_4/Workshop_4_Visual_Documentation.html whitespace=trailing-space,space-before-tab,cr-at-eol
 workshop_4/screenshots/**/*.jpg binary
+
+# Final submission artifacts preserve their recorded bytes.
+final_project/*.pdf binary
+final_project/*.pptx binary
+final_project/assets/*.pdf binary
+final_project/assets/*.png binary
+final_project/evidence/**/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

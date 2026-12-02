@@ -113,7 +113,7 @@ and broader baseline/station coverage remain later work.
 Kevin requested classroom-aligned distribution analysis and preparation of
 dashboard questions. Adopt the local Workshop 3 handout's technical Gold/PySpark,
 governance, storytelling and two-notebook deliverables as implementation targets,
-adapted explicitly to weather. Retain the 2026-II project's incremental/integration
+adapted explicitly to weather. Retain the weather project's incremental/integration
 workstream; Gold does not replace it. Earlier conditional-Gold wording below is
 planning history, superseded by this target, not evidence of professor clarification.
 
@@ -166,13 +166,13 @@ labelled as absent or proposed unless separately justified and validated.
 - **Working branch:** `feat/workshop-3-quality-gold`
 - **Base:** Workshop 2 technical commit `f35c75c`; final personal approval/upload is separate
 - **Status:** Gold, incremental core and report technically verified; human review and listed integration boundaries remain open
-- **Primary specification:** [CourseProject.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/CourseProject.pdf), Semester 2026-II
+- **Primary specification:** [CourseProject.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/CourseProject.pdf) (natural hazards)
 - **Secondary/conflicting specification:** [Workshop_3.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/Workshop_3.pdf), labeled Semester 2026-I
 - **Conflict review:** `docs/reports/workshops-2-4-specification-review.md`
 
 ## 1. Requirement interpretation
 
-The authoritative 2026-II contract assigns Workshop 3 to incremental ingestion
+The authoritative natural-hazard contract assigns Workshop 3 to incremental ingestion
 and integration: NWS Alerts and NWS station observations, scheduled polling,
 watermarks/state, new/changed detection, retries, deduplication, idempotency,
 failure recovery and cross-source event identification.

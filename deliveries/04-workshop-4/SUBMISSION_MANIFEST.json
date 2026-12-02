@@ -12,18 +12,20 @@
   "artifacts": [
     {
       "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
-      "bytes": 695096,
-      "sha256": "D9F3FE6ED39F0E3F315C8EC665698BA9CC910DB3E65699DD7C8C7BAB5A69803F"
+      "bytes": 695093,
+      "sha256": "D49DA71D485D2A3535A0C5A3E07C75E71433E97D35CD39ACCFF2945148475C95"
     },
     {
       "path": "workshop_4/Workshop_4_Visual_Documentation.pdf",
-      "bytes": 4076415,
-      "sha256": "A1B5C1432FCC2ACF9AAFE0ADCD855C542299F7BD6D47B1C2C5A870C62EE745EF"
+      "bytes": 4076425,
+      "sha256": "FFB75F78B955FD7FB4E1EEDB283EA6A87E979A1A5E225DB3E523E9B4EAF2290B"
     },
     {
       "path": "workshop_4/Workshop_4_Visual_Documentation.html",
-      "bytes": 4492107,
-      "sha256": "A529F4E1B0C617D8DAB22E20C47F32700B9849A78672F185E5A70DF16C5E26B8"
+      "bytes": 4492090,
+      "sha256": "F11A6B9C9D1EE1C06CB5FD94A1971183D69EC3A9AD6B1022FEA75F99C874C1B6"
     }
-  ]
+  ],
+  "working_copy_course_semester": "2026-III",
+  "original_release_reference": "v1.0-workshop4"
 }

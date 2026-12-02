@@ -4,7 +4,7 @@
   "status": "course_aligned_review_ready_not_personally_approved_or_uploaded",
   "report_pages": 10,
   "artifacts": {
-    "workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf": "548F29F3D9806E8B4B412D490868FD7018AF6B11397BF17440C19EDCD5383958",
+    "workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf": "1708C18ABA033D7C5AABBAAF3D56F2131A0DE3C2772C1CEBC73475F11A3FB160",
     "workshop_3/Workshop_3_Pipeline_Output_Samples.zip": "6E34E921A548155EBFB1E475818D6EBA15448646AB8657C6DB80737B943EC533",
     "workshop_3/Workshop_3_LaTeX_Source.zip": "D9A2CCE3333283B150453E5FEEE24BC9280BBD9C028B86BF8E6E41CF98A427E1",
     "workshop_3/Workshop_3_Silver_Reproduction_Inputs.zip": "B01835F142E7A85F8387421AFBC44CA853C65E8D908E8355523F5C708DCC905F",
@@ -27,5 +27,7 @@
     "2021-only narrative coverage; one GHCN station and 2021-2025 historical slice.",
     "No W4 dashboard, model training, validated CHI or county crosswalk.",
     "Final Kevin/Pablo review, commit/push and resubmission remain student actions."
-  ]
+  ],
+  "working_copy_course_semester": "2026-III",
+  "original_release_reference": "v1.0-workshop4"
 }

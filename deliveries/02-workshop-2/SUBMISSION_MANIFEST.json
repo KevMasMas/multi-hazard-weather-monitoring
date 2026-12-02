@@ -5,11 +5,13 @@
   "selected_submission_commit": null,
   "working_tree_changes": true,
   "artifacts": {
-    "workshop_2/report/Workshop_2_Report.pdf": "4C15B1D5769DEB06CFAC704E4CFFE4E3D15CB4D72955F70BBDA6D81897A7CC2B",
+    "workshop_2/report/Workshop_2_Report.pdf": "5D3309DB8F210686E7B73AE3AC19CE6F14F842F130424D29645234055F6E1F90",
     "workshop_2/Workshop_2_Pipeline_Output_Samples.zip": "1A7CB0BCC62D484E4DC019D276539A897ED286BE5434AE7597768DC291C33171",
     "notebooks/02_historical_ingestion_review.ipynb": "AF34EDCED57A77BA1BE7384A5F54A7D3986A8D5B7CC1D390043A1C9393F85C61",
     "workshop_2/samples/manifest.json": "428AEE99E795B2E23A69C4DDE342EBD16DD46BFB14C8E6F26EACAC3404745268",
-    "workshop_2/report/main.tex": "E7031B9255210AC666A7A31BAC5A1C327E2AB36E59DB5861E16AA31F90A8D90C",
+    "workshop_2/report/main.tex": "7E13320FF1FBF76A4B9FC08E6789D4BAB87B4E0644C1B277363538504A31A045",
     "workshop_2/report/layer_appendix.tex": "A04550B6241D4D2C163E3DA51FADD846FE737F48CB80AE373DD96DCEC8CB563C"
-  }
+  },
+  "working_copy_course_semester": "2026-III",
+  "original_release_reference": "v1.0-workshop4"
 }

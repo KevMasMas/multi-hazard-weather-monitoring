@@ -10,7 +10,7 @@
 
 The course guide teaches Bronze native responses, PostgreSQL Silver and Parquet
 Gold. The standalone Workshop 2 handout instead requests Parquet Silver. The
-2026-II course project requires canonical relational storage and a database-backed
+natural-hazard course project requires canonical relational storage and a database-backed
 dashboard. Kevin confirmed the class used the Airflow/layer guide and requested
 updating the unsubmitted Workshop 1 before continuing Workshop 2.
 

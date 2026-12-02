@@ -1,5 +1,16 @@
 # Multi-Hazard Weather Impact Monitoring
 
+## Final publication materials
+
+[Final submission index](final_project/README.md): IEEE LaTeX paper, integrated
+report, LaTeX A1 poster and ten-slide presentation with PDF copies. All are
+English. The 9:30 speaking allocation includes the four analytical perspectives;
+personal bilingual rehearsal material is kept outside GitHub.
+Current final branch: `feat/final-project-delivery`. The prior W4 tag remains
+unchanged. [Requirement/evidence matrix](final_project/REQUIREMENT_EVIDENCE_MATRIX.md)
+distinguishes delivered publication materials from the full system contract.
+
+
 ## Workshop 4 — Final delivery
 
 The [Workshop 4 delivery index](workshop_4/README.md) links the implementation
@@ -13,7 +24,7 @@ its station, text and aggregation scope. It does not calculate live anomalies,
 county risk or CHI. See the [demonstration instructions](deliveries/04-workshop-4/DEMO_GUIDE.md).
 No commit, push or tag is performed by this workflow.
 
-Semester project for **Data Analysis Programming (2026-II)**, Universidad Distrital
+Semester project for **Data Analysis Programming (2026-III)**, Universidad Distrital
 Francisco Jose de Caldas. Team 9: Kevin David Rincon Valencia (20232020356) and
 Pablo Garzon Gomez (20232020341).
 

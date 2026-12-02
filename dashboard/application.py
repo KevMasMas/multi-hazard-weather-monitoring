@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dash import Dash, Input, Output, State, dcc, html
 import dash_bootstrap_components as dbc
+import pandas as pd
 
 from dashboard.analytics import SOURCE_LABELS, keyword_groups, tone_summary
 from dashboard.data import ROOT, create_store
@@ -28,13 +29,22 @@ def dropdown(label, identifier, values, value, multi=False):
         clearable=multi, searchable=True)], className='control')
 
 
+def default_month_range(kind, months):
+    if not months:
+        return None, None
+    if kind == 'governance':
+        return months[0], months[-1]
+    cutoff = str(pd.Period(months[-1], freq='M') - 11)
+    return next(month for month in months if month >= cutoff), months[-1]
+
+
 def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
     if kind not in {'governance', 'storytelling'}:
         raise ValueError('unknown_dashboard_kind')
     store = create_store(root, config_path)
     store.refresh()
     months, sources, types = catalog(store.snapshot)
-    start, end = (months[0], months[-1]) if months else (None, None)
+    start, end = default_month_range(kind, months)
     app = Dash(__name__, assets_folder=str(Path(__file__).parent / 'assets'),
                title=('Data governance' if kind == 'governance' else 'Oklahoma weather') + ' | Team 9',
                update_title='Updating Gold view...')
@@ -52,25 +62,29 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
             dropdown('Review method', 'method', options(['iqr_review_fraction', 'zscore_review_fraction']), 'iqr_review_fraction'),
             dropdown('Distribution period', 'distribution-period', options(['all']), 'all')]
     else:
-        controls += [dropdown('NOAA event type · weather and text', 'event-type',
+        controls += [dropdown('Reported event type (NOAA)', 'event-type',
             options(['__all__'] + types, {'__all__': 'All reported event types'}), '__all__'),
-            dropdown('Station measurement', 'variable', options(['TMAX', 'TMIN', 'PRCP']), 'TMAX')]
-    title = 'Data governance' if kind == 'governance' else 'Oklahoma weather: historical context'
+            dropdown('Station measurement', 'variable', options(['TMAX', 'TMIN', 'PRCP'],
+                {'TMAX': 'Daily high temperature', 'TMIN': 'Daily low temperature', 'PRCP': 'Precipitation'}), 'TMAX')]
+    title = 'Data governance' if kind == 'governance' else 'Oklahoma weather history'
     subtitle = ('Coverage, quality and processing evidence for technical review.' if kind == 'governance'
-                else 'Reported events, station measurements and the limits of what they tell us.')
+                else 'Explore reported events across Oklahoma and weather measured at the Will Rogers station.')
+    scope = ('Months filter historical charts. Batch quality and saved ingestion dates have their own labeled scope.'
+             if kind == 'governance' else 'Choose the months to explore. Event type filters NOAA trends, totals and narratives. '
+             'The ranking compares all reported types for those months.')
     layout = [html.Header([html.Div('TEAM 9 · MULTI-HAZARD WEATHER IMPACT MONITORING', className='eyebrow'),
                            html.H1(title), html.P(subtitle)], className='hero'),
         html.Main([html.Div([html.Div(controls, className='controls'), dbc.Button('Refresh verified Gold', id='refresh',
                     n_clicks=0, className='refresh-button'),
-                    html.P('Months filter historical charts. Batch quality and saved ingestion dates have their own labeled scope.',
-                           className='caption')], className='panel controls-panel'),
+                    html.P(scope, className='caption')], className='panel controls-panel'),
             dcc.Store(id='refresh-token', data={'attempt': 0}),
             html.Div(id='refresh-status', role='status')], className='page')]
     if kind == 'storytelling':
-        layout[1].children += [html.Div([dropdown('Keyword group · one NOAA narrative month/type/unit',
-            'keyword-group', [], None)], className='panel keyword-control')]
+        layout[1].children += [html.Details([html.Summary('Choose a NOAA narrative keyword group'),
+            dropdown('Month, type and unit (available 2021 groups)', 'keyword-group', [], None)],
+            className='keyword-control')]
     layout[1].children += [dcc.Loading(html.Div(id='dashboard-view'), type='circle', delay_show=250)]
-    app.layout = html.Div(layout)
+    app.layout = html.Div(layout, className='business-dashboard' if kind == 'storytelling' else None)
     common_outputs = [Output('refresh-token', 'data'), Output('refresh-status', 'children'),
         Output('start-month', 'options'), Output('start-month', 'value'),
         Output('end-month', 'options'), Output('end-month', 'value')]
@@ -87,8 +101,9 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
     def refresh(n, current_start, current_end, current_source):
         success = store.refresh()
         m, src, typ = catalog(store.snapshot)
-        first = current_start if current_start in m else m[0] if m else None
-        last = current_end if current_end in m else m[-1] if m else None
+        fallback_start, fallback_end = default_month_range(kind, m)
+        first = current_start if current_start in m else fallback_start
+        last = current_end if current_end in m else fallback_end
         state = 'Verified Gold refreshed.' if success else 'Refresh failed; check the visible data status below.'
         if kind == 'governance':
             chosen = [s for s in current_source or [] if s in src]

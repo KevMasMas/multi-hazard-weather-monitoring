@@ -18,7 +18,7 @@ page by page, including title, deliverable and submission pages.
 
 ## Authoritative conflict
 
-The 2026-II `CourseProject.pdf`, `TeamsDistribution.pdf`, and `Workshop_1.pdf`
+The weather-domain documents `CourseProject.pdf`, `TeamsDistribution.pdf`, and `Workshop_1.pdf`
 define Team 9 as a four-source natural-hazard system. Their milestone sequence is:
 
 1. Workshop 2: Docker architecture, relational schema and historical ingestion.
@@ -30,9 +30,9 @@ project with one API, one web-scraping source, NLP preprocessing, sentiment,
 Bronze/Silver/Gold Parquet layers, PySpark and two dashboards. They do not mention
 the natural-hazard canonical model, NOAA/NWS sources or the Compound Hazard Index.
 
-| Topic | 2026-II natural-hazard contract | New Workshop 2-4 PDFs | Planning treatment |
+| Topic | natural-hazard contract | New Workshop 2-4 PDFs | Planning treatment |
 | --- | --- | --- | --- |
-| Domain | Natural hazards and source/event integration | Public opinion and sentiment | 2026-II domain wins. |
+| Domain | Natural hazards and source/event integration | Public opinion and sentiment | weather domain applies. |
 | Sources | Two historical plus two periodically updated sources | One API plus one scraper | Team 9 keeps NOAA, GHCN and NWS sources. |
 | Workshop 2 | Historical ingestion into relational canonical model | Bronze JSON and Silver Parquet for both sources | Implement the historical/database core; keep compatible Airflow/Parquet items conditional. |
 | Workshop 3 | Incremental ingestion and event identification | PySpark Gold and NLP summaries | Implement incremental/event integration first; Gold/PySpark is conditional. |
@@ -42,7 +42,7 @@ the natural-hazard canonical model, NOAA/NWS sources or the Compound Hazard Inde
 
 ## Planning decision
 
-Professor-issued 2026-II project documents remain the primary requirements for
+Professor-issued weather project documents remain the primary requirements for
 Team 9. The new PDFs are used only for compatible engineering expectations such
 as Docker reproducibility, Airflow task structure, persisted raw evidence,
 Parquet exploration, data-quality reporting, dashboard quality and English PDF
@@ -51,24 +51,24 @@ Team 9 requirements without written clarification.
 
 Implementation plans therefore distinguish:
 
-- **P0 compatibility core:** required by the 2026-II project and safe to start.
+- **P0 compatibility core:** required by the weather project and safe to start.
 - **Conditional scope:** present only in the mismatched 2026-I PDFs.
 - **Out of scope:** work that belongs to another workshop or contradicts Team 9.
 
 ## Questions for the professor
 
 1. Are `Workshop_2.pdf`, `Workshop_3.pdf`, and `Workshop_4.pdf` intended for the
-   2026-II natural-hazard projects despite their 2026-I public-opinion wording?
+   natural-hazard projects despite their 2026-I public-opinion wording?
 2. Must Team 9 implement Bronze/Silver/Gold Parquet in addition to the required
    relational canonical database?
-3. Is Apache Airflow mandatory, or does the 2026-II “Airflow or equivalent” rule
+3. Is Apache Airflow mandatory, or does the natural-hazard “Airflow or equivalent” rule
    remain authoritative?
-4. Is PySpark mandatory for Workshop 3 even though the 2026-II milestone assigns
+4. Is PySpark mandatory for Workshop 3 even though the natural-hazard milestone assigns
    incremental ingestion and event identification to that workshop?
 5. Must Team 9 build two independent dashboards, or one monitoring dashboard
    with analytical and data-health views?
 6. Should dashboards read Gold Parquet exclusively, or the database/analytical
-   views required by the 2026-II course project?
+   views required by the natural-hazard course project?
 
 ## Safe work that can begin before clarification
 

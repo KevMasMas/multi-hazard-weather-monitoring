@@ -1,0 +1,148 @@
+\documentclass[20pt]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=59.4cm,paperheight=84.1cm,margin=1.55cm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,tabularx,tikz,ragged2e,xurl}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\definecolor{Navy}{HTML}{132B3D}
+\definecolor{Teal}{HTML}{007A7A}
+\definecolor{Aqua}{HTML}{29D4CD}
+\definecolor{Pale}{HTML}{EDF7F7}
+\definecolor{Rule}{HTML}{B7CFD5}
+\color{Navy}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.27em}
+\graphicspath{{../assets/}{../../workshop_4/report/assets/}}
+\newlength{\halfpanel}
+\newcommand{\paneltitle}[1]{{\color{Teal}\fontsize{28}{32}\selectfont\bfseries #1\par}\vspace{.18cm}}
+\newcommand{\figuretitle}[1]{{\fontsize{23}{28}\selectfont\bfseries #1\par}}
+\newcommand{\captiontext}[1]{{\fontsize{18}{23}\selectfont #1\par}}
+\newcommand{\step}[3]{\noindent
+  \begin{minipage}[t]{.10\linewidth}\tikz[baseline=(n.base)]\node[fill=Teal,text=white,circle,inner sep=4pt,minimum size=31pt,font=\bfseries] (n) {#1};\end{minipage}%
+  \begin{minipage}[t]{.88\linewidth}\RaggedRight\textbf{#2}\par #3\end{minipage}\par\vspace{.38cm}}
+\newcommand{\result}[3]{\begin{minipage}[t]{.312\linewidth}\vspace{0pt}
+  {\color{Teal}\fontsize{40}{46}\selectfont\bfseries #1\par}
+  \textbf{#2}\par\captiontext{#3}\end{minipage}}
+\newenvironment{posterpanel}[2]{%
+  \begin{minipage}[t]{\halfpanel}\vspace{0pt}
+  \setlength{\fboxsep}{.38cm}\setlength{\fboxrule}{1.4pt}
+  \begin{lrbox}{\panelbox}\begin{minipage}[t][#2][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+  \RaggedRight\paneltitle{#1}}{%
+  \end{minipage}\end{lrbox}\fcolorbox{Rule}{white}{\usebox{\panelbox}}
+  \end{minipage}}
+\newsavebox{\panelbox}
+\begin{document}
+\fontsize{21}{26}\selectfont
+\setlength{\halfpanel}{.487\textwidth}
+\noindent{\setlength{\fboxsep}{.7cm}\colorbox{Navy}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\begin{minipage}[c]{.83\linewidth}\color{white}
+{\color{Aqua}\fontsize{20}{24}\selectfont\bfseries TEAM 9 \quad DATA ANALYSIS PROGRAMMING 2026-III\par}
+\vspace{.25cm}
+{\fontsize{48}{52}\selectfont\bfseries Traceable Weather Analytics\par for Oklahoma\par}
+\vspace{.2cm}
+{\fontsize{26}{30}\selectfont Multi-Hazard Weather Impact Monitoring\par}
+\vspace{.28cm}
+\textbf{Kevin David Rincon Valencia \quad Pablo Garz\'on G\'omez}\par
+Universidad Distrital Francisco Jos\'e de Caldas \quad Faculty of Engineering
+\end{minipage}\hfill
+\begin{minipage}[c]{.13\linewidth}\centering
+{\setlength{\fboxsep}{.15cm}\colorbox{white}{\includegraphics[width=.88\linewidth]{Escudo.png}}}
+\end{minipage}
+\end{minipage}}}\par
+\vspace{.12cm}{\color{Teal}\hrule height 5pt}\vspace{.48cm}
+
+\begin{posterpanel}{Introduction and data}{13.4cm}
+\textbf{Research question.} What was reported across Oklahoma, what did the
+Will Rogers station measure, and how can we keep the results auditable?
+\par
+\vspace{.33cm}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\textbf{Source} & \textbf{Demonstrated coverage}\\\midrule
+NOAA Storm Events & 13,561 statewide reports\\
+GHCN-Daily & 5,478 readings from USW00013967\\
+NWS Alerts & 238 saved alerts in replay\\
+NWS observations & 700 saved KOKC observations\\\bottomrule
+\end{tabularx}\par
+\vspace{.35cm}
+The historical window spans \textbf{2021--2025}, with 1,826 days per station
+variable (TMAX, TMIN and PRCP). The November 2026 NWS replay uses separate
+captures and includes partial station coverage.
+\end{posterpanel}\hfill
+\begin{posterpanel}{Methodology}{13.4cm}
+\step{1}{Source profiling}{Map source identifiers, units and timestamps. Keep
+cross-source event pairs as candidates for manual review.}
+\step{2}{Bronze and Silver}{Airflow captures bytes and manifests. Silver normalizes
+and validates records, quarantines invalid rows and stores provenance in PostgreSQL/PostGIS.}
+\step{3}{PySpark Gold}{Read Silver Parquet, select unique source keys and calculate
+summaries for analysis and data quality.}
+\step{4}{Plotly Dash}{Verify publication hashes before serving the technical
+Governance view and the functional Storytelling view.}
+\end{posterpanel}
+
+\vfill
+{\setlength{\fboxsep}{.45cm}\colorbox{Pale}{\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
+\paneltitle{Results from the business dashboard}
+\captiontext{April--June 2025. NOAA reports cover Oklahoma. Rainfall is measured at Will Rogers station.}
+\vspace{.38cm}
+\result{1,320}{NOAA records}{675 hail reports, the highest count by type.}\hfill
+\result{650.5 mm}{Station precipitation}{271.7 mm in April--June 2024.}\hfill
+\result{91 / 91}{Measured days}{Complete daily coverage in each comparison window.}
+\end{minipage}}}
+
+\vspace{.47cm}
+\begin{posterpanel}{Seasonal context}{15.4cm}
+\figuretitle{Five years of monthly station rain}
+\includegraphics[width=\linewidth]{poster_station_calendar.pdf}
+\captiontext{Cividis encodes the monthly total in millimeters. The outlined cells mark the selected months of 2025.}
+\end{posterpanel}\hfill
+\begin{posterpanel}{Comparison}{15.4cm}
+\figuretitle{Same calendar months, one year apart}
+\includegraphics[width=\linewidth]{poster_rain_comparison.pdf}
+\captiontext{Will Rogers recorded \textbf{378.8 mm more rain (+139.4\%)} in the selected months of 2025. Matching months and coverage makes the two totals comparable.}
+\end{posterpanel}
+
+\vspace{.47cm}
+\begin{posterpanel}{Diagnostic analysis}{17.5cm}
+\figuretitle{Rainfall depends on which days we compare}
+\includegraphics[width=\linewidth]{rainfall_distribution.pdf}
+\captiontext{In 2021--2025, \textbf{78.64\%} of days recorded zero rain, so the all-day IQR is zero.
+Among 390 wet days, the upper IQR fence is 36.8 mm. It flags 25 readings, compared with six for $|Z|>3$.
+Bar heights count days in each range. Skewness is 7.29 and excess kurtosis is 89.39 for all days.}
+\end{posterpanel}\hfill
+\begin{posterpanel}{Prescriptive analysis}{17.5cm}
+\figuretitle{Clipping suppresses measured extremes}
+{\centering\includegraphics[width=.935\linewidth]{clipping_consequence.pdf}\par}
+\captiontext{A P5--P95 trial on a copy changes 91 of 1,826 readings and would lower accumulated rain by
+\textbf{35.53\%}. The dashboard retains the recorded values. Review physical consistency and source flags before changing extremes.}
+\end{posterpanel}
+
+\vfill
+\begin{posterpanel}{Engineering evidence}{8.2cm}
+The verified historical batch selects \textbf{19,039 unique records}
+from 27,391 exported rows and publishes \textbf{650 governance / 607
+storytelling} summary rows. The saved NWS replay adds zero new rows on an
+identical repeat. A fresh-volume run reproduces both Gold row counts. The
+application and business calculation suites passed \textbf{65 tests}.
+\end{posterpanel}\hfill
+\begin{posterpanel}{Conclusion and scope}{8.2cm}
+The dashboard describes past activity and helps diagnose differences in
+coverage or season. The historical profile provides a reference for
+interpreting observations. The workflow prioritizes review of extremes.
+The numerical results cover one station. Regional CHI remains a design. Forecast validation and live county monitoring are outside this implementation.
+Operational NWS replay and historical Gold have separate coverage.
+\end{posterpanel}
+
+\vfill
+{\setlength{\fboxsep}{.42cm}\colorbox{Navy}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}\color{white}\fontsize{16}{21}\selectfont
+\textbf{Sources and methods}\quad NOAA Storm Events, NCEI GHCN-Daily (doi:10.7289/V5D21VHZ)
+and NWS. W3 EDA, W4 Gold and the December 1 Storytelling browser review.\par
+\textbf{Reproducibility}\quad \url{https://github.com/KevMasMas/multi-hazard-weather-monitoring}
+\quad | \quad Course guidance: \href{https://github.com/EngAndres/ud-public/commit/cf1b8f3afbe062a0d72b528046b4b822d430dfd1}{Data Visualization and business dashboard examples}.
+\end{minipage}}}
+\end{document}

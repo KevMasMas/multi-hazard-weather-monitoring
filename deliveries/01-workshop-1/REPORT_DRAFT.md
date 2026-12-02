@@ -13,7 +13,7 @@
 > This file is working history, not the current submission source.
 
 **Team 9 - Multi-Hazard Weather Impact Monitoring**  
-**Course:** Data Analysis Programming, 2026-II  
+**Course:** Data Analysis Programming, 2026-III<br>
 **Status:** Superseded notes; the current fourteen-page PDF is technically reviewed and team approval explicitly recorded. See `FINAL_REVIEW.md`; platform submission remains unrecorded.
 **Scope:** Workshop 1 source validation and project definition only
 

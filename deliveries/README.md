@@ -18,7 +18,7 @@ deliveries/
 ```
 
 The professor repository published Workshop 2-4 specifications on 2026-11-05.
-They were reviewed on 2026-11-10 and conflict with the 2026-II Team 9 contract.
+They were reviewed on 2026-11-10 and conflict with the Team 9 natural-hazard contract.
 Their folders contain proposed plans and planning history only; they are not active
 implementation deliveries. See `docs/reports/workshops-2-4-specification-review.md`.
 

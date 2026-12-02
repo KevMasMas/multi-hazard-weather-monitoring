@@ -1,0 +1,235 @@
+{
+  "verified_at_utc": "2026-12-02T18:50:10.813426+00:00",
+  "artifacts": [
+    {
+      "path": "final_project/Final_IEEE_Paper.pdf",
+      "bytes": 254344,
+      "sha256": "735F22FEBE50797F0DB07072A9F4BAB4A86D0CA361F82C2477EC8E458928BDEB"
+    },
+    {
+      "path": "final_project/Final_Poster_A1.pdf",
+      "bytes": 248746,
+      "sha256": "F9E8B722B6C3EE9FC8321707F68980D542E8BC4BD19447C2E701067DC78552F6"
+    },
+    {
+      "path": "final_project/Final_Project_Report.pdf",
+      "bytes": 431440,
+      "sha256": "C7B18A15EA1D5E55061885D65F88E2F184ABD810584B2BBF0589754DAD8F5032"
+    },
+    {
+      "path": "final_project/Final_Presentation.pptx",
+      "bytes": 342491,
+      "sha256": "ACA04EF8A74A49D01F54C1321C31A022C38E84B20F948C1848CC9E441F6C18E3"
+    },
+    {
+      "path": "final_project/Final_Presentation.pdf",
+      "bytes": 2062471,
+      "sha256": "530A3C601FBCB74E8E0EB78DFC09230C64118A2AEE299C06D9B46C746743029F"
+    }
+  ],
+  "source_hashes_match": true,
+  "source_arithmetic_verified": true,
+  "pptx": {
+    "Final_Presentation.pptx": {
+      "slides": 8,
+      "native_charts": 2,
+      "embedded_workbooks": 2,
+      "chart_values_match_source": true,
+      "temporal_categories_unique_and_ordered": true,
+      "private_script_in_notes": false
+    }
+  },
+  "business_dashboard_case": {
+    "period": [
+      "2025-04",
+      "2025-06"
+    ],
+    "noaa_records": 1320,
+    "event_filter": "Hail",
+    "filtered_noaa_records": 675,
+    "station": "USW00013967",
+    "variable": "PRCP",
+    "precipitation_mm_by_month": [
+      318.7,
+      142,
+      189.8
+    ],
+    "total_mm": 650.5,
+    "previous_year_same_months_mm": 271.7,
+    "change_mm": 378.8,
+    "observed_and_expected_days": 91
+  },
+  "business_screenshot_hashes_match": true,
+  "pdf": {
+    "Final_IEEE_Paper.pdf": {
+      "pages": 4,
+      "pages_checked": [
+        {
+          "width_pt": 612,
+          "height_pt": 792,
+          "text_words": 610,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 612,
+          "height_pt": 792,
+          "text_words": 485,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 612,
+          "height_pt": 792,
+          "text_words": 259,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 612,
+          "height_pt": 792,
+          "text_words": 189,
+          "raster_viewing_copy": false
+        }
+      ]
+    },
+    "Final_Project_Report.pdf": {
+      "pages": 9,
+      "pages_checked": [
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 43,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 474,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 423,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 402,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 335,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 248,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 455,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 232,
+          "raster_viewing_copy": false
+        },
+        {
+          "width_pt": 595.28,
+          "height_pt": 841.89,
+          "text_words": 334,
+          "raster_viewing_copy": false
+        }
+      ]
+    },
+    "Final_Poster_A1.pdf": {
+      "pages": 1,
+      "pages_checked": [
+        {
+          "width_pt": 1683.78,
+          "height_pt": 2383.94,
+          "text_words": 689,
+          "raster_viewing_copy": false
+        }
+      ]
+    },
+    "Final_Presentation.pdf": {
+      "pages": 8,
+      "pages_checked": [
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        },
+        {
+          "width_pt": 960,
+          "height_pt": 540,
+          "text_words": 0,
+          "raster_viewing_copy": true
+        }
+      ]
+    }
+  },
+  "planned_presentation_seconds": 570,
+  "measured_rehearsal": false,
+  "paper_format": "IEEEtran conference, two columns",
+  "poster_format": "A1 portrait, 594 \u00d7 841 mm; native LaTeX/vector PDF",
+  "final_poster_render": "Two-column research poster with a full-width business results strip; Cividis station calendar, matched-period rainfall comparison, boxplots and clipping trial",
+  "w4_tagged_deliverables_verified": true,
+  "w4_working_copy_hashes_verified": true,
+  "production_code_changed": true,
+  "weather_api_requests": 0,
+  "private_study_material_outside_git": true,
+  "native_powerpoint_execution_tested": false,
+  "pdf_viewing_copies": "Slides: 192-dpi reviewed renders, editable PPTX. Poster/paper/report: searchable LaTeX PDFs with vector figures",
+  "tests_claim_boundary": "58 Workshop 4 tests and seven business calculation tests passed in the December 1 dashboard review; publication checks are separate",
+  "secret_scan": "Bounded private-key/AWS/GitHub patterns in unignored text; no .env; not exhaustive",
+  "public_language": "English",
+  "dependency_installation": "Publication-only Matplotlib added; pip check passed",
+  "all_final_pages_and_slides_rendered": true,
+  "visual_review": "Reviewed individual slides and poster; paper/report/private guide renders inspected separately"
+}

@@ -36,7 +36,7 @@ def main():
         pdf.setStrokeColor(colors.HexColor("#CAD6E3"))
         pdf.line(margin, height - 76, width - margin, height - 76)
         pdf.setFont("Helvetica", 8)
-        pdf.drawString(margin, 25, "Team 9 | Data Analysis Programming 2026-II | 28 November 2026")
+        pdf.drawString(margin, 25, "Team 9 | Data Analysis Programming 2026-III | 28 November 2026")
         pdf.drawRightString(width - margin, 25, str(page))
 
     def lines(text, y, size=9):

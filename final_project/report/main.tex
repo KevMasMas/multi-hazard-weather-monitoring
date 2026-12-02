@@ -1,0 +1,465 @@
+\documentclass[10pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[a4paper,margin=1.65cm]{geometry}
+\usepackage{graphicx,booktabs,longtable,tabularx,array,ragged2e,amsmath,enumitem,caption,xurl,tikz}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+\renewcommand{\arraystretch}{1.1}
+\setlist{leftmargin=*,nosep}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\topfraction}{.95}
+\renewcommand{\bottomfraction}{.9}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.85}
+\graphicspath{{../assets/}{../evidence/business_static_demo/}{../evidence/business_dashboard_20261201/}{../../workshop_4/report/assets/}}
+\begin{document}
+\pagenumbering{gobble}
+\begin{titlepage}\centering
+\vspace*{0.6cm}
+\includegraphics[width=.44\textwidth]{Escudo.png}\\[0.7cm]
+\rule{\textwidth}{.6pt}\\[0.6cm]
+{\LARGE\bfseries Multi-Hazard Weather Impact Monitoring}\\[0.3cm]
+{\Large Integrated Final Project Report}\\[0.5cm]
+\rule{\textwidth}{.6pt}\\[0.8cm]
+{\large\textbf{Authors}}\\[0.2cm]
+Kevin David Rincon Valencia --- 20232020356\\[0.2cm]
+Pablo Garz\'on G\'omez --- 20232020341\\[0.7cm]
+{\large\textbf{Professor}}\\[0.2cm]
+Carlos Andr\'es Sierra\\[0.7cm]
+{\large Data Analysis Programming --- 2026-III}\\[0.7cm]
+Universidad Distrital Francisco Jos\'e de Caldas\\
+Faculty of Engineering\\Bogot\'a, Colombia\\[0.4cm]
+2 December 2026\vfill
+\end{titlepage}
+\pagenumbering{arabic}
+
+\section{Executive summary}
+The business dashboard helps an analyst examine historical weather reports across
+Oklahoma alongside daily measurements from Will Rogers station. In April--June
+2025, NOAA recorded 1,320 event reports, with hail leading at 675. The station
+measured 650.5 mm in those months, compared with 271.7 mm in 2024. Each window
+had 91 measured days. The companion governance dashboard documents the record
+counts, coverage and quality checks behind these results.
+
+Across four workshops, Team 9 defined source contracts, built an Airflow pipeline
+with PostgreSQL/PostGIS and traceable Parquet layers, and used PySpark to prepare
+the Gold summaries read by Dash. The main publication covers 19,039 unique
+historical source records in 2021--2025. A separate replay of saved NWS alerts
+and observations tested incremental ingestion. The recorded W4 application suite
+passed all 58 cases, and a separate run with fresh volumes reproduced the Gold
+summary row counts.
+
+The daily rainfall analysis informed a data decision. A P5--P95 clipping trial on
+a copy reduced accumulated rainfall by 35.53\%, so the dashboard uses the recorded
+measurements. The prototype provides historical comparison and review. The wider
+course objective includes county monitoring and a Compound Hazard Index (CHI).
+This publication demonstrates neither a validated regional index nor a forecast.
+
+\section{Hazard, functional user and study scope}
+The assigned topic is Multi-Hazard Weather Impact Monitoring, Group 9. Oklahoma
+is the selected state, consistent with the assigned US data products. The intended
+functional user is a regional weather-impact analyst who needs source provenance,
+recent-event context, historical comparison and an interpretable indicator.
+The technical audience additionally needs quality, processing and coverage evidence.
+
+The original semester target is 2010--2025 with county regions, a rolling 24-hour
+analysis window and seven-day context. The demonstrated numerical baseline is
+2021--2025 and one GHCN station, USW00013967. Available historical and replay
+populations are stated separately throughout the interface and publications.
+Station measurements are not extrapolated to every county; source event records
+are not counted as independent weather episodes.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{L{3cm}YY}\toprule
+User question & Implemented response & Interpretation boundary\\\midrule
+What was reported? & Monthly NOAA activity by event type & Historical source records, not independent storms\\
+How did station conditions vary? & TMAX/TMIN monthly means and PRCP totals & USW00013967 only; observed period\\
+Can the figures be trusted? & Source-aware quality ledger, hashes, run evidence & Structural validity differs from meteorological truth\\
+What changed between polls? & New/changed/unchanged counters and revisions & Recorded NWS captures; replay is not live polling\\
+What does the index show? & Documented preliminary CHI contract & No computed or empirically validated regional score\\
+\bottomrule\end{tabularx}
+\caption{Functional-user coverage without inferring unsupported capabilities.}
+\end{table}
+
+\section{Business dashboard case study}
+\label{sec:business-case}
+The analyst selects April--June 2025 and first reads the statewide NOAA count.
+Filtering to hail changes the total from 1,320 to 675 records. The ranking
+retains all event types for those months, so the filtered count stays in context
+(Fig.~\ref{fig:business-case}a). The count describes reporting activity. Several
+records can belong to the same storm, and the ranking does not measure damage.
+
+The station view uses the same dates with its own measurement selector. For
+precipitation, the monthly totals are 318.7 mm in April, 142.0 mm in May and
+189.8 mm in June. Together they give 650.5 mm, an increase of 378.8 mm (139.4\%)
+over the same months of 2024. The comparison uses the same season and requires
+complete daily coverage in both windows. The NOAA event-type filter leaves the
+station measurements unchanged.
+
+\begin{figure}[htbp]\centering
+\begin{minipage}[t]{.49\textwidth}\centering
+\includegraphics[width=\linewidth]{event-ranking.jpg}\\[-1pt]
+{\small (a) Statewide NOAA event ranking, April--June 2025.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}\centering
+\includegraphics[width=\linewidth]{02-precipitation-heatmap.jpg}\\[-1pt]
+{\small (b) Monthly station precipitation, 2021--2025.}
+\end{minipage}
+\caption{Captured business dashboard views from the verified historical Gold
+publication. The bar chart counts source reports. The Cividis heatmap shows
+station precipitation in millimeters.}
+\label{fig:business-case}
+\end{figure}
+
+For a month that looks unusually wet, the analyst compares it with the same
+calendar month in earlier years (Fig.~\ref{fig:business-case}b), checks how many
+days were measured, and reviews the daily readings and provider flags if the
+total still stands out. This use of historical evidence helps prioritize review.
+
+\section{Sources, attribution and acquisition constraints}
+\subsection{NOAA Storm Events}
+Storm Events provides event IDs, episode IDs, event type, local time/time-zone
+fields, county/zone identity, optional point/magnitude and impact attributes.
+Historical ingestion uses registered yearly CSV captures with archive provenance.
+Recorded source keys and row hashes distinguish repeated observations of the same
+source record from a revised record. Publication delay and archive revision mean
+that the latest processing time is not the event time or proof of current coverage.
+
+\subsection{GHCN-Daily}
+The NCEI station-day data supplies PRCP, TMAX and TMIN with provider flags. Daily
+values are normalized to millimeters/degrees Celsius while source attributes are
+retained. The source/date/element key distinguishes measurements emitted from one
+source row. Dates remain daily dates; an arbitrary UTC instant is not invented.
+The dataset and its methodological paper are cited~\cite{ghcn,menne}.
+
+\subsection{NWS alerts and station observations}
+Alerts and KOKC observations are separate GeoJSON products with their own native
+IDs, measurement units, geometry and update behavior. Saved replay inputs contain
+238 alerts and 700 observations. Partial station pages do not establish a complete
+seven-day chain. The NWS service's bounded observation retention makes capture
+time and pagination completeness material to interpretation~\cite{nws}.
+
+Acquisition is separated from the analytical UI. Existing configuration records
+source identity, request scope, content hashes and captured URLs; secrets are
+environment variables. A descriptive User-Agent, caching, timeouts and retry
+handling are part of the NWS client. No source request is made from a dashboard
+callback. Preparing the final publications makes no new weather API calls.
+
+NOAA/NWS attribution is retained and GHCN is cited with its dataset DOI and subset.
+US government origin does not justify removing attribution or implying official
+endorsement. License/access references are retained in the workshop source
+profiles and configuration. No unverified numeric service quota is invented.
+
+\section{Architecture and evolution across workshops}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[b/.style={draw,rounded corners,align=center,font=\small,
+ text width=2.25cm,minimum height=1.05cm},>=Latex]
+\node[b](raw){Registered capture\\Bronze manifest};
+\node[b,right=.45cm of raw](silver){FileSensor + Silver\\normalize, validate};
+\node[b,right=.45cm of silver](db){PostgreSQL\\PostGIS + audit};
+\node[b,right=.45cm of db](gold){PySpark Gold\\source/key selection};
+\node[b,right=.45cm of gold](ui){Validated publication\\two Dash apps};
+\draw[->](raw)--(silver);\draw[->](silver)--(db);\draw[->](db)--(gold);\draw[->](gold)--(ui);
+\node[b,below=.6cm of silver](q){Quarantine\\reason + raw evidence};
+\node[b,below=.6cm of db](inc){NWS incremental\\revisions + watermarks};
+\draw[->](silver)--(q);\draw[->](inc)--(db);
+\end{tikzpicture}
+\caption{Implemented processing concepts. Silver emits immutable Parquet snapshots
+from database state; Gold reads reviewed snapshots. The integration command
+sequences source paths before Gold. Gold publication is an actual dependent task.}
+\end{figure}
+
+Workshop 1 established source profiles, saved response evidence, canonical mapping,
+geographic/temporal choices and a preliminary CHI proposal. Workshop 2 implemented
+the historical CLI, schema migrations, raw provenance, validation, quarantine and
+Airflow Bronze/Silver orchestration. Workshop 3 added incremental revision/state
+logic, candidate integration, PySpark Gold and the instructor's EDA/curation
+methods. Workshop 4 implemented the two independent dashboards and actual
+pipeline-to-publication refresh evidence. The final publication set synthesizes
+these results rather than relabeling prior test runs as new experiments.
+
+The layers have distinct responsibilities. Raw captures preserve original bytes.
+Bronze selects a registered source partition and records its identity. Silver
+normalizes and validates, loads transactionally, and exports auditable snapshots.
+Gold resolves repeated exports and computes source-aware aggregations. A context
+task adds selected ingestion audits, saved replay health and policy definitions;
+it stages and validates a complete publication before atomic promotion.
+
+\section{Canonical model and normalization}
+The source catalog describes format and attribution. Raw captures store content
+hash, origin reference, relative path and byte count. Ingestion runs record mode,
+partition, timestamps, status and read/accepted/unchanged/rejected counters.
+Historical records have a composite source/key identity, event type, either UTC
+instant or daily date, optional WGS84 point, severity value/unit and source lineage.
+
+Revisions preserve normalized/raw snapshots and hashes; record-capture links
+associate each run with the exact accepted source revision, including unchanged
+observations. Historical and incremental state have distinct semantics. Quarantine
+retains invalid source payloads and a stable reason. Domain/geography tables
+preserve source-specific information that does not fit a universal severity field.
+The executed SQL migrations and \path{sql/DATA_DICTIONARY.md} define physical
+constraints, keys and units.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\textwidth}{L{3.2cm}YY}\toprule
+Source representation & Canonical handling & Reason\\\midrule
+Storm local timestamp + CZ\_TIMEZONE & Supported fixed-zone conversion to UTC; original context retained & Never infer a universal local timezone\\
+GHCN daily date & Date type with element-specific unit & No fabricated instant for daily accumulation\\
+Storm damage string such as 10.00K & Preserve the historical source field. Workshop 1 documents a suffix conversion rule. & Keep the source amount traceable until conversion is applied and verified\\
+NWS unitCode + value & Explicit supported unit conversion with source code retained & Unsupported or null values do not become zero\\
+County / zone / polygon / station point & Preserve geometry type and source identity & A polygon/zone cannot be silently replaced by a centroid event point\\
+\bottomrule\end{tabularx}
+\caption{Normalization principles; the full source mapping remains in Workshop 1.}
+\end{table}
+
+\section{Historical and incremental design}
+\subsection{Historical idempotency}
+Historical selection uses complete registered partitions. It does not silently
+download missing intervals or trim a capture into an unregistered file. A source
+key identifies the business record, while a content hash detects revisions.
+The raw capture, revision and run links make unchanged reprocessing observable.
+Successful transaction boundaries protect both canonical updates and checkpoints.
+
+In the main W4 replay, 1,324 NOAA rows and 1,095 GHCN rows were read again;
+all were unchanged and no records were accepted/rejected. This is idempotent
+reprocessing of those inputs, not discovery of new storms. Repeated snapshots
+remain legitimate execution evidence but are selected out of analytical totals.
+
+\subsection{Incremental polling and recovery}
+Incremental records separate native identity from content version and retain
+new, changed and unchanged counters. Replay and operational namespaces prevent
+historical captures from impersonating current records. Alert watermarks use the
+last successful complete query; source sent/effective timestamps remain per-record
+attributes. Station coverage controls whether a completeness watermark advances.
+
+The first saved replay inserted 238 alerts and 700 KOKC observations. The identical
+second replay inserted zero and reported 238/700 unchanged. Recorded restart
+evidence preserves state, record and revision table hashes across a PostgreSQL
+restart. Separate fault-scenario tests exercise rollback, identity and state
+handling; synthetic fault fixtures are test inputs, not meteorological evidence.
+
+Retries, timeouts and commit-safe advancement limit the effect of transient
+failure. A source outage or incomplete page chain is exposed as incomplete
+coverage rather than a successful zero-event interval. The report does not claim
+that every external failure mode was exhaustively tested.
+
+\section{Data quality and exploratory analysis}
+\subsection{Quality checks}
+There are no duplicate canonical source/key groups in the recorded 19,039-record
+population. The reviewed station series has no missing dates in the 1,826-day
+period, no negative recorded rainfall and no TMIN greater than TMAX on the same
+date. These are specific checks with explicit denominators; they are not a claim
+that every source attribute is meteorologically valid.
+
+Optional missing storm point/magnitude remains traceable. Date/instant exclusivity
+means that some source-specific null fields are structurally expected. A global
+median or KNN fill would hide these semantics. Auto-profiling warnings are review
+prompts interpreted with source/unit/key context, not automatic error labels.
+
+\subsection{Descriptive results}
+\begin{table}[htbp]\centering
+\begin{tabular}{lrrrrr}\toprule
+Variable & $n$ & Mean & Median & Skewness & Excess kurtosis\\\midrule
+PRCP (mm) & 1,826 & 2.40 & 0.0 & 7.29 & 89.39\\
+TMAX ($^\circ$C) & 1,826 & 22.95 & 24.4 & $-0.62$ & $-0.06$\\
+TMIN ($^\circ$C) & 1,826 & 10.17 & 11.1 & $-0.42$ & $-0.72$\\
+\bottomrule\end{tabular}
+\caption{Stored classroom-method distribution summaries for USW00013967, 2021--2025.}
+\end{table}
+
+The rainfall mean exceeds its median, with 78.64\% zero-valued days and a strong
+upper tail. Skewness and Fisher excess kurtosis use the instructor's SciPy
+conventions.
+Daily temperature distributions contain a seasonal mixture. Monthly station
+means provide an observed calendar reference, not a future trajectory.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.85\textwidth]{seasonal_temperature.pdf}
+\caption{Descriptive seasonal context: monthly means and Q1--Q3 bands from observed station records. The bands show spread, not confidence intervals. The population
+is one station; the pooled five-year sample is not an official climate normal.}
+\end{figure}
+
+\subsection{Diagnostic results and outlier choice}
+For all rainfall days, $Q_1=Q_3=0$ and IQR is zero. The configured method reports
+unavailable scale instead of an apparently safe zero outlier rate. The positive-rain
+population has 390 measurements, $Q_1=1.3$ mm, $Q_3=15.5$ mm and IQR $14.2$ mm.
+Its upper 1.5-IQR fence is $36.8$ mm; 25 values are flagged, versus six under
+$|Z|>3$. Strong right skew makes the flags method-dependent, so the system retains
+them for review instead of deleting observations.
+
+TMAX/TMIN Pearson and Spearman correlations are 0.903 and 0.906. Shared seasonality
+and station/time support association; they do not establish causation or a matched
+compound-weather event. Correlation is not substituted for geographic validation.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.91\textwidth]{rainfall_distribution.pdf}
+\caption{Positive-rain frequencies and boxplots for all days and rainy days.
+The first box collapses at zero because both all-day quartiles are zero. The
+right box shows the spread among days with measured precipitation. Points are
+recorded readings for review.}
+\end{figure}
+
+\subsection{Prescriptive curation decision}
+A P5--P95 clipping experiment on a copy changes 91 measurements, reduces the
+maximum from 167.4 to 16.3 mm and changes total rainfall from 4,373.7 to 2,819.6 mm.
+The loss is 35.53\%. Because the project studies weather impact, suppressing this
+tail removes material evidence of the phenomenon. The experiment was not applied
+to source or production measurements. The adopted decision is to retain source
+values, review flags with physical/provider context and expose uncertainty.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=.78\textwidth]{clipping_consequence.pdf}
+\caption{Hypothetical clipping changes the rainfall total. This is a curation
+experiment on a copy, not a cleaned replacement dataset.}
+\end{figure}
+
+\subsection{Predictive interpretation}
+The predictive perspective is addressed explicitly: historical patterns are not
+forecasts. No target, trained prediction model, temporal holdout evaluation or
+future hazard probability is produced by these dashboards. Observed distributions
+can contextualize measurements; this does not establish predictive skill. This
+boundary also follows the course's responsible-communication requirement.
+
+\section{Event identification and source integration}
+Candidate generation preserves both source identities, time differences,
+spatial representation and compatible magnitude units. Five stored historical
+wind candidates compare Storm Events with GHCN WSF5 measurements. A zone can lack
+a point, and the GHCN daily peak time may be unavailable. The source description,
+airport name and compatible magnitude support review without proving a match.
+
+The eight GHCN--KOKC daily TMAX/TMIN comparisons are four days times two variables;
+they are not eight independent events. The five alert--observation rows are
+intra-NWS comparisons and are not counted as independent-provider event matches.
+Candidates are not manually adjudicated ground truth; precision/recall and
+independent-event counts are therefore not reported. Shared station lineage and
+different time support remain explicit interpretation constraints.
+
+\section{Indicator definition and analytical boundaries}
+The preliminary ADR 0002 defines five normalized hazard families: flood, wind,
+heat, cold and winter. The proposed aggregation is
+\begin{align}
+B &= \sum_h w_hs_h, & P &= \max_{(i,j)\in\mathcal{I}}\min(s_i,s_j),\\
+\mathrm{CHI} &=100\min(1,B+\beta P).
+\end{align}
+Equal weights of 0.20 and interaction coefficient 0.20 are initial design
+parameters, not empirically validated importance. Proposed interactions include
+flood--wind, cold--wind, winter--wind and heat--wind. The contract suppresses the
+total if a required component is unavailable; missing coverage never becomes
+zero hazard. Provider Unknown severity stays unknown.
+
+The stored dashboard publication contains no computed regional CHI. A single
+station and partial current observations cannot establish all county component
+inputs or a historical/current score distribution. Consequently no risk bands,
+forecast skill, false-positive rate or empirical sensitivity result is invented.
+The report documents the formula as design provenance, not as an implemented
+validated result. Regional allocation, component completeness and seasonal
+benchmarking determine whether the formula can be interpreted operationally.
+
+\section{Dashboard documentation}
+Governance on 8050 contains record/null/duplicate/schema cards; field missingness,
+weather-volume and ingestion-date charts; distribution review; replay context;
+and a quality ledger. Two technical invariant policies have limits: canonical
+duplicate fraction at most zero and structural compliance fraction at least one.
+Other values are descriptive review metrics without asserted operational limits.
+IQR multiplier 1.5 and Z-score threshold three define methods, not acceptable
+outlier-rate targets.
+
+Storytelling on 8051 presents historical NOAA activity, station temperature and
+rainfall, period comparisons, and observation coverage. Section~\ref{sec:business-case}
+shows the analyst workflow. For period comparisons, temperature uses means
+weighted by measured days and differences in degrees Celsius. Rainfall uses sums
+in millimeters. Percentage change requires a positive reference, and period
+comparisons support up to 12 months with complete coverage in both windows.
+
+Both apps use shared labels/colors, accessible source encodings, explicit units,
+periods and source notes. Controls retain compatible selections after refresh.
+Empty coverage, undefined scale and failed loading have distinct messages.
+The governance links serve two unchanged W3 YData profiles after path/hash checks;
+those HTML reports describe their recorded Silver projections, not newly generated
+Gold or live weather. Original full screenshots are in the repository and the
+standalone visual documentation.
+
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\textwidth]{ieee_governance_cards.png}
+\caption{Captured governance metrics for the full historical batch. Missingness
+is for the selected severity field. Structural compliance is the fraction of
+rows that passed the schema checks.}
+\end{figure}
+
+\section{Results, reproducibility and limitations}
+The main W4 run \path{w4_integration_gold_20261128T152829} completed two Bronze,
+two Silver and one two-task Gold execution. Gold selected 19,039 source records
+from 27,391 snapshots and 8,352 repeats, producing 650/607 summaries and bounded
+context tables. Both browser headers refreshed to that exact run. Desktop tests
+at 1920 by 1080 show no page-level horizontal overflow, 320-pixel chart roots
+and no console errors.
+
+The 58-case application suite passes with zero failures, errors or skips. A
+fresh local source clone also passes these tests without copied ignored data or
+secrets. A separate Compose project with new PostgreSQL/Airflow volumes accepted
+1,324 NOAA and 1,095 GHCN records into an empty database. Its manual Gold run
+\path{w4_integration_gold_20261128T172301} reconciled 24,972 snapshots to the same
+19,039 unique records, with 5,933 repeats and 650/607 summaries. Its application
+suite passed 58 cases, and test-only cleanup removed its containers/volumes.
+The existing built image and prepared Python dependencies were reused; no new
+image build or dependency installation is asserted by that receipt.
+
+Ten registered W3 delivery artifact hashes remain unchanged. Fault-scenario,
+normalization, Linux, Spark and PostgreSQL and application receipts remain separate
+dated suites; overlapping tests are not summed into an inflated total. Each
+publication statistic and source file hash is registered in the shared fact file:
+\par{\small\path{final_project/evidence/publication_facts.json}}.
+
+The main limitations are 2021--2025 historical coverage, one GHCN station,
+partial KOKC pages, candidate-only
+event matching, no computed regional CHI and no direct database read in the Dash
+views. Source freshness is not inferred from replay time. These boundaries also
+identify which parts of the broader CourseProject specification are not represented
+by this prototype.
+
+\newpage
+\section{Lessons learned and conclusion}
+Source identity, temporal grain and units must be established before analysis.
+Repeated exports are not duplicate physical events, structurally expected nulls
+are not generic missing-data errors, and extreme values are not necessarily
+corrupt records. The rainfall study demonstrates why a visually convenient
+clipping operation can materially change a hazard-related quantity.
+
+Reproducibility requires more than a successful notebook: source hashes,
+transactional state, migration checks, immutable exports, same-batch contracts
+and UI observations make failures interpretable. A browser check found collapsed
+graph heights that HTTP tests did not detect; fixed sizing and renewed screenshots
+closed that presentation defect. Code tests and scientific validation answer
+different questions and are reported separately.
+
+The completed workshop implementation provides a defensible historical analytics
+product and a documented integration foundation. Operational extension requires
+validated geographic coverage and index inputs before regional conclusions can
+be made. Predictive modeling would require a separate target and temporal
+evaluation; it is not a consequence of plotting a historical series. The final
+materials present measured outcomes, engineering evidence and scientific limits
+as one coherent project record.
+
+\section*{Repository and artifact navigation}
+\begin{itemize}
+\item Root README: setup, source restoration, CLI modes and dashboard startup.
+\item \path{sql/}: executed schema migrations, domain definitions and dictionary.
+\item \path{workshop_1/} through \path{workshop_4/}: preserved reports, samples and receipts.
+\item \path{final_project/}: IEEE paper, integrated report, poster, slides and evidence.
+\item \path{deliveries/05-final-project/}: current implementation plan and change log.
+\end{itemize}
+The verified input release is \texttt{v1.0-workshop4} at \texttt{d71f2c7}.
+Final development uses \path{feat/final-project-delivery}.
+The course release identifier is \texttt{v1.0-final}.
+
+\input{../sources/references.tex}
+\end{document}

@@ -1,0 +1,134 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,xurl}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../assets/}{../evidence/business_static_demo/}{../evidence/business_dashboard_20261201/}}
+\begin{document}
+\title{Traceable Weather Analytics for Oklahoma:\\
+A Reproducible Multi-Source Pipeline}
+\author{
+\IEEEauthorblockN{Kevin David Rincon Valencia}
+\IEEEauthorblockA{Faculty of Engineering\\
+Universidad Distrital Francisco Jos\'e de Caldas\\
+Bogot\'a, Colombia}
+\and
+\IEEEauthorblockN{Pablo Garz\'on G\'omez}
+\IEEEauthorblockA{Faculty of Engineering\\
+Universidad Distrital Francisco Jos\'e de Caldas\\
+Bogot\'a, Colombia}}
+\maketitle
+
+\begin{abstract}
+Weather reports and station measurements differ in identifiers, time resolution, geography, and units. We built a reproducible pipeline for Oklahoma that preserves these distinctions. Apache Airflow coordinates data ingestion and validation, PostgreSQL/PostGIS stores canonical records, and PySpark prepares summaries for two Plotly Dash applications. The 2021--2025 historical dataset contains 19,039 unique source records and 1,826 observation days at one station. Of these days, 78.64\% had zero precipitation. Clipping precipitation at the 5th and 95th percentiles in a test copy reduced the recorded total by 35.53\%, so the pipeline retains plausible extremes. A dashboard example contrasts 1,320 statewide reports with 650.5 mm measured at the station in April--June 2025. Replay and fresh-volume runs support reproducibility. The system supports historical analysis and quality review within the observed coverage.
+\end{abstract}
+\begin{IEEEkeywords}
+weather data, provenance, exploratory data analysis, Airflow, PySpark, Dash
+\end{IEEEkeywords}
+
+\section{Introduction}
+A reported event, an operational warning and a station measurement may describe related weather at different spatial and temporal scales. A weather station measures at a point, a warning covers an area and a source report may represent one part of a larger storm. Preserving these differences allows the same pipeline to support quality review and historical analysis.
+
+Team 9 studies Oklahoma in Data Analysis Programming 2026-III. The course requires auditable multi-source processing and analytical monitoring~\cite{course}. We ask how source semantics survive aggregation and how population choice affects rainfall curation. The contribution is a reproducible engineering case study connecting ingestion, exploratory analysis and two audience-specific interfaces, rather than a new meteorological model.
+
+\section{Data and Scope}
+NOAA Storm Events provides event types, times, locations and impact attributes~\cite{storm}. Its 13,561 Oklahoma records count reports. Multiple reports can belong to one episode. GHCN-Daily provides station-day measurements and provider attributes~\cite{ghcn,menne}. Will Rogers station USW00013967 contributes 5,478 measurements over 1,826 days in 2021--2025: daily precipitation (PRCP, mm), daily maximum temperature (TMAX, $^\circ$C) and daily minimum temperature (TMIN, $^\circ$C). Each canonical measurement retains its station date.
+
+The combined historical population is 19,039 unique source records. One station over five years cannot establish every county's exposure or an official climatological normal. The broader project targets a longer historical window; numerical claims here use only the demonstrated period.
+
+NWS alerts and KOKC station observations are separate operational products~\cite{nws}. The saved November 2026 replay contains 238 alerts and 700 observations, excluded from the historical Gold record total. The captured station pages have gaps, so the replay cannot establish complete seven-day coverage. Source URLs, capture times and hashes accompany archived inputs.
+
+\section{Architecture and Methods}
+\begin{figure*}[t]\centering
+\includegraphics[width=.98\textwidth]{architecture.pdf}
+\caption{Historical processing and separate NWS replay context. Solid arrows carry records or historical exports; dashed arrows carry recorded audit context. Airflow coordinates Bronze, Silver and Gold. Dash reads verified Gold Parquet.}
+\label{fig:architecture}\end{figure*}
+
+\subsection{Canonical processing and provenance}
+Bronze preserves capture bytes and SHA-256 manifests. Airflow Silver waits for the exact Bronze manifest with a FileSensor, then normalizes, validates and stores source records in PostgreSQL/PostGIS (Fig.~\ref{fig:architecture}). Immutable Silver Parquet exports retain source keys and record/run/capture lineage. PySpark selects records by canonical source/key before Gold aggregation, following the course's layered pipeline practice~\cite{airflow}.
+
+Adapters retain raw identifiers, normalize units and timestamps, and distinguish temporal grains. Validation checks identity, types, finite values and coordinate ranges. Invalid records enter quarantine with reasons; optional missing magnitude or position remains explicit. Tables preserve sources, captures, runs, records, revisions, capture links, ingestion state and rejected rows. Checksummed migrations make schema changes reproducible.
+
+Incremental ingestion distinguishes new, changed and unchanged records. Watermarks advance only after successful transactions and adequate coverage. Alerts use successful query time because the source provides no universal record-update watermark. Partial station pagination does not advance a complete-coverage checkpoint. Recorded NWS replay inserts 238/700 records initially and zero on identical replay, reporting 238/700 unchanged. Restart checks preserve stored table hashes. These are bounded recorded tests, not universal outage guarantees.
+
+Five stored NOAA--GHCN wind comparisons retain both identifiers, units and temporal and geographic limits. These comparisons identify candidates for review. The four overlapping GHCN--KOKC dates also yield eight comparisons of daily temperature extrema. Partial KOKC observations can miss the true daily high or low.
+
+\subsection{Gold publication and interfaces}
+The main W4 run selects 19,039 unique records from 27,391 snapshot rows; 8,352 repeated exports are not new physical events. Gold contains 650 governance and 607 storytelling rows. A dependent task publishes recorded audit, replay-health and policy context. Both Dash apps verify the same publication identity, schemas, hashes, row counts and aggregation keys before loading Parquet with Pandas~\cite{dash}.
+
+Governance (8050) supports quality and audit review; storytelling (8051) presents historical weather context. Manual refresh retains the last verified snapshot on failure. Callbacks do not query weather APIs, raw files or Silver. This workshop implementation does not provide the broader final contract's direct database-backed regional monitoring interface.
+
+\begin{figure*}[t]\centering
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{event-ranking.jpg}\\[-1pt]
+{\footnotesize (a) Business dashboard: NOAA event ranking, April--June 2025.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}\centering
+\includegraphics[width=\linewidth]{02-precipitation-heatmap.jpg}\\[-1pt]
+{\footnotesize (b) Business dashboard: monthly station precipitation, 2021--2025.}
+\end{minipage}\par\medskip
+\includegraphics[width=.99\textwidth]{ieee_governance_cards.png}\\[-1pt]
+{\footnotesize (c) Governance dashboard: quality cards for the full historical batch.}
+\caption{Browser captures of both Dash applications using Gold batch \texttt{w4\_integration\_gold\_20261128T152829}. The reports rank types across Oklahoma (a), the Cividis heatmap shows rainfall at one station (b), and the governance cards show record and quality checks (c).}
+\label{fig:dashboards}
+\end{figure*}
+
+\section{Exploratory Analysis and Curation}
+The analysis follows the instructor's Pandas/SciPy conventions: biased moment skewness, Fisher excess kurtosis, sample standard deviation, quantiles, 1.5-IQR fences and $|Z|>3$. The publication distribution figure is rebuilt offline from 13 hash-verified frozen Silver files. Selection by source/key reproduces the 19,039-record canonical population and the stored station summaries.
+
+\begin{table}[t]\centering
+\caption{Station distribution summaries, 2021--2025}
+\label{tab:shape}
+\begin{tabular}{lrrrr}\toprule
+Variable & $n$ & Mean & Skewness & Excess kurtosis\\\midrule
+PRCP (mm) & 1,826 & 2.40 & 7.29 & 89.39\\
+TMAX ($^\circ$C) & 1,826 & 22.95 & $-0.62$ & $-0.06$\\
+TMIN ($^\circ$C) & 1,826 & 10.17 & $-0.42$ & $-0.72$\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Distribution and seasonal context}
+Precipitation is strongly right-skewed (Table~\ref{tab:shape}). There were 1,436 dry days (78.64\%) and 390 days with positive rainfall. The all-day quartiles are $Q_1=Q_3=0$, leaving no positive IQR for a review threshold. Among positive values, $Q_1=1.3$ mm and $Q_3=15.5$ mm. The upper 1.5-IQR fence is 36.8 mm, flagging 25 values for review. The Z-score rule flags six values in the same population (Fig.~\ref{fig:rain}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{rainfall_distribution.pdf}
+\caption{Positive-rain frequencies by categorical numeric bins (unequal widths) and 1.5-IQR boxplots for all/positive days. Outlying points remain observations for review. Source: frozen Silver records.}
+\label{fig:rain}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{seasonal_temperature.pdf}
+\caption{Monthly station means and Q1--Q3 bands pooled across 2021--2025. Bands describe observed spread, not confidence intervals, forecasts or statewide conditions.}
+\label{fig:season}\end{figure}
+Monthly grouping shows temperature seasonality (Fig.~\ref{fig:season}). For paired daily TMAX and TMIN, Pearson correlation is 0.903 and Spearman correlation is 0.906. The coefficients describe association within the observed station record.
+
+\subsection{Curation experiment}
+P5--P95 clipping on a copy changes 91 observations, reduces maximum daily rain from 167.4 to 16.3 mm, and lowers total rain from 4,373.7 to 2,819.6 mm. The relative loss is
+\begin{equation}
+100(4373.7-2819.6)/4373.7=35.53\%.
+\end{equation}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{clipping_consequence.pdf}
+\caption{Recorded rainfall total and hypothetical clipping trial on a copy. The trial was not applied to production measurements.}
+\label{fig:clip}\end{figure}
+Suppressing this upper tail changes the hazard signal under study (Fig.~\ref{fig:clip}). We retain measurements and review physical consistency, provider flags, units and provenance. A statistical flag alone does not justify deletion or generic imputation.
+
+\section{Dashboard Results and Engineering Evidence}
+\subsection{Historical case study}
+Storytelling reports 1,320 NOAA records between April and June 2025. Hail ranks first with 675 reports (Fig.~\ref{fig:dashboards}a). The station measured 650.5 mm across the same months, compared with 271.7 mm in 2024, a difference of 378.8 mm (139.4\% relative to 2024). Each comparison period has 91 measured days. The event-type filter changes the NOAA selection while keeping the station series fixed for the selected dates. The heatmap (Fig.~\ref{fig:dashboards}b) places the station total in seasonal context. Comparisons describe the recorded station and report populations and do not estimate forecast probabilities.
+
+Governance shows 19,039 unique records and zero duplicate business keys after snapshot selection (Fig.~\ref{fig:dashboards}c). The missingness card depicts the share of missing or inapplicable values for the selected field. Structural compliance reflects the schema checks applied to the exported rows. Together, these indicators help reviewers decide whether the available fields support the intended analysis.
+
+\subsection{Recorded validation and limitations}
+The preliminary CHI design in ADR~0002 combines five normalized hazard families and an interaction term with strict missing-component handling. No computed or empirically validated regional CHI is reported. A missing input is not zero risk.
+
+The recorded Airflow execution on 28 November 2026 completed two Bronze paths, two Silver paths and the two-task Gold run. The recorded W4 suite passed 58 cases with zero failures, errors or skips. These are application tests, not forecast validation or a sum across workshop suites.
+
+A separate isolated clone used fresh database volumes. Initial ingestion inserted 1,324 NOAA and 1,095 GHCN records; Gold selected 19,039 unique records from 24,972 snapshots and reproduced 650/607 summary rows. Its 5,933 repeated exports reflect a different snapshot history. The same application suite passed. Existing image/dependencies were reused, so this does not test fresh dependency installation. Saved receipts and source-code release references support reproduction~\cite{repo}.
+
+\newpage
+\section{Conclusion}
+The pipeline preserves source identity, temporal support and units through publication in two analytical dashboards. The descriptive views show reported activity, station totals and seasonality. The diagnostic comparison of review populations shows why a zero-heavy rainfall distribution requires a separate positive-rain check. The prescriptive decision is to retain plausible extremes and review flagged measurements against source evidence. Seasonal patterns can help interpret a new observation, while forecasting requires a separate model and evaluation.
+
+The demonstrated results cover one station, archived periods, partial operational pages and candidate-only matching. Direct database monitoring, current county comparison and a validated regional compound hazard index remain outside the demonstrated implementation.
+\IEEEtriggeratref{2}
+\input{../sources/references.tex}
+\end{document}

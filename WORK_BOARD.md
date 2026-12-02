@@ -1,5 +1,25 @@
 # Team Work Board
 
+## Business dashboard revision — 2026-12-01
+
+The final branch prioritizes Storytelling for the functional demonstration.
+Kevin checks the station and event comparisons, with Pablo reviewing the
+display and demo sequence. The presentation and publications now use the verified business example. The [demo guide](dashboard/README.md) and
+[final plan](deliveries/05-final-project/IMPLEMENTATION_PLAN.md) describe the
+selection and review evidence.
+
+## Final project delivery — 2026-11-30
+
+Branch: `feat/final-project-delivery`, based on verified release `d71f2c7`.
+Final materials: IEEE paper (4 pages), A1 poster, integrated report (9 pages)
+and eight editable slides with an estimated 9:30 including the demo, all with direct PDF outputs.
+Source/chart/artifact checks are recorded in final_project/evidence/final_review.json. Plan/log: `deliveries/05-final-project/`.
+Kevin owns source/evidence and engineering verification, reviewed by Pablo;
+Pablo owns poster/slides/report composition, reviewed by Kevin. Both defend
+all components. Personal rehearsal scripts are excluded from Git. No release
+operation is performed automatically. Earlier checkpoints below are historical.
+
+
 ## Verified delivery checkpoint - 2026-11-28
 
 The final W4 submission files are generated on

@@ -1,0 +1,446 @@
+{
+  "created_at_utc": "2026-12-01T01:59:44.885277+00:00",
+  "study": {
+    "state": "Oklahoma",
+    "station": "USW00013967",
+    "historical_years": "2021–2025",
+    "station_days": 1826,
+    "narrative_year": 2021
+  },
+  "records": {
+    "snapshot_rows": 27391,
+    "unique_business_records": 19039,
+    "source_counts": {
+      "noaa_storm_events": 13561,
+      "ghcn_daily": 5478
+    },
+    "repeated_snapshot_rows": 8352
+  },
+  "gold_rows": {
+    "governance": 650,
+    "storytelling": 607,
+    "ingestion_runs": 14,
+    "source_health": 2,
+    "quality_policy": 25
+  },
+  "main_run": "w4_integration_gold_20261128T152829",
+  "tests": {
+    "w4_cases": 58,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "scope": "Recorded W4 application suite, not a sum across workshop suites"
+  },
+  "clean_run": "w4_integration_gold_20261128T172301",
+  "clean_first_insertions": [
+    {
+      "accepted": 1324,
+      "read": 1324,
+      "rejected": 0,
+      "run_id": 1,
+      "unchanged": 0
+    },
+    {
+      "accepted": 1095,
+      "read": 1095,
+      "rejected": 0,
+      "run_id": 2,
+      "unchanged": 0
+    }
+  ],
+  "incremental": {
+    "executed_at_utc": "2026-11-21T15:02:13.961186+00:00",
+    "weather_network": false,
+    "applied_migrations": [
+      "005_incremental_ingestion.sql"
+    ],
+    "before": {
+      "states": [],
+      "recent_polls": [],
+      "record_counts": [],
+      "revision_count": 0
+    },
+    "first": [
+      {
+        "poll_id": 1,
+        "source": "nws_alerts",
+        "namespace": "replay",
+        "scope": "OK",
+        "queried_at_utc": "2026-11-04T21:45:50+00:00",
+        "coverage_complete": true,
+        "watermark_advanced": true,
+        "read": 238,
+        "new": 238,
+        "changed": 0,
+        "unchanged": 0,
+        "rejected": 0
+      },
+      {
+        "poll_id": 2,
+        "source": "nws_station_observations",
+        "namespace": "replay",
+        "scope": "KOKC",
+        "queried_at_utc": "2026-11-05T12:52:29.958729+00:00",
+        "coverage_complete": false,
+        "watermark_advanced": false,
+        "read": 700,
+        "new": 700,
+        "changed": 0,
+        "unchanged": 0,
+        "rejected": 0
+      }
+    ],
+    "second": [
+      {
+        "poll_id": 3,
+        "source": "nws_alerts",
+        "namespace": "replay",
+        "scope": "OK",
+        "queried_at_utc": "2026-11-04T21:45:50+00:00",
+        "coverage_complete": true,
+        "watermark_advanced": true,
+        "read": 238,
+        "new": 0,
+        "changed": 0,
+        "unchanged": 238,
+        "rejected": 0
+      },
+      {
+        "poll_id": 4,
+        "source": "nws_station_observations",
+        "namespace": "replay",
+        "scope": "KOKC",
+        "queried_at_utc": "2026-11-05T12:52:29.958729+00:00",
+        "coverage_complete": false,
+        "watermark_advanced": false,
+        "read": 700,
+        "new": 0,
+        "changed": 0,
+        "unchanged": 700,
+        "rejected": 0
+      }
+    ],
+    "after": {
+      "states": [
+        {
+          "source_id": "nws_alerts",
+          "namespace": "replay",
+          "scope": "OK",
+          "last_successful_query_at_utc": "2026-11-04 21:45:50+00:00",
+          "state_age": "16 days, 17:16:23.949694"
+        }
+      ],
+      "recent_polls": [
+        {
+          "poll_id": 4,
+          "source_id": "nws_station_observations",
+          "namespace": "replay",
+          "scope": "KOKC",
+          "queried_at_utc": "2026-11-05 12:52:29.958729+00:00",
+          "status": "succeeded",
+          "coverage_complete": false,
+          "rows_read": 700,
+          "rows_new": 0,
+          "rows_changed": 0,
+          "rows_unchanged": 700,
+          "rows_rejected": 0,
+          "error_code": null
+        },
+        {
+          "poll_id": 3,
+          "source_id": "nws_alerts",
+          "namespace": "replay",
+          "scope": "OK",
+          "queried_at_utc": "2026-11-04 21:45:50+00:00",
+          "status": "succeeded",
+          "coverage_complete": true,
+          "rows_read": 238,
+          "rows_new": 0,
+          "rows_changed": 0,
+          "rows_unchanged": 238,
+          "rows_rejected": 0,
+          "error_code": null
+        },
+        {
+          "poll_id": 2,
+          "source_id": "nws_station_observations",
+          "namespace": "replay",
+          "scope": "KOKC",
+          "queried_at_utc": "2026-11-05 12:52:29.958729+00:00",
+          "status": "succeeded",
+          "coverage_complete": false,
+          "rows_read": 700,
+          "rows_new": 700,
+          "rows_changed": 0,
+          "rows_unchanged": 0,
+          "rows_rejected": 0,
+          "error_code": null
+        },
+        {
+          "poll_id": 1,
+          "source_id": "nws_alerts",
+          "namespace": "replay",
+          "scope": "OK",
+          "queried_at_utc": "2026-11-04 21:45:50+00:00",
+          "status": "succeeded",
+          "coverage_complete": true,
+          "rows_read": 238,
+          "rows_new": 238,
+          "rows_changed": 0,
+          "rows_unchanged": 0,
+          "rows_rejected": 0,
+          "error_code": null
+        }
+      ],
+      "record_counts": [
+        {
+          "source": "nws_alerts",
+          "namespace": "replay",
+          "records": 238
+        },
+        {
+          "source": "nws_station_observations",
+          "namespace": "replay",
+          "records": 700
+        }
+      ],
+      "revision_count": 938
+    },
+    "historical_records_preserved": 19039,
+    "operational_nws_records": 0,
+    "nws_candidate_count": 5,
+    "reused_W1_historical_candidates": 5,
+    "limitation": "KOKC snapshots are partial and have no complete-coverage watermark; replay never populates live records."
+  },
+  "monthly_temperature_means_degC": {
+    "TMAX": [
+      9.309677,
+      11.394326,
+      18.750968,
+      22.300667,
+      25.827097,
+      31.24,
+      34.090323,
+      34.055484,
+      31.226,
+      25.21871,
+      17.422,
+      13.814839
+    ],
+    "TMIN": [
+      -3.065806,
+      -2.076596,
+      4.859355,
+      9.543333,
+      14.987742,
+      19.769333,
+      21.694194,
+      21.457419,
+      17.239333,
+      11.483226,
+      4.326667,
+      1.06129
+    ]
+  },
+  "distribution": [
+    {
+      "station": "USW00013967",
+      "element": "PRCP",
+      "unit": "mm",
+      "population": "all_days",
+      "n": "1826",
+      "mean": "2.395235487404162",
+      "median": "0.0",
+      "std_ddof1": "8.709748547043967",
+      "q1": "0.0",
+      "q3": "0.0",
+      "iqr": "0.0",
+      "skewness": "7.290160068285424",
+      "excess_kurtosis": "89.38873035198161",
+      "zero_fraction": "0.7864184008762322",
+      "iqr_lower": "0.0",
+      "iqr_upper": "0.0",
+      "iqr_flags": "",
+      "zscore_flags": "46",
+      "iqr_status": "unavailable_zero_or_missing_iqr",
+      "zscore_status": "comparison_only"
+    },
+    {
+      "station": "USW00013967",
+      "element": "PRCP",
+      "unit": "mm",
+      "population": "positive_reported_precipitation",
+      "n": "390",
+      "mean": "11.214615384615383",
+      "median": "5.1",
+      "std_ddof1": "16.023012587243727",
+      "q1": "1.3",
+      "q3": "15.5",
+      "iqr": "14.2",
+      "skewness": "3.6904350011091065",
+      "excess_kurtosis": "24.866711077886276",
+      "zero_fraction": "0.0",
+      "iqr_lower": "-19.999999999999996",
+      "iqr_upper": "36.8",
+      "iqr_flags": "25.0",
+      "zscore_flags": "6",
+      "iqr_status": "review_only",
+      "zscore_status": "comparison_only"
+    },
+    {
+      "station": "USW00013967",
+      "element": "TMAX",
+      "unit": "degC",
+      "population": "all_days",
+      "n": "1826",
+      "mean": "22.94649507119387",
+      "median": "24.4",
+      "std_ddof1": "10.083521416008347",
+      "q1": "16.1",
+      "q3": "31.1",
+      "iqr": "15.0",
+      "skewness": "-0.6172096559638218",
+      "excess_kurtosis": "-0.06204628803475298",
+      "zero_fraction": "0.0032858707557502738",
+      "iqr_lower": "-6.399999999999999",
+      "iqr_upper": "53.6",
+      "iqr_flags": "14.0",
+      "zscore_flags": "9",
+      "iqr_status": "review_only",
+      "zscore_status": "comparison_only"
+    },
+    {
+      "station": "USW00013967",
+      "element": "TMIN",
+      "unit": "degC",
+      "population": "all_days",
+      "n": "1826",
+      "mean": "10.171412924424972",
+      "median": "11.1",
+      "std_ddof1": "9.747819924999739",
+      "q1": "2.35",
+      "q3": "18.9",
+      "iqr": "16.549999999999997",
+      "skewness": "-0.4197987468818277",
+      "excess_kurtosis": "-0.7152151901398063",
+      "zero_fraction": "0.02135815991237678",
+      "iqr_lower": "-22.474999999999994",
+      "iqr_upper": "43.724999999999994",
+      "iqr_flags": "1.0",
+      "zscore_flags": "2",
+      "iqr_status": "review_only",
+      "zscore_status": "comparison_only"
+    }
+  ],
+  "rain": {
+    "all_days": 1826,
+    "positive_days": 390,
+    "zero_fraction": 0.7864184008762322,
+    "skewness": 7.290160068285424,
+    "excess_kurtosis": 89.38873035198161,
+    "positive_iqr_flags": 25,
+    "positive_zscore_flags": 6,
+    "all_day_iqr": 0.0,
+    "positive_iqr_upper_mm": 36.8
+  },
+  "correlation": {
+    "TMAX_TMIN_pearson": 0.90284469003041,
+    "TMAX_TMIN_spearman": 0.906357956621013
+  },
+  "clipping_experiment": {
+    "original_total_mm": 4373.7,
+    "trial_total_mm": 2819.6000000000004,
+    "reduction_percent": 35.53284404508767,
+    "changed_measurements": 91,
+    "applied": false
+  },
+  "quality_checks": [
+    {
+      "dimension": "Uniqueness",
+      "check": "Duplicate canonical source/key groups",
+      "count": "0",
+      "denominator": "19039",
+      "handling": "Reject conflicting snapshots; retain one reviewed record"
+    },
+    {
+      "dimension": "Completeness",
+      "check": "Missing station dates in 2021-2025",
+      "count": "0",
+      "denominator": "1826",
+      "handling": "Report gaps; do not fabricate measurements"
+    },
+    {
+      "dimension": "Validity",
+      "check": "Negative recorded precipitation",
+      "count": "0",
+      "denominator": "1826",
+      "handling": "Review/quarantine physical invalidity"
+    },
+    {
+      "dimension": "Consistency",
+      "check": "TMIN exceeds TMAX on the same source date",
+      "count": "0",
+      "denominator": "1826",
+      "handling": "Review paired source values"
+    }
+  ],
+  "candidate_pairs": {
+    "historical_wind_rows": 5,
+    "status": "Candidates only; no adjudicated ground-truth labels or precision/recall"
+  },
+  "sources_sha256": {
+    "workshop_3/evidence/eda_20261124/distribution_review.csv": "E610E54BD82EEE4B1957359AE3715B939496BBA4945374AE9F49292C9566A6C6",
+    "workshop_3/evidence/eda_20261124/seasonal_review.csv": "15F83058CB2477BEEE78D8522BE2E68DCF838E7FCAE076BB38A150D311908A78",
+    "workshop_3/evidence/eda_20261124/pearson.csv": "B0DAA357BDBE154D2854DCF14DDE5F5133C082FC8E5F76D8F74406F1C64D5207",
+    "workshop_3/evidence/eda_20261124/spearman.csv": "F5FB4BFBF2C4EF78B74D3440999CD3B7070BDBEE5FD458B076C6CB0A5AE47094",
+    "workshop_3/evidence/eda_20261124/clipping_experiment.csv": "C1F418842A5FAB9CDC74C2238630C7550E4F872F71146065784BF078A50CB581",
+    "workshop_3/evidence/eda_20261124/quality_checks.csv": "A1805667F2A827273C1E0574E6001620A8659982C75FCD3F97DF2E6F60A0FE8D",
+    "workshop_3/evidence/incremental_replay.json": "FBDE7A133BC43DCE26BA27140897F204AAD0B8B6BA825B4D7507E6CB021C87CE",
+    "workshop_3/evidence/incremental_restart.json": "4C1F773162647BCD68A82150E9F01B5CB32A1A190D2991DD2FC4561CF354A10B",
+    "workshop_4/evidence/integration_20261128/integration_20261128T152829.json": "60C5A145B3A7F6938C359B3363AC576FDB5E08F671EEBEF11FAEF363CDCB332F",
+    "workshop_4/evidence/clean_stack_20261128T172001/verification.json": "A7DE38A91B32841BAB41DB6BB11D119E797A8985A341A80EC24C5B5ED92F9123",
+    "workshop_4/evidence/final_delivery_20261128/tests_and_artifacts.json": "AD8646DDC8CEA4476A06014519069C0B6C374B2E37E03EB81EDE131E2F8B7234",
+    "workshop_1/samples/candidate_pairs/historical_wind_candidate_pairs.csv": "809E5FF7E35FA4C7065907F50D03F568195ED97C367A0DA457FDCCA90014426E"
+  },
+  "weather_api_requests": 0,
+  "rain_histogram": {
+    "population": "Positive daily precipitation; USW00013967, 2021–2025",
+    "bin_edges_mm": [
+      0,
+      1,
+      5,
+      10,
+      20,
+      40,
+      80,
+      180
+    ],
+    "labels": [
+      "(0,1)",
+      "[1,5)",
+      "[5,10)",
+      "[10,20)",
+      "[20,40)",
+      "[40,80)",
+      "[80,180]"
+    ],
+    "counts": [
+      86,
+      105,
+      68,
+      53,
+      59,
+      16,
+      3
+    ],
+    "positive_n": 390,
+    "zero_days": 1436
+  },
+  "frozen_silver_register": {
+    "path": "workshop_3/evidence/silver_review.json",
+    "sha256": "CAAEAFFA6F3C7C656B7C91487DED77A5FA569FECC0A46C9E259B9FFB91C14C25",
+    "files_checked": 13,
+    "snapshot_rows": 22553,
+    "unique_source_keys": 19039
+  }
+}

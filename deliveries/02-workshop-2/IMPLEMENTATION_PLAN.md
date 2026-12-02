@@ -23,7 +23,7 @@ selected commit/push and upload (G6) require actual human actions.
 - **Working branch:** `workflow-2` (created by Kevin from the Workshop 1 branch)
 - **Base:** inherited Workshop 1 work; exact submission reference remains a separate review item
 - **Status:** technical delivery artifacts prepared for review; wider historical/station/geography scope and G6 remain open.
-- **Primary specification:** [CourseProject.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/CourseProject.pdf), Semester 2026-II
+- **Primary specification:** [CourseProject.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/CourseProject.pdf) (natural hazards)
 - **Secondary/conflicting specification:** [Workshop_2.pdf](https://github.com/EngAndres/ud-public/blob/main/courses/data-analysis-programming/project/Workshop_2.pdf), labeled Semester 2026-I
 - **Conflict review:** `docs/reports/workshops-2-4-specification-review.md`
 - **Current execution sequence:** `docs/reports/workshop-2-start-review-2026-11-16.md`
@@ -34,7 +34,7 @@ selected commit/push and upload (G6) require actual human actions.
 
 ## 1. Requirement interpretation
 
-The authoritative 2026-II contract assigns Workshop 2 to technical architecture,
+The authoritative natural-hazard contract assigns Workshop 2 to technical architecture,
 Docker, relational schema and historical ingestion for NOAA Storm Events and
 GHCN-Daily. The result must normalize and validate records, handle missing values,
 quarantine rejects, preserve raw provenance and remain idempotent.
@@ -51,7 +51,7 @@ revision of the Workshop 2 handout. Retain this distinction during implementatio
 For this implementation, adopt the compatible technical handout requirements:
 two TaskFlow DAGs, a Silver FileSensor, genuine JSON/Parquet output examples and
 Docker/Airflow evidence. This is the team's implementation target, not a claim
-that the professor clarified the domain conflict. The 2026-II weather sources,
+that the professor clarified the domain conflict. The weather sources,
 canonical database and provenance remain authoritative; no NLP/scraper is added.
 No communication to the professor is sent or claimed by this plan.
 

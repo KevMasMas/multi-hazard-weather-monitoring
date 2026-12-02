@@ -1,0 +1,112 @@
+{
+  "verified_at_utc": "2026-12-01T22:38:52.990Z",
+  "browser": "Chromium 158.0.8127.37",
+  "url": "http://127.0.0.1:18051",
+  "process": "Isolated storytelling_app.py",
+  "batch_id": "w4_integration_gold_20261128T152829",
+  "desktop": {
+    "width": 1920,
+    "height": 1080,
+    "client_width": 1920,
+    "scroll_width": 1920,
+    "plots": {
+      "event-chart": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "event-ranking": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "station-chart": {
+        "height": 320,
+        "width": 654.609375
+      },
+      "station-heatmap": {
+        "height": 320,
+        "width": 654.609375
+      }
+    }
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "client_width": 390,
+    "scroll_width": 390,
+    "plots": {
+      "event-chart": {
+        "height": 320,
+        "width": 336
+      },
+      "event-ranking": {
+        "height": 320,
+        "width": 336
+      },
+      "station-chart": {
+        "height": 320,
+        "width": 336
+      },
+      "station-heatmap": {
+        "height": 320,
+        "width": 336
+      }
+    }
+  },
+  "console_errors": [],
+  "http_errors": [],
+  "external_requests": [],
+  "detail_sections": [
+    "",
+    "",
+    ""
+  ],
+  "manual_refresh_preserves_filters": true,
+  "baseline": {
+    "period": [
+      "2025-01",
+      "2025-12"
+    ],
+    "noaa_records": 2892,
+    "top_event": "Hail",
+    "top_event_count": 836,
+    "heatmap_cells": [
+      5,
+      12
+    ]
+  },
+  "prepared_demo": {
+    "period": [
+      "2025-04",
+      "2025-06"
+    ],
+    "noaa_records": 1320,
+    "event_filter": "Hail",
+    "filtered_noaa_records": 675,
+    "station": "USW00013967",
+    "variable": "PRCP",
+    "precipitation_mm_by_month": [
+      318.7,
+      142,
+      189.8
+    ],
+    "total_mm": 650.5,
+    "previous_year_same_months_mm": 271.7,
+    "change_mm": 378.8,
+    "observed_and_expected_days": 91
+  },
+  "screenshots": [
+    {
+      "path": "final_project/evidence/business_static_demo/all-types.jpg",
+      "sha256": "2942C45B6C3E33501A72580D988CEB4376566C2BAE3F78B706A4BC026475F249"
+    },
+    {
+      "path": "final_project/evidence/business_static_demo/hail-only.jpg",
+      "sha256": "BD33A9424E266C74F5230D8795876934EE02F13EE8A07BAAD807E5C9824E2672"
+    },
+    {
+      "path": "final_project/evidence/business_static_demo/event-ranking.jpg",
+      "sha256": "3CCF7C7AA1EB56FA0A205F53DFFB3B1237056B9DF8A8EBF55CE22AF0A266EB57"
+    }
+  ],
+  "scope": "Verified saved historical Gold."
+}

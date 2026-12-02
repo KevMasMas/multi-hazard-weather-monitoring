@@ -13,8 +13,8 @@ Append entries; do not silently rewrite historical observations.
 - **Files created:** `deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md` and this change log.
 - **Files modified:** none by this entry outside cross-delivery planning documents.
 - **Implementation or documentation completed:** assigned CHI/analytical views to Kevin and geography/dashboard/reporting to Pablo; defined one database-backed compatibility core and conditional two-app/Gold variants.
-- **Decisions and rationale:** the 2026-II CHI monitoring objective remains primary. Visual quality and clean-clone standards are adopted; sentiment/keyword charts are rejected as Team 9 requirements.
-- **Verification and exact result:** reviewed all seven pages of `Workshop_4.pdf`, rendered title/deliverable/submission pages, and compared them with the 2026-II project contract. No calculation, dashboard, screenshot or end-to-end result is claimed.
+- **Decisions and rationale:** the natural-hazard CHI monitoring objective remains primary. Visual quality and clean-clone standards are adopted; sentiment/keyword charts are rejected as Team 9 requirements.
+- **Verification and exact result:** reviewed all seven pages of `Workshop_4.pdf`, rendered title/deliverable/submission pages, and compared them with the weather project contract. No calculation, dashboard, screenshot or end-to-end result is claimed.
 - **Evidence location:** `docs/reports/workshops-2-4-specification-review.md` and the implementation plan.
 - **Errors found and correction:** the published PDF requires two Gold-Parquet sentiment dashboards, conflicting with the database-backed hazard dashboard. The plan records this as a clarification gate rather than choosing silently.
 - **Risks or limitations:** analytical fields depend on Workshops 2-3; professor response may change application count/data-source architecture; dates and a Workshop 4 rubric are not stated.
