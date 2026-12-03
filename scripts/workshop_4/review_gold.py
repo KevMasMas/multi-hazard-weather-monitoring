@@ -14,8 +14,8 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'workshop_4/evidence/gold_mapping_20261127'
-INDEX = ROOT / 'workshop_3/evidence/eda_20261124/gold_samples.json'
-MANIFEST = ROOT / 'workshop_3/samples/eda_20261124/gold_manifest.json'
+INDEX = ROOT / 'workshop_3/samples/weather_20261202/index.json'
+MANIFEST = ROOT / 'workshop_3/samples/weather_20261202/manifest.json'
 
 
 def digest(path):
@@ -63,21 +63,6 @@ def main():
     totals = story.groupby('source').record_count.sum()
     if unique.to_dict() != totals.to_dict():
         raise ValueError('governance_story_source_counts_disagree')
-    # Exported zero counts are present outside the narrative corpus too.
-    # Non-null count fields do not by themselves establish text coverage.
-    text = story[story.text_record_count.fillna(0) > 0].copy()
-    if not (text[['positive_count', 'neutral_count', 'negative_count']].sum(axis=1)
-            == text.text_record_count).all():
-        raise ValueError('tone_counts_disagree_with_text_population')
-    tokens = []
-    for row in story[story.top_keywords_json.notna()].itertuples():
-        terms = json.loads(row.top_keywords_json)
-        if len(terms) > 5:
-            raise ValueError('unexpected_keyword_limit')
-        for term in terms:
-            if set(term) != {'keyword', 'frequency', 'mean_keyword_sentiment'}:
-                raise ValueError('keyword_shape_mismatch')
-            tokens.append(term)
     inventory = dict(
         batch_id=batch, schema_version=manifest['identity']['config']['schema_version'],
         gold_generated_at_utc=manifest['generated_at_utc'],
@@ -87,14 +72,9 @@ def main():
         scope_counts={str(k): int(v) for k, v in story.geographic_scope.value_counts().items()},
         unique_source_records={k: int(v) for k, v in totals.items()},
         governance_status_rows={k: int(v) for k, v in gov.status.value_counts().items()},
-        narrative=dict(rows_with_text=len(text), periods=sorted(text.period.unique().tolist()),
-                       sources=sorted(text.source.unique().tolist()),
-                       text_records=int(text.text_record_count.sum()),
-                       positive=int(text.positive_count.sum()), neutral=int(text.neutral_count.sum()),
-                       negative=int(text.negative_count.sum()), keyword_entries=len(tokens)),
         missing_capabilities=['county_geometry_and_allocation', 'current_nws_gold',
                               'current_seasonal_comparison', 'chi', 'live_source_health',
-                              'exact_global_keyword_ranking', 'full_2010_2025_baseline'],
+                              'full_2010_2025_baseline'],
         outputs=outputs,
     )
     OUT.mkdir(parents=True, exist_ok=True)
@@ -108,8 +88,7 @@ def main():
                    pandas_version=pd.__version__,
                    checks=['original_manifest_hash', 'two_output_hashes', 'same_batch',
                            'row_counts_and_columns', 'unique_gold_grains',
-                           'cross_dataset_source_counts', 'tone_count_reconciliation',
-                           'keyword_json_shape'],
+                           'cross_dataset_source_counts'],
                    generated_files={p.name: digest(p) for p in OUT.iterdir()
                                     if p.name in {'gold_fields.csv', 'gold_metrics.csv',
                                                   'gold_inventory.json'}},

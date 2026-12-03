@@ -126,6 +126,12 @@ def publish_context(root, config_path='config/workshop4_gold.json', base_manifes
         outputs = {}
         for name, item in index['outputs'].items():
             filename = name + '.parquet'
+            frame = base.frame(name)
+            columns = {field['name'] for field in item['schema']['fields']}
+            if item['rows'] != len(frame) or columns != set(frame):
+                # A verified older batch can contain fields outside today's published contract.
+                extras[name] = frame
+                continue
             body = read_bytes(contained(root, item['sample_path']))
             (staging / filename).write_bytes(body)
             outputs[name] = dict(item, path=relative(target / filename))
@@ -149,7 +155,7 @@ def publish_context(root, config_path='config/workshop4_gold.json', base_manifes
                          ('Two existing technical invariants are configured; other limits remain unconfigured.'
                           if config.get('policy_mode') == 'technical_invariants' else
                           'Thresholds are explicitly unconfigured; no automatic pass/fail.'),
-                         'County/current/CHI/global keyword/record drill-down gaps remain.'])
+                         'County, live conditions, CHI and record drill-down are outside the publication.'])
         (staging / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n',
                                               encoding='utf-8', newline='\n')
         # Validate all bytes before publication using staging paths.

@@ -33,10 +33,10 @@ def main():
             if encoded:
                 index+=1
                 name=cell.get('metadata',{}).get('report_figure',f'quality_{index}')
-                if name not in ['quality_1','quality_2','quality_3','quality_correlations']:
+                if name not in ['quality_1','quality_2','quality_correlations']:
                     continue
                 (assets/(name+'.png')).write_bytes(base64.b64decode(encoded))
-    register=json.loads((ROOT/'workshop_3/evidence/eda_20261124/gold_samples.json').read_text())
+    register=json.loads((ROOT/'workshop_3/samples/weather_20261202/index.json').read_text())
     for kind in ('governance','storytelling'):
         path=ROOT/register['outputs'][kind]['sample_path']
         data=pd.read_parquet(path)
@@ -44,7 +44,7 @@ def main():
             preview=data[(data['source']=='ghcn_daily') & (data['metric']=='monthly_records')].head(5)[['source','period','metric','value']]
         else:
             preview=data.head(5)[['period','event_type','severity_unit','record_count','mean_value','precipitation_total_mm']]
-        preview.to_csv(ROOT/f'workshop_3/samples/gold/{kind}_preview.csv',index=False,lineterminator='\n')
+        preview.to_csv(ROOT/f'workshop_3/samples/weather_20261202/{kind}_preview.csv',index=False,lineterminator='\n')
         shown=preview.astype(object).fillna('null')
         for col in shown:
             shown[col]=shown[col].map(lambda x:f'{x:.4f}' if isinstance(x,float) else str(x))
@@ -58,24 +58,6 @@ def main():
             cell.set_edgecolor('#CCD6DD')
         ax.set_title(f'{kind.title()}: rendered preview of actual Spark Parquet ({len(data):,} rows)',fontsize=12,pad=8)
         fig.tight_layout();fig.savefig(assets/(kind+'_preview.png'),dpi=180,bbox_inches='tight');plt.close(fig)
-    story=pd.read_parquet(ROOT/register['outputs']['storytelling']['sample_path'])
-    text=story[story.text_record_count.gt(0)]
-    preview=text[['period','event_type','text_record_count','mean_sentiment_score',
-                  'positive_count','neutral_count','negative_count']].head(6)
-    preview.to_csv(ROOT/'workshop_3/samples/gold/text_preview.csv',index=False,lineterminator='\n')
-    shown=preview.astype(object).fillna('null')
-    for col in shown:
-        shown[col]=shown[col].map(lambda x:f'{x:.3f}' if isinstance(x,float) else str(x))
-    shown.columns=[c.replace('_','\n') for c in shown.columns]
-    fig,ax=plt.subplots(figsize=(11,2.7));ax.axis('off')
-    table=ax.table(cellText=shown.values,colLabels=shown.columns,cellLoc='center',loc='center')
-    table.auto_set_font_size(False);table.set_fontsize(8);table.scale(1,1.7)
-    for (r,c),cell in table.get_celld().items():
-        if r==0:cell.set_facecolor('#1F4E79');cell.set_text_props(color='white',weight='bold')
-        elif r%2:cell.set_facecolor('#EAF2F8')
-        cell.set_edgecolor('#CCD6DD')
-    ax.set_title('2021 NOAA narrative columns from verified Gold Parquet',fontsize=12,pad=8)
-    fig.tight_layout();fig.savefig(assets/'text_preview.png',dpi=180,bbox_inches='tight');plt.close(fig)
     print('Saved notebook figures and exact Parquet-derived previews.')
 
 

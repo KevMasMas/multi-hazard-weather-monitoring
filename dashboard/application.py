@@ -5,7 +5,7 @@ from dash import Dash, Input, Output, State, dcc, html
 import dash_bootstrap_components as dbc
 import pandas as pd
 
-from dashboard.analytics import SOURCE_LABELS, keyword_groups, tone_summary
+from dashboard.analytics import SOURCE_LABELS
 from dashboard.data import ROOT, create_store
 from dashboard.views import governance_view, storytelling_view
 from dashboard.reports import register_profiles
@@ -70,7 +70,7 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
     subtitle = ('Coverage, quality and processing evidence for technical review.' if kind == 'governance'
                 else 'Explore reported events across Oklahoma and weather measured at the Will Rogers station.')
     scope = ('Months filter historical charts. Batch quality and saved ingestion dates have their own labeled scope.'
-             if kind == 'governance' else 'Choose the months to explore. Event type filters NOAA trends, totals and narratives. '
+             if kind == 'governance' else 'Choose the months to explore. Event type filters NOAA trends and totals. '
              'The ranking compares all reported types for those months.')
     layout = [html.Header([html.Div('TEAM 9 · MULTI-HAZARD WEATHER IMPACT MONITORING', className='eyebrow'),
                            html.H1(title), html.P(subtitle)], className='hero'),
@@ -79,10 +79,6 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
                     html.P(scope, className='caption')], className='panel controls-panel'),
             dcc.Store(id='refresh-token', data={'attempt': 0}),
             html.Div(id='refresh-status', role='status')], className='page')]
-    if kind == 'storytelling':
-        layout[1].children += [html.Details([html.Summary('Choose a NOAA narrative keyword group'),
-            dropdown('Month, type and unit (available 2021 groups)', 'keyword-group', [], None)],
-            className='keyword-control')]
     layout[1].children += [dcc.Loading(html.Div(id='dashboard-view'), type='circle', delay_show=250)]
     app.layout = html.Div(layout, className='business-dashboard' if kind == 'storytelling' else None)
     common_outputs = [Output('refresh-token', 'data'), Output('refresh-status', 'children'),
@@ -141,22 +137,11 @@ def create_app(kind, root=ROOT, config_path='config/workshop4_dashboard.json'):
                                            className='alert error', role='alert'), result])
             return result
     else:
-        @app.callback(Output('keyword-group', 'options'), Output('keyword-group', 'value'),
-            Input('refresh-token', 'data'), Input('start-month', 'value'), Input('end-month', 'value'),
-            Input('event-type', 'value'), State('keyword-group', 'value'))
-        def keywords(_, first, last, event_type, current):
-            if store.snapshot is None:
-                return [], None
-            text, _, _trend = tone_summary(store.snapshot.frame('storytelling'), first, last, event_type)
-            choices = keyword_groups(text)
-            values = [o['value'] for o in choices]
-            return choices, current if current in values else values[0] if values else None
-
         @app.callback(Output('dashboard-view', 'children'), Input('refresh-token', 'data'),
             Input('start-month', 'value'), Input('end-month', 'value'), Input('event-type', 'value'),
-            Input('variable', 'value'), Input('keyword-group', 'value'))
-        def render(_, first, last, event_type, variable, key):
-            result = storytelling_view(store.snapshot, store.last_error, first, last, event_type, variable, key)
+            Input('variable', 'value'))
+        def render(_, first, last, event_type, variable):
+            result = storytelling_view(store.snapshot, store.last_error, first, last, event_type, variable)
             if first and last and first > last:
                 return html.Div([html.Div('Invalid month range: first month is after last month.',
                                            className='alert error', role='alert'), result])

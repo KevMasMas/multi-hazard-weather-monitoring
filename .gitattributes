@@ -41,6 +41,8 @@ workshop_3/evidence/eda_20261124/*.json -text
 workshop_3/evidence/eda_20261124/*.csv -text
 workshop_3/samples/eda_20261124/*.json -text
 workshop_3/samples/eda_20261124/*.parquet binary
+workshop_3/samples/weather_20261202/*.parquet binary
+workshop_3/samples/weather_20261202/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 workshop_3/profiling/*.html -text
 workshop_3/archive/*.zip binary
 

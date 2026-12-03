@@ -38,12 +38,9 @@ data source remains the verified monthly NOAA and GHCN Gold tables.
 
 The default window spans the latest 12 calendar months available within the
 archive. A station summary needs a valid monthly value and complete daily
-coverage in each month. The NOAA type filter affects its count, timeline and
-narrative detail.
+coverage in each month. The NOAA type filter affects its count and timeline.
 Station figures follow the station-variable filter. The compact interpretation
-and expandable narrative and provenance sections keep the main questions in view.
-The narrative detail applies to the registered 2021 NOAA texts. Its lexical tone
-scores describe wording, while meteorological severity uses separate fields.
+and expandable provenance section keep the main questions in view.
 Historical observations give context for review. County risk, forecasting and a
 validated Compound Hazard Index are outside this dashboard's demonstrated scope.
 

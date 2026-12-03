@@ -51,7 +51,7 @@ def main():
             'recorded_at_utc': datetime.now(timezone.utc).isoformat(),
             'python': platform.python_version(), 'platform': platform.platform(),
             'packages': {p: importlib.metadata.version(p) for p in
-                         ['apache-airflow','pyspark','pyarrow','pandas','vaderSentiment','psycopg2-binary']},
+                         ['apache-airflow','pyspark','pyarrow','pandas','psycopg2-binary']},
             'java': (java.stderr+java.stdout).strip(), 'pip_check': pip.stdout.strip(),
             'pip_check_exit_code': pip.returncode, 'weather_network': False})
         if pip.returncode: raise RuntimeError('Container dependency check failed')

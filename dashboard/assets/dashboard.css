@@ -29,7 +29,6 @@ details code { overflow-wrap: anywhere; }
 .alert { padding: 13px; border-radius: 7px; background: #eef3f8; border-left: 4px solid #0072b2; }
 .error { background: #fff1ed; border-color: #b93e1b; color: #7c2810; }
 #refresh-status { font-size: 13px; margin-bottom: 10px; }
-.keyword-control { max-width: 100%; }
 @media (max-width: 1000px) { .controls, .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .two-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .controls, .metrics { grid-template-columns: minmax(0, 1fr); } .hero { padding: 20px; } .page { padding: 14px; } .panel { padding: 12px; } }
 
@@ -42,10 +41,7 @@ details code { overflow-wrap: anywhere; }
 .business-dashboard .page { max-width: 1480px; padding-top: 16px; }
 .business-dashboard .controls-panel { padding: 14px 16px 11px; margin-bottom: 8px; }
 .business-dashboard .refresh-button { margin-top: 10px; }
-.business-dashboard .keyword-control { margin: 0 0 14px; }
-.business-dashboard .keyword-control[open] { padding: 10px 14px; background: white; }
 .business-dashboard summary { color: #14374b; font-weight: bold; cursor: pointer; }
-.business-dashboard .keyword-control .control { margin-top: 8px; max-width: 500px; }
 .business-selection { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 14px 0 9px; }
 .business-selection h2 { margin: 0; }
 .business-dashboard .metrics { gap: 12px; }

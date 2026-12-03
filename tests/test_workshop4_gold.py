@@ -16,7 +16,7 @@ from multi_hazard_weather_monitoring.dashboard_gold import (
 from multi_hazard_weather_monitoring.dashboard_publication import publish_context, recorded_context
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX = 'workshop_3/evidence/eda_20261124/gold_samples.json'
+INDEX = 'workshop_3/samples/weather_20261202/index.json'
 
 
 class GoldLoaderTests(unittest.TestCase):
@@ -25,7 +25,7 @@ class GoldLoaderTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.index = json.loads((ROOT / INDEX).read_text())
-        self.manifest = json.loads((ROOT / 'workshop_3/samples/eda_20261124/gold_manifest.json').read_text())
+        self.manifest = json.loads((ROOT / 'workshop_3/samples/weather_20261202/manifest.json').read_text())
         for name, item in self.index['outputs'].items():
             target = self.root / (name + '.parquet')
             target.write_bytes((ROOT / item['sample_path']).read_bytes())
@@ -53,7 +53,7 @@ class GoldLoaderTests(unittest.TestCase):
 
     def test_real_saved_snapshot_reconciles(self):
         s = self.load()
-        self.assertEqual(len(s.frame('governance')), 650)
+        self.assertEqual(len(s.frame('governance')), 625)
         self.assertEqual(int(s.frame('storytelling').record_count.sum()), 19039)
 
     def test_portable_snapshot_requires_pinned_index(self):
@@ -142,23 +142,6 @@ class GoldLoaderTests(unittest.TestCase):
             return f
         self.mutate('storytelling', change)
         with self.assertRaisesRegex(GoldValidationError, 'source_count_reconciliation_failed'):
-            self.load()
-
-    def test_tone_population_is_validated(self):
-        def change(f):
-            i = f.index[f.text_record_count > 0][0]
-            f.loc[i, 'positive_count'] += 1
-            return f
-        self.mutate('storytelling', change)
-        with self.assertRaisesRegex(GoldValidationError, 'invalid_text_population'):
-            self.load()
-
-    def test_keyword_json_is_validated(self):
-        def change(f):
-            f.loc[f.index[f.top_keywords_json.notna()][0], 'top_keywords_json'] = '{broken fixture'
-            return f
-        self.mutate('storytelling', change)
-        with self.assertRaisesRegex(GoldValidationError, 'invalid_keyword_json'):
             self.load()
 
     def test_fraction_range_is_validated(self):

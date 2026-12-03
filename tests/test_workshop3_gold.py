@@ -82,9 +82,17 @@ class GoldSparkTests(unittest.TestCase):
             source_content_sha256='a'*64,capture_sha256='b'*64,run_id=1,capture_id=1,
             source_line=i+1,revision_id=i) for i in range(1,5)]
 
+    def frame(self, rows):
+        # Use Spark's native reader for fixtures, as the production job does.
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        path = Path(directory.name) / 'rows.jsonl'
+        path.write_text(''.join(json.dumps(row, default=str) + '\n' for row in rows), encoding='utf-8')
+        return self.spark.read.schema(self.schema).json(str(path))
+
     def save(self,folder,name,rows):
         path=folder/name
-        self.spark.createDataFrame(rows,self.schema).coalesce(1).write.parquet(str(path))
+        self.frame(rows).coalesce(1).write.parquet(str(path))
         return path
 
     def test_latest_observed_run_wins_without_double_count(self):
@@ -111,7 +119,7 @@ class GoldSparkTests(unittest.TestCase):
                 consolidate(self.spark,paths,'2025-01-01','2025-12-31')
 
     def test_zero_iqr_and_temperature_sum_are_not_invented(self):
-        frame=self.spark.createDataFrame(self.rows(),self.schema).withColumnRenamed('observed_date','_date')
+        frame=self.frame(self.rows()).withColumnRenamed('observed_date','_date')
         # Recreate the original date for the nullness metrics.
         from pyspark.sql import functions as F
         frame=frame.withColumn('observed_date',F.col('_date'))
@@ -129,7 +137,7 @@ class GoldSparkTests(unittest.TestCase):
         values=np.array([0.,0.,0.,0.,1.,1.,2.,3.,5.,12.])
         fixture=[dict(self.rows()[0],record_id=i+1,source_key=f'S/fixture/{i}',severity_value=float(value))
                  for i,value in enumerate(values)]
-        data=self.spark.createDataFrame(fixture,self.schema).withColumn('_date',F.col('observed_date'))
+        data=self.frame(fixture).withColumn('_date',F.col('observed_date'))
         metrics=governance(data,data,self.config,'fixture').filter("population='all_days' AND period='all'")
         actual={r['metric']:r['value'] for r in metrics.collect()}
         centered=values-values.mean();m2=np.mean(centered**2)

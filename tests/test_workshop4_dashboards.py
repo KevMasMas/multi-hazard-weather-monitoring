@@ -8,8 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from dashboard.analytics import (keyword_groups, quality_cards, select_months,
-    selected_keywords, station_series, tone_summary)
+from dashboard.analytics import quality_cards, select_months, station_series
 from dashboard.application import create_app
 from dashboard.views import governance_view, storytelling_view
 from multi_hazard_weather_monitoring.dashboard_gold import GoldValidationError, load_configured
@@ -41,8 +40,7 @@ def render_request(app, overrides=None):
             ('variable', 'value', 'TMAX'), ('population', 'value', 'all_days'),
             ('method', 'value', 'iqr_review_fraction'), ('distribution-period', 'value', 'all')]
     else:
-        inputs += [('event-type', 'value', '__all__'), ('variable', 'value', 'TMAX'),
-                   ('keyword-group', 'value', None)]
+        inputs += [('event-type', 'value', '__all__'), ('variable', 'value', 'TMAX')]
     overrides = overrides or {}
     return app.server.test_client().post('/_dash-update-component', json={
         'output': 'dashboard-view.children', 'outputs': {'id': 'dashboard-view', 'property': 'children'},
@@ -73,35 +71,6 @@ class DashboardTests(unittest.TestCase):
     def test_invalid_month_range_is_empty(self):
         self.assertTrue(select_months(self.story, '2025-01', '2021-01').empty)
 
-    def test_narrative_totals_match_registered_2021_corpus(self):
-        text, totals, _ = tone_summary(self.story, '2021-01', '2025-12')
-        self.assertEqual(len(text), 85)
-        self.assertEqual(totals, {'Positive': 445, 'Neutral': 456, 'Negative': 423})
-
-    def test_later_year_without_text_is_not_neutral(self):
-        text, totals, trend = tone_summary(self.story, '2022-01', '2022-12')
-        self.assertTrue(text.empty and trend.empty)
-        self.assertEqual(sum(totals.values()), 0)
-
-    def test_monthly_tone_score_is_population_weighted(self):
-        text, _, trend = tone_summary(self.story, '2021-01', '2021-12')
-        month = trend.period.iloc[0]
-        f = text[text.period == month]
-        expected = (f.mean_sentiment_score * f.text_record_count).sum() / f.text_record_count.sum()
-        self.assertAlmostEqual(trend[trend.period == month].score.iloc[0], expected)
-
-    def test_keyword_sort_is_frequency_then_label(self):
-        text, _, _ = tone_summary(self.story, '2021-01', '2021-12')
-        key = keyword_groups(text)[0]['value']
-        terms = selected_keywords(text, key)
-        self.assertLessEqual(len(terms), 5)
-        self.assertEqual(list(zip(-terms.frequency, terms.keyword)),
-                         sorted(zip(-terms.frequency, terms.keyword)))
-
-    def test_unknown_keyword_group_has_no_fabricated_terms(self):
-        text, _, _ = tone_summary(self.story, '2021-01', '2021-12')
-        self.assertTrue(selected_keywords(text, 'invalid fixture group').empty)
-
     def test_rain_series_uses_precipitation_total_not_temperature_sum(self):
         series = station_series(self.story, '2021-01', '2021-12', 'PRCP')
         expected = self.story[(self.story.source == 'ghcn_daily') &
@@ -128,9 +97,10 @@ class DashboardTests(unittest.TestCase):
         response = render_request(create_app('storytelling'))
         self.assertEqual(response.status_code, 200)
         body = response.get_json()
-        for identifier in ['event-chart', 'station-chart', 'source-chart', 'tone-donut',
-                           'tone-trend', 'keyword-chart']:
+        for identifier in ['event-chart', 'event-ranking', 'station-chart', 'station-heatmap', 'source-chart']:
             self.assertIsNotNone(find_component(body, identifier), identifier)
+        for identifier in ['tone-donut', 'tone-trend', 'keyword-chart']:
+            self.assertIsNone(find_component(body, identifier), identifier)
         self.assertIn('Historical patterns are not forecasts', response.get_data(as_text=True))
 
     def test_event_filter_changes_actual_callback_series(self):
@@ -150,12 +120,6 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         fig = find_component(response.get_json(), 'outlier-chart')['figure']
         self.assertIn('unavailable', fig['layout']['annotations'][0]['text'])
-
-    def test_no_text_selection_has_explicit_empty_chart(self):
-        response = render_request(create_app('storytelling'),
-                                  {'start-month': '2022-01', 'end-month': '2022-12'})
-        fig = find_component(response.get_json(), 'tone-donut')['figure']
-        self.assertEqual(fig['layout']['annotations'][0]['text'], 'No narrative coverage for this selection')
 
     def test_initial_invalid_config_renders_no_verified_data(self):
         app = create_app('governance', config_path='config/nonexistent-fixture.json')

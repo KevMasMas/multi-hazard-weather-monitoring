@@ -5,9 +5,9 @@ from dash import html
 import pandas as pd
 import plotly.graph_objects as go
 
-from dashboard.analytics import (SOURCE_LABELS, TONE_COLORS, event_type_ranking, quality_cards,
-                                  select_months, selected_keywords, station_month_grid,
-                                  station_period_comparison, station_series, tone_summary)
+from dashboard.analytics import (SOURCE_LABELS, event_type_ranking, quality_cards,
+                                  select_months, station_month_grid,
+                                  station_period_comparison, station_series)
 from dashboard.components import (COLORS, context, empty_figure, figure_base, graph,
                                   metric, number, panel, table)
 
@@ -118,40 +118,6 @@ STATION_TITLES = {
 STATION_COLORS = {'TMAX': '#B95313', 'TMIN': '#5F4795', 'PRCP': '#006B83'}
 
 
-def narrative_panels(story, start, end, event_type, keyword_key):
-    text, tone_counts, trend = tone_summary(story, start, end, event_type)
-    terms = selected_keywords(text, keyword_key)
-    donut = empty_figure('No narrative coverage for this selection')
-    tone_fig = empty_figure('No narrative coverage for this selection')
-    if not text.empty:
-        donut = go.Figure(go.Pie(labels=list(tone_counts), values=list(tone_counts.values()), hole=.6,
-            marker_colors=[TONE_COLORS[t] for t in tone_counts], textinfo='label+percent',
-            hovertemplate='%{label}: %{value} narratives<extra></extra>'))
-        figure_base(donut, '', 'Source: registered 2021 NOAA narrative Gold · lexical tone only')
-        tone_fig = go.Figure(go.Scatter(x=trend.period, y=trend.score, mode='lines+markers',
-            customdata=trend[['text_records']], line_color=COLORS[0],
-            hovertemplate='%{x}<br>Score %{y:.3f}<br>%{customdata[0]} narratives<extra></extra>'))
-        figure_base(tone_fig, 'Weighted mean lexical score', 'Source: narrative Gold · weighted by text_record_count')
-        tone_fig.update_yaxes(range=[-1, 1])
-    keyword_fig = empty_figure('Choose an available single narrative group')
-    if not terms.empty:
-        keyword_fig = go.Figure(go.Bar(y=terms.keyword, x=terms.frequency, orientation='h',
-            marker_color=terms.tone.map(TONE_COLORS), customdata=terms[['tone', 'mean_keyword_sentiment']],
-            hovertemplate='%{y}: %{x} occurrences<br>%{customdata[0]} · score %{customdata[1]:.3f}<extra></extra>'))
-        figure_base(keyword_fig, 'Keyword', 'Source: narrative Gold · exact top five within selected group only')
-        keyword_fig.update_xaxes(title='Token occurrences', rangemode='tozero')
-        keyword_fig.update_yaxes(autorange='reversed')
-    return [
-        html.Div([panel('Tone of official event narratives', [graph(donut, 'tone-donut')],
-                        'Lexical labels describe language in the saved NOAA reports.'),
-                  panel('How did narrative tone vary by month?', [graph(tone_fig, 'tone-trend')],
-                        'Months with text in the registered 2021 sample.')], className='two-columns'),
-        panel('Which words appear in the selected narrative group?', [graph(keyword_fig, 'keyword-chart')],
-              'Top five tokens for one month, event type and unit. '
-              'Color identifies lexical tone, with the category also available in the tooltip.'),
-    ]
-
-
 def ranking_figure(ranking, event_type):
     if ranking.empty:
         return empty_figure('No NOAA reports in these months')
@@ -225,7 +191,7 @@ def station_cards(comparison, variable):
     ]
 
 
-def storytelling_view(snapshot, error, start, end, event_type, variable, keyword_key):
+def storytelling_view(snapshot, error, start, end, event_type, variable):
     if snapshot is None:
         return no_data(error)
     if not start or not end or start > end:
@@ -307,9 +273,6 @@ def storytelling_view(snapshot, error, start, end, event_type, variable, keyword
                    'Use coverage and comparable months when investigating unusual readings.'),
             html.P('Historical patterns are not forecasts. Refer to official NWS products for current conditions and alerts.'),
         ], class_name='business-interpretation'),
-        html.Details([html.Summary('NOAA narratives and keywords · registered 2021 sample'),
-                      *narrative_panels(story, start, end, event_type, keyword_key)],
-                     className='panel business-detail'),
         html.Details([html.Summary('Source coverage and Gold publication'),
                       panel('Source record volumes', [graph(source_chart, 'source-chart')],
                             'The two sources count different record types. This chart follows the month filters.'),
