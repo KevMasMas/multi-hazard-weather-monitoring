@@ -76,7 +76,7 @@ Silver exports as its baseline and includes newer checked files in `datalake_sil
 it makes no weather requests. The weekly schedule rebuilds the historical snapshot.
 The latest real Airflow samples are in `workshop_3/samples/runtime_20261123/`;
 submitted samples remain in `workshop_3/samples/gold/`.
-The [Workshop 3 PDF](workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf)
+The [Workshop 3 PDF](workshop_3/Workshop_3_Report.pdf)
 and two executed notebooks are ready for team review. NWS ingestion now preserves
 revisions, quarantine, commit-safe state and candidate links; 12 additional tests
 pass. Saved replay loaded 238 alerts and 700 observations with unchanged reruns.

@@ -50,8 +50,7 @@ in the PPTX notes.
 
 ## Interpretation boundaries
 
-The historical numerical product covers 2021–2025 and one GHCN station. NOAA
-narrative tone covers the registered 2021 corpus. Source counts are not independent
+The historical numerical product covers 2021–2025 and one GHCN station. Source counts are not independent
 storms, daily comparisons are not independent events, and candidate matches are
 not adjudicated ground truth. The displayed dashboards do not calculate current
 anomalies, county risk or a validated CHI and do not directly query PostgreSQL.

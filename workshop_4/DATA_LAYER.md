@@ -136,7 +136,7 @@ claim synchronized refresh merely because they share loader code.
 The loader validates root-contained relative paths, the producer's canonical
 identity checksum, allowed schema/version/roles, output SHA-256, physical schema,
 row counts, required values, same batch, unique grains and per-source record
-reconciliation. It validates fractions, text populations, keyword JSON, recorded
+reconciliation. It validates fractions, recorded
 run arithmetic/timestamps, replay labeling and unconfigured policy semantics.
 
 Identity signatures are unkeyed reproducibility checksums, not authentication.
@@ -185,7 +185,6 @@ refresh before claiming full W4 integration. Keep ingestion subset captions and
 replay-only health in both applications. The actual dashboards, UI error states and chart checks are now implemented;
 see DASHBOARDS.md. Pipeline-to-new-batch refresh remains pending.
 
-County/current NWS Gold, full baseline coverage, validated CHI, exact global
-keywords and record-level Gold lineage still need legitimate upstream work.
+County/current NWS Gold, full baseline coverage, validated CHI, record-level Gold lineage still need legitimate upstream work.
 The template's second text-source comparison remains unsupported. The final
 CourseProject database-read interface still needs its separate compatibility gate.

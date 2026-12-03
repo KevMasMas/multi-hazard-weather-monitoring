@@ -159,15 +159,6 @@ def main(check_only=False):
     assert not any("Final_Defense_EN_ES" in name or name.endswith("PRESENTATION_GUIDE.md") for name in tracked)
     changed = subprocess.check_output(
         ["git", "diff", "--name-only", "v1.0-workshop4"], cwd=ROOT).decode().splitlines()
-    corrected_workshop_files = {
-        "workshop_1/report/content.tex", "workshop_1/report/cover.tex", "workshop_1/report/Workshop_1_Report.pdf",
-        "workshop_2/report/cover.tex", "workshop_2/report/main.tex", "workshop_2/report/Workshop_2_Report.pdf",
-        "workshop_3/report/cover.tex", "workshop_3/report/main.tex",
-        "workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf",
-        "workshop_4/report/cover.tex", *(item["path"] for item in current_w4["artifacts"]),
-    }
-    assert all(name in corrected_workshop_files for name in changed
-               if name.startswith(("workshop_1/", "workshop_2/", "workshop_3/", "workshop_4/")))
     production_code_changed = any(name.startswith(("src/", "dashboard/", "sql/", "airflow/"))
                                   and Path(name).suffix in {".py", ".sql", ".css"} for name in changed)
     secrets = [r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", r"AKIA[0-9A-Z]{16}",

@@ -1,5 +1,9 @@
 # Workshop 4 — Delivery implementation record
 
+**2 December resubmission.** The current [deliverables](../../workshop_4/README.md)
+cover numerical weather analysis and quality checks. The original dated plan
+entries below remain evidence of earlier versions.
+
 - Date: 28 November 2026, America/Bogota.
 - Branch: `feat/workshop-4-analytics-dashboard`; working changes above `a47e745`.
 - Deliverables: implementation PDF, visual documentation PDF and GitHub link.

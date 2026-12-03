@@ -1,41 +1,16 @@
 # Gold datasets and dashboard questions
 
-## Current course EDA revision - 2026-11-24
+## Weather resubmission — 2 December 2026
 
-Kevin selected the instructor's methods after the reported delivery extension.
-The current v2 Gold and revised 16/6-cell notebooks use those methods; the
-extra estimator comparison was removed. Latest exact outputs are indexed in
-`evidence/eda_20261124/gold_samples.json`, supported by a new real Airflow success
-and 55 passing Linux tests. The prior delivered revision is archived. Older
-dated observations below describe earlier versions; do not mix their metric
-names/values with v2.
-
-## Guide-aligned revision (2026-11-21)
-
-The current Gold job enumerates **all** numerical `*.parquet` files in
-`datalake_silver/`, including the 13 restored historical exports. Each baseline
-file must match its recorded SHA-256; each later file needs a sidecar manifest
-with its SHA-256 and repository path. A separate checked `datalake_silver/text/`
-sidecar holds the registered 2021 NOAA narratives. New Bronze and Silver tasks
-verify the source quality profile and publish narrative Silver. The local PySpark
-run writes `datalake_gold/`, with 650 governance and 607 storytelling rows.
-
-The 2021 text has 1,324 selected narratives. Governance exposes annual coverage
-and length mean/median/min/max, marking absent years unavailable. Storytelling
-adds `text_record_count`, `mean_sentiment_score`, three tone counts and
-`top_keywords_json` for month/type/unit groups. VADER 3.3.2 (MIT license) scores
-the original English narrative with compound thresholds ±0.05; token cleanup
-removes markup, URLs and mentions. Lexical tone is not hazard severity or a
-validated public-opinion measure. The original 625-row Airflow result below is
-historical evidence; this revision has only a local PySpark verification.
-
-The guide's 2026-I cover label is accepted by the team for Workshop 3.
-See `evidence/text_quality.json`, `evidence/guide_gold_reconciliation.json` and
-the new notebook execution receipts for current evidence.
+The Spark job verifies the Silver Parquet input folder before consolidation.
+Each reviewed file is pinned by hash. Later exports require a sidecar manifest.
+It selects one canonical record per source and key, computes governance metrics
+and monthly weather summaries, and publishes both outputs together under
+`datalake_gold/`. The two active submission samples are under
+[`samples/weather_20261202/`](samples/weather_20261202/).
 
 Implementation: `src/multi_hazard_weather_monitoring/gold.py`.
-Configuration: `config/workshop3_gold.json`. This is a versioned historical
-snapshot, not a live NWS feed or a forecast.
+Configuration: `config/workshop3_gold.json`.
 
 ## Guide correspondence
 
@@ -83,8 +58,6 @@ post-selection duplicate business-key fraction,
 source-specific null fractions, checked structural-schema compliance, monthly
 record volume, provider QC flags, distribution statistics and review flags.
 No ingestion-frequency compliance is invented for the historical manual backfill.
-Narrative coverage and length metrics are included for the bounded 2021 source;
-unavailable years remain explicit.
 
 Schema compliance means the implemented structural checks passed; it is not a
 claim that all source-quality or meteorological validity tests passed. Daily

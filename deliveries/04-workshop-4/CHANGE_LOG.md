@@ -419,3 +419,19 @@ Append entries; do not silently rewrite historical observations.
   No application or data changes; previous test evidence remains applicable.
 - **Handoff/recovery:** personal speaking material is maintained outside Git;
   technical demonstration/setup instructions remain part of the repository.
+## 2026-12-02 — Weather-only resubmission
+
+Kevin requested a revised Workshop 4 submission focused on weather. The Dash
+callbacks and layout, Gold loader, report and browser documentation reflect that
+scope. The revised snapshot keeps the original November batch identity and its
+checked weather values. It exposes 625 governance rows, 607 storytelling rows,
+14 ingestion audits, two replay rows and 20 applicable policy rows.
+
+The browser captured both revised dashboards at 1440 by 1050 with no page
+errors, overflow or external requests. The case study still shows 1,320 reports
+and 650.5 mm. The 50 W4 tests and seven business calculation tests passed.
+`workshop_4/screenshots/weather_20261202/` and the matching browser receipt
+document the revision. The original Airflow run is separate dated evidence.
+The updated PDFs and supplemental HTML are indexed in the submission manifest.
+The final project slides and submitted final-project PDFs are intact. The
+revision uses `feat/final-project-delivery` without moving the original tag.

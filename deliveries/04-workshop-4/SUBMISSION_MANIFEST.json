@@ -1,31 +1,32 @@
 {
-  "branch": "feat/workshop-4-analytics-dashboard",
+  "branch": "feat/final-project-delivery",
   "base_commit": "a47e745f10533f03b8894726e481bc504fbc472d",
   "status": "Final Workshop 4 submission files; historical analytical scope documented",
   "uncommitted_changes": true,
   "personal_approval_recorded": false,
   "commit_push_tag_performed": false,
-  "delivery_tag": "v1.0-workshop4",
+  "original_release_reference": "v1.0-workshop4",
+  "working_copy_course_semester": "2026-III",
   "gold_run_id": "w4_integration_gold_20261128T152829",
   "compressed_files_allowed": false,
   "editable_sources": "workshop_4/report/",
   "artifacts": [
     {
-      "path": "workshop_4/Workshop_4_Dashboard_Implementation_Report.pdf",
-      "bytes": 695093,
-      "sha256": "D49DA71D485D2A3535A0C5A3E07C75E71433E97D35CD39ACCFF2945148475C95"
+      "path": "workshop_4/Workshop_4_Report.pdf",
+      "bytes": 546936,
+      "sha256": "49F5DA91BFFF257481342947E2792B7C32BE39D39A941030E91CC2D20607DF26"
     },
     {
       "path": "workshop_4/Workshop_4_Visual_Documentation.pdf",
-      "bytes": 4076425,
-      "sha256": "FFB75F78B955FD7FB4E1EEDB283EA6A87E979A1A5E225DB3E523E9B4EAF2290B"
+      "bytes": 1558051,
+      "sha256": "9004C9BCD8B6E26A509A44C102029D118F6B9BE794496B0D95A6103907A3C0A3"
     },
     {
       "path": "workshop_4/Workshop_4_Visual_Documentation.html",
-      "bytes": 4492090,
-      "sha256": "F11A6B9C9D1EE1C06CB5FD94A1971183D69EC3A9AD6B1022FEA75F99C874C1B6"
+      "bytes": 1713086,
+      "sha256": "7764F70201FD51D40BBBB1429C5555268CC123890520994D3D2B853938B98554"
     }
   ],
-  "working_copy_course_semester": "2026-III",
-  "original_release_reference": "v1.0-workshop4"
+  "browser_evidence": "workshop_4/evidence/weather_20261202/browser_review.json",
+  "published_weather_manifest": "workshop_4/samples/weather_20261202/manifest.json"
 }

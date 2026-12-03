@@ -161,3 +161,20 @@ Append entries; do not silently rewrite historical observations.
 - **Recovery:** use the pinned separate EDA environment, saved Silver restoration, explicit-kernel runner and current `finalize_course_eda.py`; preserve the prior archive and historical receipts. Current v2 consumers must use the new sample index, not v1 metric keys. Re-executing creates new hashes/run IDs; choose one verified batch. Do not use earlier 8/9-page finalizers for this revised delivery.
 
 - **Final checkout serialization check:** three unchanged W2 text artifacts had CRLF working-tree bytes while their recorded manifests use canonical LF. Each normalized hash matched the existing manifest exactly; restored LF only after verifying JSON/text equivalence. No logical content or Git blob changed. Details are in `evidence/eda_20261124/line_endings_review.json`; all W1/W2 recorded hashes then matched. Current notebooks/derived CSVs also use stable LF serialization.
+## 2026-12-02 — Weather-only resubmission
+
+Kevin requested removal of text analysis from the two workshops before
+resubmission. The active DAG flow, Spark code, notebooks, report, samples and
+runtime requirements now cover weather measurements, event reports and data
+quality. The original release remains available in Git history. The revision
+uses `feat/final-project-delivery`; no new tag, upload or team approval is recorded.
+
+The WSL PySpark 3.5.7 run `w3_weather_20261202` completed with Java 17. It
+consolidated 27,391 snapshot rows into 19,039 records and produced 625 governance
+and 607 storytelling rows. The Parquet files under `samples/weather_20261202/`
+are verified byte copies. Pandas reconciled 40 statistics, 180 station groups and
+427 event groups. The EDA and Gold notebooks executed 15 and 5 cells with zero
+errors. All ten Workshop 3 tests passed in WSL, including Spark fixtures. The
+dependency setup required a short Windows path for YData resources.
+The new run is local Spark evidence; the original successful Airflow run remains
+dated evidence. No new weather request was made.

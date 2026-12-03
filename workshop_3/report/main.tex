@@ -31,32 +31,23 @@
 
 \section{Executive summary and requirement interpretation}
 Team 9 implements an Oklahoma weather pipeline with source-aware Silver quality
-analysis, PySpark Gold and transactional NWS incremental ingestion. The current
-successful Airflow Gold run consolidates 15 checked numeric exports containing
-24,972 snapshot rows into \textbf{19,039 unique source records}: 13,561 NOAA
-Storm Events records and 5,478 GHCN-Daily measurements for 2021--2025.
-It publishes \textbf{650 governance rows and 607 storytelling rows}, with
-1,324 distinct NOAA 2021 narratives. Repeated exports are not additional events.
-The quality notebook retains the original 13-export review population;
-its 22,553 snapshot rows reconcile to the same 19,039 source records.
+analysis, PySpark Gold and transactional NWS incremental ingestion. On 2 December
+2026, local PySpark 3.5.7 consolidated 17 verified numerical Silver exports and
+27,391 snapshot rows into \textbf{19,039 unique source records}: 13,561 NOAA
+reports and 5,478 GHCN-Daily measurements. The portable outputs contain
+\textbf{625 governance rows and 607 storytelling rows} for 2021--2025. The
+quality notebook uses an independently frozen 13-export review population.
 
 Saved NWS replay ingests 238 alerts and 700 observations; replaying the bytes
 classifies all 938 as unchanged. An explicitly announced live validation on
 21 November 2026 returned zero active Oklahoma alerts and 903 KOKC observations.
 Reprocessing those captured responses created no additional records or versions.
-The current Linux test suites pass 55 tests without skips: 14 Workshop 3,
-29 historical/PostGIS and 12 incremental tests. Both notebooks execute without
-errors. The 24 November course EDA update is incorporated through DataFrame
-profiling, descriptive statistics, SciPy shape measures, IQR/Z-score review,
-correlation and two actual HTML profiling reports.
-Technical evidence does not establish personal approval or platform submission.
+The 24 November course EDA update is incorporated through DataFrame inspection,
+descriptive statistics, SciPy shape measures, IQR and Z-score review,
+correlation and two HTML profiling reports.
 
-The natural-hazard project assigns this milestone incremental ingestion and integration.
-The supplied Workshop 3 handout is labelled 2026-I; the team selected it as the
-authoritative guide for this delivery [1,2]. Its text, sentiment and keyword
-requirements are implemented on genuine NOAA Storm Events narratives where
-portable source text exists: registered Oklahoma 2021. VADER lexical tone is
-not hazard severity, and this result is not generalized to other years.
+The project concerns natural hazards. We use the workshop handout for its
+Silver review, PySpark aggregation and Gold output requirements [1,2].
 The 2010--2025 semester baseline,
 broader station inventory, county crosswalk, CHI validation and dashboard remain
 separate work. The current historical measurements represent one station.
@@ -67,7 +58,7 @@ separate work. The current historical measurements represent one station.
 \toprule
 Area & Workshop 2 baseline & Workshop 3 change and justification\\
 \midrule
-Historical inputs & Raw captures, Bronze JSON, validation, database and run-specific Silver Parquet. & Add a Bronze quality-profile verification task and a Silver narrative publication task; mirror checked numerical exports in \path{datalake_silver/}. Raw bytes stay unchanged.\\
+Historical inputs & Raw captures, Bronze JSON, validation, database and run-specific Silver Parquet. & Verify exact saved inputs and mirror checked numerical exports in \path{datalake_silver/}. Raw bytes stay unchanged.\\
 Snapshot analysis & Repeated successful exports available as separate snapshots. & Discover every numerical Parquet in \path{datalake_silver/}; require registered hashes or a sidecar; reconcile source/key revisions before statistics.\\
 Quality handling & Structural/physical validation and quarantine. & Add source-aware missingness, distribution shape, IQR/Z-score comparison and seasonal context. Review flags do not delete weather extremes.\\
 Analytical layer & No executed Gold output. & Local Spark produces typed governance and monthly storytelling datasets in \path{datalake_gold/}, independently reconciled with Pandas.\\
@@ -78,9 +69,9 @@ Current ingestion & Incremental CLI was a placeholder. & Add NWS adapters, per-s
 \subsection{Implemented paths}
 The Airflow practice motivates persistent layer mounts, reusable transformations
 outside DAGs and separate acquisition/curation stages [3]. The Workshop 3 handout
-specifies local Spark over accumulated Silver files. The revised Bronze
-verification and Silver narrative tasks are implemented but have not yet been
-executed in Airflow. Local component and Gold runs are identified separately.
+specifies local Spark over accumulated Silver files. Bronze retains the checked
+capture and Silver validates and exports canonical records. Gold consolidates
+those exports. Separate recorded run receipts establish the original execution.
 
 \begin{figure}[!htbp]
 \centering
@@ -91,7 +82,7 @@ arr/.style={-{Latex[length=2mm]},thick,draw=HeaderBlue}]
 \node[box,right=of historic] (nws) {NWS Alerts / KOKC observations};
 \node[box,below=of historic] (silver) {Historical Bronze + validated Silver\\notebook EDA: types, nulls, flags, profiling};
 \node[box,below=of nws] (raw) {Ingestion CLI / hourly-ready Airflow DAG\\immutable raw GeoJSON + poll receipt};
-\node[box,below=of silver] (spark) {Verified Silver folder + NOAA 2021 text\\local PySpark: 650 governance / 607 story rows};
+\node[box,below=of silver] (spark) {Verified Silver Parquet folder\\local PySpark: 625 governance / 607 story rows};
 \node[box,below=of raw] (db) {PostGIS transaction: current records, revisions,\\sightings, quarantine, state, candidate links};
 \node[box,below=of spark] (notebooks) {Gold-preview notebook\\independent output reconciliation};
 \node[box,below=of db,dashed,fill=white] (dash) {Later dashboard / CHI\\historical Gold and integrated database views};
@@ -280,55 +271,26 @@ bind mount. The corrected implementation writes Spark part directories on Linux
 verifies them, then publishes both together. The failed-run and permission-error
 receipts are retained; the successful run is not substituted for the failure.
 
-Current successful DAG run: \texttt{w3\_runtime\_gold\_20261125T000455},
-24 November America/Bogota (25 November, 00:04--00:06 UTC), first attempt.
-It implements \texttt{weather-gold-v2-course-eda}: 650 governance and 607
-storytelling rows, including the instructor-aligned shape metrics. All 15 checked
-numeric files and two checked text exports were read from the Silver folders.
-The 2,648 text snapshot rows reconcile to 1,324 unique narratives, rather than
-doubling their counts. Independent Pandas/SciPy comparison verifies 40 numerical
-statistics, 180 station/month groups, 427 event groups and narrative/tone totals.
-
-Actual output copies and the original manifest are in
-\path{samples/eda_20261124/}; the successful task receipt and test fingerprints
-are under \path{evidence/eda_20261124/runtime/}. Earlier 625-row and local
-650-row outputs remain historical. The revised Bronze/Silver tasks were also
-successfully exercised in the 23 November Docker verification; unchanged replay
-preserved canonical records and revisions. All application DAGs are left paused.
+The earlier Airflow run \texttt{w3\_runtime\_gold\_20261125T000455} succeeded
+on 25 November 2026 (UTC). The revised numerical code was exercised separately
+in WSL with PySpark 3.5.7 and Java 17. This new local run,
+\texttt{w3\_weather\_20261202}, read 17 verified Silver files and produced the
+625/607 Parquet outputs in \path{samples/weather_20261202/}. Those files are
+byte-for-byte copies of Spark output. The original Airflow task logs remain
+under \path{evidence/eda_20261124/runtime/}; the local rerun validates Spark
+execution without claiming a second Airflow run.
 
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\textwidth]{assets/governance_preview.png}
 \caption{Rendered contents of the actual governance Parquet sample. This is a
 file-derived table image, not an Airflow browser screenshot. Exact rows are also
-provided in \protect\path{samples/gold/governance_preview.csv}.}
+provided in \protect\path{samples/weather_20261202/governance_preview.csv}.}
 \end{figure}
 \begin{figure}[!htbp]
 \centering\includegraphics[width=\textwidth]{assets/storytelling_preview.png}
 \caption{Rendered contents of the actual storytelling Parquet sample. Displayed
 decimals are rounded; the Parquet and CSV retain stored values. Null precipitation
 totals for temperatures are deliberate.}
-\end{figure}
-
-\subsection{Narrative quality, sentiment and keywords}
-The registered NOAA Oklahoma 2021 CSV contains 1,324 rows. Selection uses
-\texttt{EVENT\_NARRATIVE} for 632 rows and falls back to
-\texttt{EPISODE\_NARRATIVE} for 692; every selected text is nonempty. Original
-text remains in the checked Silver sidecar. Its length has mean 280.53,
-median 177, minimum 13 and maximum 1,914 characters. Tokens are lowercased
-after HTML, URL and mention cleanup; source identity and text-field provenance
-are retained. VADER 3.3.2 scores original English text with compound thresholds
-$\geq0.05$ positive and $\leq-0.05$ negative [8]. The observed labels are
-445 positive, 456 neutral and 423 negative. Gold exposes annual narrative
-coverage and length statistics, and monthly/type sentiment counts, mean score
-and frequent keywords. These are lexical descriptions of provider narratives,
-not weather severity, public opinion, causal explanation or validated accuracy.
-The other years have no portable narrative Silver in this delivery, so their
-text metrics are marked unavailable, not zero. No live weather call was made.
-
-\begin{figure}[!htbp]
-\centering\includegraphics[width=\textwidth]{assets/text_preview.png}
-\caption{Rows rendered from the verified Airflow Gold storytelling Parquet.
-The underlying sample and exact CSV are under \protect\path{samples/gold/}.}
 \end{figure}
 
 \section{Incremental ingestion, state and integration}
@@ -421,16 +383,14 @@ Reviewed county allocation and quantitative match precision/recall remain open.
 \section{Verification, reproducibility and handoff}
 \begin{tabularx}{\textwidth}{L{4.2cm}YY}
 \toprule Check & Result & Traceable evidence\\\midrule
-Workshop 3 / Spark & 14 passed in Linux Docker, including course-moment, folder/text and snapshot-reconciliation guards. & \path{evidence/eda_20261124/runtime/linux_tests.json}\\
-Historical/PostGIS & 29 passed; no PostgreSQL cases skipped. & Same current Linux test receipt.\\
-Incremental fixtures & 12 passed; revisions, state, recovery and candidate status. Synthetic fixtures are not weather observations. & Same current Linux test receipt.\\
-Gold comparison & 40 numerical statistics; 180 station and 427 event groups; 1,324 unique narratives reconcile. & \path{evidence/eda_20261124/gold_reconciliation.json}\\
-Notebooks / profiles & Quality: 16 code cells; Gold preview: 6; zero errors, fresh isolated kernels. Two HTML profiles generated. & Current execution receipts and profile hashes under \path{evidence/eda_20261124/}.\\
-Airflow & Current 650/607 Gold run succeeded; actual revised Bronze/Silver success and unchanged replay retained. & Current Gold receipt plus \path{evidence/runtime_20261123/}.\\
+Recorded runtime & Original Docker evidence covers the data pipeline and incremental replay. & \path{evidence/eda_20261124/runtime/}\\
+Gold comparison & 40 numerical statistics, 180 station groups and 427 event groups reconcile. & \path{evidence/weather_20261202/gold_reconciliation.json}\\
+Notebooks / profiles & Quality and Gold preview notebooks with executed output, plus two profiled HTML reports. & Profile hashes and original runtime under \path{evidence/eda_20261124/}.\\
+Airflow & Successful recorded Gold execution and unchanged historical replay. & Original Gold execution receipt.\\
 \bottomrule
 \end{tabularx}
 
-The review package includes this PDF, its editable LaTeX/assets, two executed
+The review package includes this PDF, its editable LaTeX/assets, executed
 notebooks, actual governance/storytelling Parquet samples, code, configuration,
 SQL migration and an evidence register. Paths and commands are documented in
 \path{deliveries/03-workshop-3/DEMO_GUIDE.md}. The committed Silver reproduction
@@ -453,7 +413,7 @@ and runtime decisions before integration; no new personal approval is recorded.
 The reviewed classroom EDA methods are now explicitly implemented. County
 crosswalk, broader station/year coverage, match evaluation,
 CHI and dashboard are not declared resolved. The current branch is
-\texttt{feat/workshop-3-quality-gold}; commit, push, merge and platform submission
+\texttt{feat/final-project-delivery}; commit, push, merge and platform submission
 remain student actions. No submission date or delivery acceptance is invented.
 
 \section*{References}
@@ -473,8 +433,6 @@ remain student actions. No submission date or delivery acceptance is invented.
 \href{https://spark.apache.org/docs/3.5.7/sql-data-sources-parquet.html}{Parquet files: official read/write documentation}.
 \item NWS,
 \href{https://www.weather.gov/documentation/services-web-api}{API Web Service: official service documentation}, checked 21 November 2026.
-\item VADER Sentiment, version 3.3.2 (MIT license),
-\href{https://github.com/cjhutto/vaderSentiment}{official project and license}.
 \item Updated course EDA slides, reviewed 24 November 2026.
 \href{https://github.com/EngAndres/ud-public/blob/d938aa2acb2d33067588aece5bb9e10f6951a692/courses/data-analysis-programming/slides/ExploratoryDataAnalysis.pdf}{ExploratoryDataAnalysis.pdf}.
 \item Instructor's practical EDA and curation notebook.

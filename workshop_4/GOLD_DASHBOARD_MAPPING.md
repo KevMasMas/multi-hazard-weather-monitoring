@@ -64,7 +64,7 @@ support implementation, not that the application is running.
 
 | ID / component | Exact Gold selection and calculation | Scope/control | Status and caution |
 | --- | --- | --- | --- |
-| G01 Unique-record card | `metric=unique_records`, `period=all`, `population=unique_source_records`; sum selected sources' value once. | Source filter; full batch. | Ready. Do not sum all 650 metric rows. |
+| G01 Unique-record card | `metric=unique_records`, `period=all`, `population=unique_source_records`; sum selected sources' value once. | Source filter; full batch. | Ready. Do not sum all 625 metric rows. |
 | G02 Missingness card | `metric=null_fraction`; choose one variable; display `sum(numerator)/sum(denominator)` across selected sources. | Source + field; full batch. | Ready. No single unqualified all-fields error rate. Expected source-specific missingness is explained. |
 | G03 Duplicate-key card | `metric=canonical_duplicate_key_fraction`; ratio of summed numerators/denominators. | Source; full batch. | Ready. Post-selection business-key uniqueness; not cross-source event equivalence. |
 | G04 Schema card | `metric=schema_compliance_fraction`; ratio of summed numerators/denominators. | Source; full batch. | Ready. Structural 18-field validation of input snapshot rows only; not all domain quality checks. |
@@ -88,21 +88,15 @@ populations and must not share a misleading severity axis.
 | --- | --- | --- | --- |
 | S01 Event-record card | NOAA `sum(record_count)` in selected months/types. | NOAA only. | Ready. Label reported event records; not independent storms. |
 | S02 Station coverage card | Distinct non-null station identity and selected period; optionally GHCN `sum(record_count)` with measurement label. | GHCN station-only. | Ready. Not a statewide weather summary or a unique-day count. |
-| S03 Narrative coverage card | Positive `text_record_count`; sum counts over selected groups. | Text availability independent of weather-view source control. | Ready. A non-null zero is not evidence of a narrative. |
 | S04 Monitoring readiness | Explicit capability/coverage message; no numeric CHI until new validated Gold exists. | Current/county/CHI unavailable. | Blocked numeric output. Never render a zero-risk score. |
 | S05 Event activity | NOAA record_count grouped by period/event_type; stacked bars or selected-type line. | Month range + type. | Ready. Count records, not total physical hazards. |
 | S06 Station measurements | GHCN event_type TMAX/TMIN: monthly mean_value in its unit; PRCP: precipitation_total_mm. If pooling compatible groups, mean is weighted by measured_count. | One station and compatible variable/unit; separate temperature/rain views. | Ready. No sum of temperatures; missing mean is not zero. No daily extremes/current anomaly inferred from monthly means. |
-| S07 Source comparison | Separate/faceted monthly record_count totals for each source. | Same date range; scope labels always shown. | Partial. Explains data volume, not relative hazard intensity. API/scraper sentiment comparison is unsupported, not fulfilled by this substitute. |
-| S08 Tone donut | Sum positive_count / neutral_count / negative_count from groups with text_record_count > 0. | Actual 2021 NOAA text; selected month/type. | Ready. Three categories, labels and consistent colors. No tone for GHCN or later years. |
-| S09 Tone timeline | By month: `sum(mean_sentiment_score * text_record_count) / sum(text_record_count)` on positive-text groups. | Text months/type only. | Ready. Weighted average; do not average group means unweighted or treat zero-text groups as neutral. |
-| S10 Keywords | Parse top_keywords_json for one selected source/month/type/unit group; sort frequency descending with keyword tie-break; color by mean_keyword_sentiment using documented VADER boundaries. | Single group, not arbitrary pooled corpus. | Ready for group-level top five. Exact global top keywords require a new untruncated aggregate. |
-| S11 Narrative summary | Deterministic wording from visible counts, date range and declared geography/measurement scope; list unavailable claims. | Consistent with corresponding chart controls. | Ready. No generated causal or future-hazard claim. |
+| S07 Source comparison | Separate/faceted monthly record_count totals for each source. | Same date range; scope labels always shown. | Partial. Explains data volume, not relative hazard intensity.  |
+| S11 Analyst summary | Deterministic wording from visible counts, date range and declared geography/measurement scope; list unavailable claims. | Consistent with corresponding chart controls. | Ready. No generated causal or future-hazard claim. |
 | S12 Predictive perspective | Explicit explanatory text from the plan, visible with limitations. | No forecast chart/score. | Ready as explanation; no predictive model/result claimed. |
 
 Storytelling has `observed_dates` per group, but summing it across event types or
 variables would double-count dates. It cannot provide a general unique-day KPI.
-`top_keywords_json` is truncated to five per group. Summing retained tokens may
-omit globally frequent terms and must never be labeled an exact corpus ranking.
 
 ## Filters and layout semantics
 
@@ -112,10 +106,6 @@ variable/unit, population and month-of-year when that population is selected.
 Hide or disable inapplicable options instead of pooling unrelated groups.
 
 Storytelling weather controls are month range, NOAA type or GHCN variable/view.
-Text panels have a separate explicit NOAA narrative context. Selecting years
-without text displays unavailable, not an empty positive/neutral/negative donut.
-Keyword month/type/unit selection is single-group and is synchronized within
-the text section; label it if narrower than the general weather date range.
 Do not offer an operational county/current filter before valid data exists.
 
 A calendar gap can mean missing coverage. Do not automatically fill every absent

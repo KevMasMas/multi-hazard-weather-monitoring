@@ -1,5 +1,9 @@
 # Implementation Plan - Workshop 3
 
+**2 December resubmission.** The current [deliverables](../../workshop_3/README.md)
+cover numerical weather analysis and quality checks. The original dated plan
+entries below remain evidence of earlier versions.
+
 ## Reopened delivery and course EDA alignment - 2026-11-24
 
 **Verified review package:** both notebooks execute 16/6 code cells without errors;

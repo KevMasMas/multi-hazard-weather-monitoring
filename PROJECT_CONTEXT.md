@@ -1,5 +1,13 @@
 # Project Context
 
+## Workshop 3–4 weather resubmission — 2026-12-02
+
+Kevin requested that Workshops 3 and 4 cover weather data and quality only.
+The active DAGs, Gold outputs, notebooks and dashboards follow that scope.
+Prior files are retained as historical evidence under their original tags and
+revisions. The final project presentation and published final PDFs retain
+their submission version. See the current Workshop 3–4 delivery manifests.
+
 The team uses **2026-III** in current project materials, as confirmed by Kevin
 on 2 December 2026. Instructor handouts are cited by title and kept in their
 original form. Earlier released submission bytes remain under `v1.0-workshop4`.
