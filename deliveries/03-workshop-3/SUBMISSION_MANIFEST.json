@@ -1,31 +1,32 @@
 {
-  "prepared_at_utc": "2026-11-25T00:24:39.275831+00:00",
   "branch": "feat/workshop-3-quality-gold",
-  "status": "course_aligned_review_ready_not_personally_approved_or_uploaded",
-  "report_pages": 10,
+  "working_copy_course_semester": "2026-III",
+  "status": "revised_weather_submission",
+  "report_pages": 9,
+  "spark_run": "w3_weather_20261202",
+  "recorded_airflow_run": "w3_runtime_gold_20261125T000455",
   "artifacts": {
-    "workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf": "548F29F3D9806E8B4B412D490868FD7018AF6B11397BF17440C19EDCD5383958",
-    "workshop_3/Workshop_3_Pipeline_Output_Samples.zip": "6E34E921A548155EBFB1E475818D6EBA15448646AB8657C6DB80737B943EC533",
-    "workshop_3/Workshop_3_LaTeX_Source.zip": "D9A2CCE3333283B150453E5FEEE24BC9280BBD9C028B86BF8E6E41CF98A427E1",
+    "workshop_3/Workshop_3_Report.pdf": "53966C127E714A4660C9401DE2958DE4315B1FB98F11DC2C0BADD7A10E74D48A",
+    "workshop_3/samples/weather_20261202/governance.parquet": "469D806C13D794D1A37F4609D9F428A6B1C2E87A7DE730D61D7E842EE4BE870D",
+    "workshop_3/samples/weather_20261202/storytelling.parquet": "CE65BC23B5431900127EB487917913DA42A27B77B651E17D0CC8A0BA51C8B513",
+    "workshop_3/samples/weather_20261202/manifest.json": "B83C3470E130B4E0D7B306D6ED1E5A29EB665A1E8166C229D1A8566F66781B5F",
+    "workshop_3/samples/weather_20261202/index.json": "27636B535B86A00444797422C6575BF202B948F46F56FCE2D3D975B3A0E52E02",
+    "workshop_3/samples/weather_20261202/governance_preview.csv": "B1182E7F043243B78721EB32F8F01F75D1EC7A11D71FD9583D55DDF6B9819CC3",
+    "workshop_3/samples/weather_20261202/storytelling_preview.csv": "00904F2B008FBEB2B0078803E2A27398F975BFD4309AEE495740B5632F6F44F9",
+    "notebooks/03_silver_quality_review.ipynb": "74F6EF015888A4B4E793570C5FBB7B397AC11C99B2EAB7E229C725289087A0C1",
+    "notebooks/04_gold_review.ipynb": "27ED305D0B2427A2666A704E84C331A349673F92F82A33EC354F60921E85AA31",
+    "workshop_3/Workshop_3_Pipeline_Output_Samples.zip": "323F3ADFE1E42780497A4EB9D0D8720BB7012CBE9464C84D9A990989C777C751",
+    "workshop_3/Workshop_3_LaTeX_Source.zip": "A1100AA7EA40BAC41F68A27D784198EEF2B1322860DA670EBE3D06F24883CC10",
     "workshop_3/Workshop_3_Silver_Reproduction_Inputs.zip": "B01835F142E7A85F8387421AFBC44CA853C65E8D908E8355523F5C708DCC905F",
-    "notebooks/03_silver_quality_review.ipynb": "4B059C35AE2F289C7B365E41FA4CFD56807AFC698CA52404E142E3BB48E0374C",
-    "notebooks/04_gold_review.ipynb": "70A370C5F08E868B4F2CAA767E2C2151959CA98D6C6B994DE9912C268AA1883B",
-    "workshop_3/samples/eda_20261124/governance_20261125_000455_f6258c571a43.parquet": "E5D7E1F9AC1DB100DF9E3BB50991D3C4B7BE653CBA28841E46682E56378FD7E7",
-    "workshop_3/samples/eda_20261124/storytelling_20261125_000455_f6258c571a43.parquet": "FD610E13DC96D3A6CE190D0C981D3B6909C98D51B27B216D967BDC1067BC490A",
     "workshop_3/profiling/ghcn_station_quality.html": "23BE939223E922D477C9EEDFB5456DDFB8E725866E05A7AF1AA6143B8F3A39A6",
     "workshop_3/profiling/silver_source_quality.html": "DFE189C6F4E7F9DC1E30ACB65B00BDB60F990C9F46BCF54F131754CD26488887"
   },
-  "actual_gold_dag_run": "w3_runtime_gold_20261125T000455",
-  "gold_contract": "weather-gold-v2-course-eda",
-  "previous_delivery_archive": {
-    "path": "workshop_3/archive/Workshop_3_Pre_EDA_20261124.zip",
-    "sha256": "A03B2F884DA1F2E861830B5EA3C01BE1BDAB2459B738C6362AA97800EB89FC1A",
-    "preserved_artifacts": 20
-  },
+  "evidence": [
+    "workshop_3/evidence/weather_20261202/gold_notebook_execution.json",
+    "workshop_3/evidence/weather_20261202/gold_reconciliation.json",
+    "workshop_3/evidence/weather_20261202/quality_notebook_execution.json"
+  ],
   "repository": "https://github.com/KevMasMas/multi-hazard-weather-monitoring",
-  "limits": [
-    "2021-only narrative coverage; one GHCN station and 2021-2025 historical slice.",
-    "No W4 dashboard, model training, validated CHI or county crosswalk.",
-    "Final Kevin/Pablo review, commit/push and resubmission remain student actions."
-  ]
+  "original_release_reference": "8f2fb38",
+  "alternate_branch": "workflow-3"
 }

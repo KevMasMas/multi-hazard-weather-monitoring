@@ -1,8 +1,8 @@
 {
   "schema_version": "dashboard-context-config-v1",
-  "base_index": "workshop_3/evidence/eda_20261124/gold_samples.json",
-  "base_index_sha256": "9F513EF5C9033795611E993FD0366A3700480C0E1F4B3C4989A066A5CA0816F6",
-  "base_manifest": "workshop_3/samples/eda_20261124/gold_manifest.json",
+  "base_index": "workshop_3/samples/weather_20261202/index.json",
+  "base_index_sha256": "27636B535B86A00444797422C6575BF202B948F46F56FCE2D3D975B3A0E52E02",
+  "base_manifest": "workshop_3/samples/weather_20261202/manifest.json",
   "output_folder": "workshop_4/samples",
   "receipts": [
     {

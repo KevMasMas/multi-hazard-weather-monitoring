@@ -75,7 +75,7 @@ def render(kind):
     else:
         cards = [('NOAA reported records', 'S01 | historical event records'),
                  ('Station coverage', 'S02 | station-only measurements'),
-                 ('Narratives available', 'S03 | text_record_count > 0'),
+                 ('Comparison coverage', 'Measured calendar days'),
                  ('Monitoring readiness', 'S04 | CHI/current map pending')]
         for i, (title, value) in enumerate(cards):
             panel(draw, (28 + i * 470, 242, 480 + i * 470, 365), title,
@@ -86,16 +86,14 @@ def render(kind):
                'Compatible units and source scopes; no dual-axis severity mixture.'])
         panel(draw, (970, 387, 1892, 588), 'S07 | Source comparison',
               ['Side-by-side record-volume small multiples, clearly different populations.',
-               'No API-versus-scraper sentiment comparison is supported.',
+               'Compare the volumes of reported events and station measurements.',
                'County map and current/history anomalies await validated new Gold.'])
-        panel(draw, (28, 610, 638, 832), 'S08 / S09 | NOAA narrative tone',
-              ['Three-category donut + weighted monthly score.',
-               'Only 2021 registered NOAA narratives.',
-               'Green / gray / red with labels; lexical tone is not hazard severity.'])
-        panel(draw, (658, 610, 1268, 832), 'S10 | Keywords in selected group',
-              ['Choose one month + event type + unit group.',
-               'Top-five frequencies and associated lexical score.',
-               'No exact global ranking from truncated group lists.'])
+        panel(draw, (28, 610, 638, 832),  'Historical seasonal context',
+              ['Calendar month and year colors show actual measured precipitation.',
+               'Select a station variable and compare months with complete observations.'])
+        panel(draw, (658, 610, 1268, 832), 'Matched-period rainfall comparison',
+              ['Compare the same months one year earlier.',
+               'Show the days measured and the difference in millimeters.'])
         panel(draw, (1288, 610, 1892, 832), 'S11 | Evidence-based summary',
               ['Short statement from visible counts and scope.',
                'State missing coverage and unavailable comparisons.',

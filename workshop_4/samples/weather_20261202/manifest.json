@@ -1,0 +1,371 @@
+{
+  "identity": {
+    "batch_id": "w4_integration_gold_20261128T152829",
+    "config": {
+      "schema_version": "weather-dashboard-gold-v1"
+    },
+    "parent_manifest_sha256": "1DA3CC708501D223FC8C612540E84358189077056AB4453BA445E28A3D1B1126",
+    "method": "Weather-only selection of existing columns and metrics"
+  },
+  "signature": "0570F5C21629F5087DF96A9D86B9145A88A5A545E560A88A5EF8CC52FF4281EC",
+  "generated_at_utc": "2026-12-03T04:02:19.720134+00:00",
+  "parent_gold_generated_at_utc": "2026-11-28T15:30:36.576945+00:00",
+  "source_receipt": "workshop_4/evidence/integration_20261128/integration_20261128T152829.json",
+  "outputs": {
+    "governance": {
+      "path": "workshop_4/samples/weather_20261202/governance.parquet",
+      "sha256": "3665EEABD5EC9BDCA310974D0ED19DBD566B433E163440B6C036AF523F0157CE",
+      "bytes": 13046,
+      "rows": 625,
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "population",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "variable",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "metric",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "numerator",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "denominator",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "method",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "storytelling": {
+      "path": "workshop_4/samples/weather_20261202/storytelling.parquet",
+      "sha256": "041C117F9ECAE429DE9AA88B4F0D69AD66D2761FEE9B9FA99A89B3A7D9F21D62",
+      "bytes": 18942,
+      "rows": 607,
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "station",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "period",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "event_type",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "severity_unit",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "geographic_scope",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "record_count",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "measured_count",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "mean_value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "min_value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "max_value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "observed_dates",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "missing_point_count",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "precipitation_total_mm",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "analysis_type",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "ingestion_runs": {
+      "path": "workshop_4/samples/weather_20261202/ingestion_runs.parquet",
+      "sha256": "EF2D5A8529184D75971A0EC96145FED141AFCDB98F0F658BD9959A3F9E716CB1",
+      "bytes": 9883,
+      "rows": 14,
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "run_id",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "started_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "finished_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "rows_read",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_accepted",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_unchanged",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "rows_rejected",
+            "type": "int64",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_path",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_sha256",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "data_mode",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "source_health": {
+      "path": "workshop_4/samples/weather_20261202/source_health.parquet",
+      "sha256": "1F16940989A19A467CF1B056220439F30C3D5DD734672F337B53A64C1B3B1DC5",
+      "bytes": 7771,
+      "rows": 2,
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "namespace",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "recorded_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_successful_query_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "last_recorded_query_at_utc",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "coverage_complete",
+            "type": "bool",
+            "nullable": true
+          },
+          {
+            "name": "health_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_path",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "evidence_sha256",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    },
+    "quality_policy": {
+      "path": "workshop_4/samples/weather_20261202/quality_policy.parquet",
+      "sha256": "A7A356453555C44C388A35A1D520F504A70CA3EB9D6DFFC6F867F05138D75EE9",
+      "bytes": 5507,
+      "rows": 20,
+      "schema": {
+        "type": "arrow",
+        "fields": [
+          {
+            "name": "metric",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "threshold_value",
+            "type": "double",
+            "nullable": true
+          },
+          {
+            "name": "threshold_operator",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "policy_status",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "policy_version",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "name": "batch_id",
+            "type": "string",
+            "nullable": true
+          }
+        ]
+      }
+    }
+  }
+}

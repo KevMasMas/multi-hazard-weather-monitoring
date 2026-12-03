@@ -66,7 +66,7 @@ and unconfigured policy tables. Pandas loads only validated Gold Parquet. The UI
 never opens raw/Silver/API/DB evidence to supplement a missing chart.
 
 Manual **Refresh verified Gold** revalidates configured inputs. Date/source/type
-controls and keyword groups refresh to available options, preserving valid
+controls refresh to available options, preserving valid
 selections. Changing the batch selection in configuration does not require a code
 edit. The optional latest mode is documented in [DATA_LAYER.md](DATA_LAYER.md).
 Default refresh re-reads the pinned snapshot; it does not download new weather or
@@ -98,22 +98,10 @@ not 0% invalid records. Clearing all sources is an empty selection, not zero ris
 
 ## Storytelling - functional weather analyst
 
-Components S01-S12 provide event-record and station-scope cards, event activity,
-station monthly temperature/rain, source-volume comparison, three-category
-narrative-tone donut, population-weighted monthly tone trend, selected-group
-keywords, a deterministic factual summary, and explicit predictive limitations.
-
-Weather months and NOAA type filter applicable panels. The source-volume
-comparison is explicitly across both populations and does not claim equivalent
-hazard intensity. A station curve is USW00013967 only, not Oklahoma-wide measured
-weather. Temperature uses monthly means; PRCP uses reported monthly totals.
-
-Text panels contain actual registered 2021 NOAA narratives. Years without text
-show an explicit unavailable message, not neutral tone. The keyword selector
-chooses a single month/type/unit group; frequencies sort descending and colors
-use the actual associated lexical scores. Group top-five lists are not pooled
-into a falsely exact global ranking. The guide's API/scraper sentiment comparison
-is unsupported and not falsely counted as fulfilled by volume comparisons.
+The dashboard shows monthly event counts, a ranking of reported types, station
+rainfall and temperature, and a seasonal calendar. The filters share a date
+range. The event-type control applies to NOAA counts, and the station control
+selects which variable to display. The station view serves USW00013967 only.
 
 Predictive explanation is visible in the page: historical patterns provide
 context, not a hazard forecast. Future modeling would need a target, suitable
@@ -123,7 +111,7 @@ explicit pending states, never zero scores or invented maps.
 ## Interaction, layout and evidence
 
 Layouts use local CSS, Dash Bootstrap Components cards/buttons, and Plotly charts
-with labels, units, source annotations, hover/zoom and consistent source/tone
+with labels, units, source annotations, hover/zoom and consistent source
 colors. Both desktop layouts were reviewed at a 1920x1080 viewport with no page
 horizontal overflow. Narrow storytelling width was checked after Plotly completed
 its responsive resize. This is not an accessibility certification.
@@ -160,8 +148,7 @@ The implementation follows Workshop_4.pdf pp. 2–6 and DataVisualization.pdf
 logical slides 25–33: two Gold-backed apps, audience-specific layouts, labeled
 charts, meaningful controls, separate ports and validated refresh. Classroom EDA
 methods remain the basis for statistical interpretation. Source comparison uses
-record volumes; NOAA-only lexical tone does not describe public opinion or GHCN
-sentiment. The report explicitly identifies these weather-specific adaptations.
+record volumes and weather measurements. The report explains the different populations.
 
 References: [Dash application](https://dash.plotly.com/minimal-app),
 [callbacks](https://dash.plotly.com/basic-callbacks),

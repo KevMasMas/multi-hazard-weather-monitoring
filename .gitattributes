@@ -41,6 +41,9 @@ workshop_3/evidence/eda_20261124/*.json -text
 workshop_3/evidence/eda_20261124/*.csv -text
 workshop_3/samples/eda_20261124/*.json -text
 workshop_3/samples/eda_20261124/*.parquet binary
+workshop_3/samples/weather_20261202/*.parquet binary
+workshop_3/samples/weather_20261202/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+workshop_3/samples/weather_20261202/*.csv -text
 workshop_3/profiling/*.html -text
 workshop_3/archive/*.zip binary
 
@@ -54,4 +57,8 @@ workshop_4/evidence/**/*.csv -text
 workshop_4/*.pdf binary
 workshop_4/*.zip binary
 workshop_4/*.html -text
+workshop_4/Workshop_4_Visual_Documentation.html whitespace=trailing-space,space-before-tab,cr-at-eol
 workshop_4/screenshots/**/*.jpg binary
+
+# Preserve the recorded W2 receipt used by W4 Gold publication.
+workshop_2/evidence/historical_airflow_runs.json -text whitespace=trailing-space,space-before-tab,cr-at-eol

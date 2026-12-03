@@ -9,27 +9,6 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[2]
 
 
-def reconcile_text_snapshots(frames):
-    """Independently reconcile repeated text exports before comparing aggregates.
-
-    Source keys may recur across captures. Conflicting narrative content fails;
-    identical exports are evidence of one source record, not additional text.
-    """
-    snapshots=pd.concat(frames,ignore_index=True)
-    if snapshots[['source','source_key','_text_file']].isna().any().any():
-        raise ValueError('missing_text_snapshot_identity')
-    def signature(row):
-        return json.dumps([None if pd.isna(row.raw_text) else row.raw_text,
-                           None if pd.isna(row.sentiment_score) else float(row.sentiment_score),
-                           list(row.tokens) if row.tokens is not None else None],sort_keys=True)
-    snapshots['_signature']=snapshots.apply(signature,axis=1)
-    if (snapshots.groupby(['source','source_key'])['_signature'].nunique()>1).any():
-        raise ValueError('conflicting_text_snapshot_content')
-    selected=(snapshots.sort_values('_text_file').drop_duplicates(['source','source_key'],keep='last')
-              .drop(columns=['_signature']))
-    return selected,len(snapshots)
-
-
 def main():
     from scipy import stats as sp_stats
     parser=argparse.ArgumentParser()
@@ -111,37 +90,14 @@ def main():
         np.testing.assert_allclose(item['mean_value'],rows['severity_value'].mean(),rtol=1e-9)
         if element=='PRCP':np.testing.assert_allclose(item['precipitation_total_mm'],rows['severity_value'].sum(),rtol=1e-9)
         count_checks+=1
-    text_checks={}
-    if receipt['identity'].get('text_inputs'):
-        text_frames=[]
-        for name,expected in receipt['identity']['text_inputs'].items():
-            p=ROOT/name
-            assert hashlib.sha256(p.read_bytes()).hexdigest().upper()==expected
-            frame=pd.read_parquet(p);frame['_text_file']=name
-            text_frames.append(frame)
-        text,text_snapshot_rows=reconcile_text_snapshots(text_frames)
-        assert not text.duplicated(['source','source_key']).any()
-        assert set(text['source_key']).issubset(set(current.loc[current.source.eq('noaa_storm_events'),'source_key']))
-        selected=story[story.source.eq('noaa_storm_events')]
-        for label in ('positive','neutral','negative'):
-            assert selected[label+'_count'].sum()==text.sentiment_label.eq(label).sum()
-        assert selected.text_record_count.sum()==text.raw_text.notna().sum()
-        for _,row in text.iterrows():
-            assert row.token_count==len(row.tokens)
-        text_checks={'text_rows':len(text),'text_snapshot_rows':text_snapshot_rows,
-                     'repeated_text_snapshot_rows':text_snapshot_rows-len(text),
-                     'text_records':int(text.raw_text.notna().sum()),
-                     'sentiment_distribution':{label:int(text.sentiment_label.eq(label).sum())
-                                               for label in ('positive','neutral','negative')},
-                     'keyword_json_rows':int(selected.top_keywords_json.notna().sum())}
     output=dict(manifest=path.relative_to(ROOT).as_posix(),manifest_sha256=hashlib.sha256(path.read_bytes()).hexdigest().upper(),
         counts=receipt['counts'],gold_rows={k:len(v) for k,v in tables.items()},
         matching_pandas_shape_statistics=shape_checks,matching_station_month_groups=count_checks,
         matching_storm_month_type_unit_groups=monthly_event_groups,
         output_hashes_verified=True,unique_gold_keys=True,source_record_totals_reconciled=True,
         no_temperature_or_event_magnitude_sums=True,zero_iqr_not_fabricated=True,
-        text_checks=text_checks,weather_network=False,
-        method='Independent Pandas reconciliation of verified Silver folder and text sidecar')
+        weather_network=False,
+        method='Independent Pandas reconciliation of verified Silver folder')
     target=ROOT/args.receipt
     target.write_text(json.dumps(output,indent=2)+'\n')
     print(json.dumps(output,indent=2))

@@ -1,0 +1,36 @@
+{
+  "verified_at_utc": "2026-12-03T04:06:43.394Z",
+  "screenshots": [
+    {
+      "path": "workshop_4/screenshots/weather_20261202/governance_1080p.jpg",
+      "sha256": "D579B2793884FFF42FF018763C152F7D37B99657C1C8ABF2E1097F3090FF9F67"
+    },
+    {
+      "path": "workshop_4/screenshots/weather_20261202/governance_full.jpg",
+      "sha256": "378CB78A94D2DE44A790CB783F01BACE999A6D4C0C8F64E614B4189E208C0C96"
+    },
+    {
+      "path": "workshop_4/screenshots/weather_20261202/storytelling_1080p.jpg",
+      "sha256": "9664E1142E5CC49762A21EC794C083EFB5A587F0DC7F6EF915AEECDB4C95BAFA"
+    },
+    {
+      "path": "workshop_4/screenshots/weather_20261202/storytelling_full.jpg",
+      "sha256": "F66B6D39C0E800F02FDFFA4A06FB6A0994F6E6DA3341B806B24DE7C53E66BC55"
+    }
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 1050
+  },
+  "fixture": {
+    "period": [
+      "2025-04",
+      "2025-06"
+    ],
+    "reports": 1320,
+    "precipitation_mm": 650.5,
+    "unique_source_records": 19039
+  },
+  "external_requests": [],
+  "page_errors": []
+}

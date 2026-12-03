@@ -1,19 +1,13 @@
 # Multi-Hazard Weather Impact Monitoring
 
-## Workshop 4 — Final delivery
+## Workshop 4 delivery
 
 The [Workshop 4 delivery index](workshop_4/README.md) links the implementation
-PDF, visual PDF/HTML and editable LaTeX. On 28 November, saved captures passed
-Bronze → Silver → Gold in Airflow and both dashboards refreshed to the new batch.
-58 application tests pass without skips; ten registered W3 artifacts are unchanged.
-See [current ownership](WORK_BOARD.md), [implementation plan](deliveries/04-workshop-4/IMPLEMENTATION_PLAN.md)
-and [delivery review](docs/reports/2026-11-28-workshop4-delivery-review.md).
-The delivered product analyzes historical NOAA/GHCN data and explicitly defines
-its station, text and aggregation scope. It does not calculate live anomalies,
-county risk or CHI. See the [demonstration instructions](deliveries/04-workshop-4/DEMO_GUIDE.md).
-No commit, push or tag is performed by this workflow.
+report, visual documentation (PDF and HTML), and editable LaTeX. Both dashboards
+use the revised NOAA/GHCN Gold summaries and recorded replay context.
+See the [demonstration guide](deliveries/04-workshop-4/DEMO_GUIDE.md).
 
-Semester project for **Data Analysis Programming (2026-II)**, Universidad Distrital
+Semester project for **Data Analysis Programming (2026-III)**, Universidad Distrital
 Francisco Jose de Caldas. Team 9: Kevin David Rincon Valencia (20232020356) and
 Pablo Garzon Gomez (20232020341).
 
@@ -39,47 +33,8 @@ not poll weather APIs or trigger the pipeline.
 
 ## Workshop 3 review package
 
-**Current revision, 24 November:** the reopened delivery follows the professor's
-updated EDA methods. The 10-page report, 16/6-cell executed notebooks, two HTML
-profiles and new 650/607 Airflow Gold run are in the [W3 delivery index](workshop_3/README.md).
-Fifty-five Linux tests pass without skips. The previous submitted revision is
-archived; this revision adds no W4 model/dashboard and makes no weather queries.
-
-
-**Post-submission verification, 23 November:** revised Bronze, Silver and Gold
-all succeeded in Docker/Airflow. Gold produced **650 governance / 607 storytelling
-rows**; **54 Linux tests passed without skips**, including the previously skipped
-Spark/PostGIS cases. The submitted PDF/package remain unchanged. Start with the
-[runtime evidence and W4 handoff](workshop_3/evidence/runtime_20261123/README.md).
-
-The local Airflow/PySpark Gold DAG now produces two real, verified summaries:
-650 governance rows and 607 monthly storytelling rows. Current Linux suites pass
-54 tests. See the [Workshop 3 index](workshop_3/README.md),
-[Gold contract](workshop_3/GOLD_CONTRACT.md),
-[executed Gold notebook](notebooks/04_gold_review.ipynb) and
-[demo guide](deliveries/03-workshop-3/DEMO_GUIDE.md).
-
-Start the same Compose stack, then enable/trigger `weather_gold_processing`.
-It uses Java 17/PySpark 3.5.7 in local[2] mode and a frozen register of 13 reviewed
-Silver exports as its baseline and includes newer checked files in `datalake_silver/`;
-it makes no weather requests. The weekly schedule rebuilds the historical snapshot.
-The latest real Airflow samples are in `workshop_3/samples/runtime_20261123/`;
-submitted samples remain in `workshop_3/samples/gold/`.
-The [Workshop 3 PDF](workshop_3/Workshop_3_Pipeline_Improvements_and_Gold_Layer_Report.pdf)
-and two executed notebooks are ready for team review. NWS ingestion now preserves
-revisions, quarantine, commit-safe state and candidate links; 12 additional tests
-pass. Saved replay loaded 238 alerts and 700 observations with unchanged reruns.
-Announced live validation returned zero active OK alerts and 903 KOKC observations.
-The incremental DAG's three replay tasks succeeded; it was left paused.
-See the [incremental contract](workshop_3/INCREMENTAL_CONTRACT.md).
-
-For offline reproduction after cloning, run
-`python scripts/workshop_3/restore_silver.py`: the small committed ZIP restores
-all 13 exact reviewed Silver exports without weather queries or overwriting
-different files. Then follow the demo guide. Team approval, operational
-activation, professor clarification, county assignment, CHI and dashboard remain
-open; technical tests do not establish delivery acceptance.
-Current branch: `feat/workshop-3-quality-gold`; no commit/push performed by the agent.
+See the [delivery index](workshop_3/README.md) for the weather quality analysis,
+[report](workshop_3/Workshop_3_Report.pdf), and revised PySpark Gold samples.
 
 ## Workshop 2 reference
 

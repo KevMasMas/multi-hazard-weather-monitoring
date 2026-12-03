@@ -21,9 +21,7 @@ STORY_KEY = ['source', 'station', 'period', 'event_type', 'severity_unit']
 GOV_FIELDS = GOV_KEY + ['value', 'numerator', 'denominator', 'method', 'status', 'batch_id']
 STORY_FIELDS = STORY_KEY + ['geographic_scope', 'record_count', 'measured_count',
     'mean_value', 'min_value', 'max_value', 'observed_dates', 'missing_point_count',
-    'precipitation_total_mm', 'batch_id', 'analysis_type', 'text_record_count',
-    'mean_sentiment_score', 'positive_count', 'neutral_count', 'negative_count',
-    'top_keywords_json']
+    'precipitation_total_mm', 'batch_id', 'analysis_type']
 EXTRA_FIELDS = {
     'ingestion_runs': ['source', 'run_id', 'started_at_utc', 'finished_at_utc',
         'rows_read', 'rows_accepted', 'rows_unchanged', 'rows_rejected',
@@ -139,27 +137,6 @@ def _validate_values(frames):
         raise GoldValidationError('fraction_out_of_range')
     if gov.loc[gov.status == 'available', 'value'].isna().any():
         raise GoldValidationError('available_metric_missing_value')
-    text = story[story.text_record_count.fillna(0) > 0]
-    cols = ['positive_count', 'neutral_count', 'negative_count']
-    if (text[cols].isna().any().any() or (text[cols] < 0).any().any()
-            or not (text[cols].sum(axis=1) == text.text_record_count).all()
-            or text.mean_sentiment_score.isna().any()
-            or (text.mean_sentiment_score.abs() > 1).any()
-            or (text.text_record_count > text.record_count).any()):
-        raise GoldValidationError('invalid_text_population')
-    for value in story.top_keywords_json.dropna():
-        try:
-            terms = json.loads(value)
-            if not isinstance(terms, list) or len(terms) > 5:
-                raise ValueError()
-            for term in terms:
-                if (set(term) != {'keyword', 'frequency', 'mean_keyword_sentiment'}
-                        or not isinstance(term['keyword'], str)
-                        or not isinstance(term['frequency'], int) or term['frequency'] <= 0
-                        or not -1 <= term['mean_keyword_sentiment'] <= 1):
-                    raise ValueError()
-        except (ValueError, TypeError, KeyError) as exc:
-            raise GoldValidationError('invalid_keyword_json') from exc
     for name, columns in EXTRA_FIELDS.items():
         if name in frames and set(frames[name]) != set(columns):
             raise GoldValidationError('context_fields_mismatch')
@@ -242,6 +219,15 @@ def _load(root, body, overrides=None):
                     raise GoldValidationError('required_field_null')
             frames[name] = frame
         _validate_values(frames)
+        # Older signed publications remain readable through the weather contract.
+        frames['storytelling'] = frames['storytelling'][STORY_FIELDS]
+        governance = frames['governance']
+        frames['governance'] = governance.loc[
+            ~governance.metric.str.startswith(('narrative_', 'text_length_'))].reset_index(drop=True)
+        if 'quality_policy' in frames:
+            policy = frames['quality_policy']
+            frames['quality_policy'] = policy.loc[
+                policy.metric.isin(frames['governance'].metric)].reset_index(drop=True)
         data_time = manifest.get('parent_gold_generated_at_utc', manifest['generated_at_utc'])
         return GoldSnapshot(batch_id=batch, schema_version=version,
             generated_at_utc=manifest['generated_at_utc'], manifest_sha256=digest(body),
@@ -269,7 +255,7 @@ def _load_portable(root, index_path, expected_index_sha256):
     if not {'manifest_sha256', 'outputs', 'dag_run_id'}.issubset(index):
         raise GoldValidationError('invalid_sample_index')
     # Original relative path is fixed by the W3 saved-sample contract.
-    original = 'workshop_3/samples/eda_20261124/gold_manifest.json'
+    original = index.get('sample_manifest_path', 'workshop_3/samples/eda_20261124/gold_manifest.json')
     manifest_body = read_bytes(contained(root, original))
     if digest(manifest_body) != index['manifest_sha256']:
         raise GoldValidationError('manifest_hash_mismatch')

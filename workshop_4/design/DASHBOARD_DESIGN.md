@@ -23,8 +23,7 @@ not an existing environment claim. Layout uses a 12-column Bootstrap grid at
 Narrower widths stack columns; avoid horizontal scrolling and use table paging.
 
 Background #F3F6FA, panel white, heading #17324D, primary series #0072B2, second
-series #E69F00. Tone: positive #009E73, neutral #777777, negative #D55E00, always
-with text labels/legend so color is not the only cue. Numeric axes start at zero
+series #E69F00. Use labels and legends alongside color. Axes start at zero
 for count/rate bars; temperature axes may use a clearly labeled appropriate
 range. Do not use 3D, decorative gauges, fake smooth trends or unlike-unit dual axes.
 These are proposed design tokens, not an assertion of audited accessibility.
@@ -62,21 +61,17 @@ Keep statewide reported events and station-only measurements visually distinct.
 
 - Header/context: project, Team 9, historical period, selected batch, Refresh and
   clear source coverage. Use plain English labels and visible units.
-- Cards S01-S04: reported NOAA records, station scope, actual narrative coverage
+- Cards S01-S04: reported NOAA records, station scope, measured-day coverage
   and an explicit current/county/CHI readiness message. Never a placeholder score.
 - Main row S05-S07: monthly event activity, separate GHCN temperature/rain view
   and source-volume small multiples. A station line is not Oklahoma-wide weather.
-- Text section S08-S10: guide-required three-category tone donut, weighted monthly
-  tone timeline and top-five keyword bars for one selected NOAA 2021 group.
-  Frequency bars can use associated tone color because the actual JSON includes
-  mean_keyword_sentiment. State the lexical interpretation and bounded corpus.
+- Seasonal context shows a year-by-month station calendar and matched-period rain totals.
 - S11 summary: a short template populated from the selected figures and limitations,
   not unsupported cause, prediction or advice.
 - S12 visible explanatory panel: predictive perspective and known limits, alongside
   a note that future monitoring priorities are not emergency recommendations.
 
 Wireframe boxes combine some adjacent charts to show hierarchy. Implementation
-must provide each mapped chart (including a distinct tone timeline) in the actual
 layout, using subpanels/tabs where needed. Do not treat a box label as implemented
 coverage or use this design PNG as evidence of a working chart.
 
@@ -100,9 +95,8 @@ No forecast card, extrapolated future line, model score or trained-model claim.
 2. Refresh: manual button first; show progress/last-good identity. Replace both
    frames only after validation, update filter options, reset invalid selections.
 3. Source/date controls: source affects compatible panels; dates affect only
-   time-grained metrics. Panel subtitles explain independent quality/text scopes.
-4. A source with no matching variable disables that choice; years without text
-   display "No narrative coverage for this selection" rather than neutral tone.
+   time-grained metrics. Panel subtitles explain independent weather and quality scopes.
+4. A source with no matching variable disables that choice. Missing coverage stays visible.
 5. Empty selection is not source outage; unavailable scale is not zero outliers;
    failed checksum/schema is not ordinary no-data. Render separate messages.
 6. Historical context, predictive limit and source annotations remain visible
@@ -120,7 +114,6 @@ No forecast card, extrapolated future line, model score or trained-model claim.
   detail tables paginate/scroll within their region as appropriate.
 - Chart units, source scopes and date semantics survive filtering and refresh.
 - Source-volume comparison does not equate unlike populations or sum magnitudes.
-- Tone counts/weighted trend and keyword frequency/order match the mapped Gold.
 - Predictive text and historical-only limitations are present in the functional app.
 - Capture runtime screenshots only after the actual pipeline and app checks pass.
 

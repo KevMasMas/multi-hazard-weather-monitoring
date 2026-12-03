@@ -90,7 +90,7 @@ This file is the durable context for Team 9's semester project. Update it when t
 ## Identity
 
 - Course: Data Analysis Programming
-- Semester: 2026-II
+- Semester: 2026-III
 - Institution: Universidad Distrital Francisco Jose de Caldas
 - Team: 9 (the only two-person team)
 - Students: Pablo Garzon Gomez (20232020341) and Kevin David Rincon Valencia (20232020356)

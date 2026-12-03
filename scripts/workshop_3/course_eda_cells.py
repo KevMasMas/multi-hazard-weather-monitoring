@@ -39,7 +39,7 @@ Run using the separate `requirements-workshop3-eda.in` environment; this noteboo
 does not install packages or run weather requests.'''
         if cell.cell_type=='code' and source.startswith('from pathlib import Path'):
             cell.source=source.replace('import math','import math\nimport numpy as np\nfrom scipy import stats as sp_stats')
-            cell.source=cell.source.replace('root / "workshop_3/evidence"','root / "workshop_3/evidence/eda_20261124"')
+            cell.source=cell.source.replace('root / "workshop_3/evidence"','root / "data/curated/weather_eda_review"')
             cell.source=cell.source.replace('frames, hashes = [], {}','frames, hashes = [], {}\nfrozen_register_path = root / "workshop_3/evidence/silver_review.json"\nfrozen_register_sha256 = hashlib.sha256(frozen_register_path.read_bytes()).hexdigest().upper()')
         if cell.cell_type=='markdown' and source.startswith('## 5. Decisions'):
             continue
@@ -51,8 +51,6 @@ does not install packages or run weather requests.'''
             cell.metadata['report_figure']='quality_1'
         if cell.cell_type=='code' and 'One-station seasonal context' in source:
             cell.metadata['report_figure']='quality_2'
-        if cell.cell_type=='code' and 'Selected narrative length' in source:
-            cell.metadata['report_figure']='quality_3'
         result.append(cell)
         if cell.cell_type=='code' and 'Verified exports:' in source:
             result.extend([
@@ -196,7 +194,7 @@ database IDs. Duplicate warnings in that projection do not define source identit
 Open the saved HTML reports; findings still require a source-aware decision.'''),
         code('''from ydata_profiling import ProfileReport
 from IPython.display import FileLink
-profile_dir = root / "workshop_3/profiling"
+profile_dir = root / "data/curated/weather_eda_review/profiling"
 profile_dir.mkdir(parents=True, exist_ok=True)
 station_profile = ProfileReport(
     wide.reset_index(), title="GHCN USW00013967 - daily Silver quality, 2021-2025",

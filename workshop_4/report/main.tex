@@ -40,16 +40,15 @@ independent of a chart or stylesheet CDN.
 On 28 November 2026, registered NOAA and GHCN captures were reprocessed through
 Bronze and Silver, followed by a successful two-task Airflow Gold run. PySpark
 consolidated \SnapshotRows{} exported rows into \UniqueRecords{} unique source
-records, retaining \GovernanceRows{} governance and \StoryRows{} storytelling
-summaries. The added publication task then produced the context Parquet tables
-needed by the interfaces. Both live browser interfaces changed from the previous
-W3 batch to \GoldRun{} after manual refresh.
+records. The publication task produced the context Parquet tables needed by the
+interfaces. The revised views use \GovernanceRows{} weather governance rows and
+\StoryRows{} storytelling rows derived from that recorded batch, \GoldRun{}.
 
-The current application test suite passes \TestsPassed{} tests without skips.
+The revised application and numerical comparison tests are recorded with the resubmission evidence.
 A fresh local Git clone with the current working files also passes the
 application suite without copying ignored datasets or environments. Execution
 evidence separates the presentation batch from the isolated reproduction test.
-The delivery includes real screenshots, this report, editable LaTeX, visual
+The 2 December revision includes updated dashboard captures, this report, editable LaTeX, visual
 documentation in HTML, and the original classroom-style YData Profiling reports.
 
 \textbf{Scope.} These are historical analytical dashboards, not a live regional
@@ -74,13 +73,10 @@ filters, freshness/completeness and optional evidence export. This delivery
 supports source/time/type filtering, historical context, batch traceability and
 quality review; it does not claim all regional/current stories are complete.
 
-The workshop template describes opinion data from an API and a scraper, whereas
-the assigned project uses NOAA Storm Events, GHCN-Daily and NWS
-\cite{project}. We retain the requested dashboard architecture and show
-lexical tone/keywords only for the actual registered NOAA narratives. A
-NOAA/GHCN volume comparison is available; it is not a claim to implement a
-two-source public-opinion sentiment comparison. These narrative labels measure
-neither meteorological severity nor public opinion.
+The assigned project uses NOAA Storm Events, GHCN-Daily and NWS
+\cite{project}. The dashboards implement the workshop architecture for these
+weather sources. The business view compares reported activity and measured
+conditions, and the governance view shows coverage and processing checks.
 
 \section{Technical architecture and integration adjustments}
 \begin{figure}[htbp]
@@ -126,8 +122,7 @@ is disabled. No weather network request was made.
 Both applications call \path{dashboard/data.py}. The loader checks the manifest
 identity checksum, schema version and roles, relative path containment, physical
 types/columns, file hashes, row counts, required values, same batch identity and
-unique aggregation keys. It reconciles source counts and narrative populations,
-and checks keyword JSON and context semantics before exposing a snapshot.
+unique aggregation keys. It reconciles source counts and checks context semantics before exposing a snapshot.
 The checksum is a reproducibility mechanism, not an authenticated signature.
 
 The default now selects the latest complete publication under the configured
@@ -183,6 +178,8 @@ incomplete KOKC coverage remain visible; policy provenance accompanies limits. \
 \end{longtable}}
 
 \subsection{Quality thresholds and unavailable states}
+The original browser and Airflow receipts remain dated evidence. The 2 December browser captures use the verified weather-only Parquet files, preserving the recorded batch and proportional metrics.
+
 Two configured limits represent existing technical invariants: canonical
 duplicate-key fraction must be at most 0 and structural-schema compliance
 fraction must be at least 1. They follow the implemented canonical uniqueness
@@ -203,9 +200,9 @@ The large expected timestamp/date null fractions are not automatically errors.}
 \end{figure}
 
 \section{Storytelling dashboard}
-\subsection{Narrative layout and user-story coverage}
+\subsection{Business layout and user-story coverage}
 The functional interface proceeds from overview cards to historical activity,
-station context, source comparisons, narrative text and limitations. Titles use
+station context, source comparisons and limitations. Titles use
 plain language and each chart identifies its source and unit/window. NOAA
 reported event records and GHCN station measurements have different populations;
 they are not combined into a common severity total.
@@ -218,29 +215,21 @@ not independent storms; statewide reporting scope. \\
 Station context & GHCN monthly TMAX/TMIN mean\_value or PRCP total & One station,
 USW00013967. Temperature means and rain totals retain their physical units. \\
 Source comparison & Separate monthly source record counts & Explains coverage
-and volume; does not measure relative hazard intensity or two-source sentiment. \\
-Tone distribution & Sum positive/neutral/negative counts & Three-category donut
-for the actual 1,324 registered NOAA 2021 narratives only. \\
-Tone trend & Sum(score $\times$ text count) / sum(text count) & Population-weighted
-monthly lexical score; months without text are unavailable, not neutral. \\
-Top keywords & Stored top five in one month/type/unit group & Sort by frequency
-with deterministic ties. Color uses the stored associated lexical score;
-truncated group lists cannot establish an exact global corpus ranking. \\
+and volume; does not measure relative hazard intensity. \\
 Summary and limits & Deterministic wording from visible figures & Descriptive
 context, source coverage and explicit predictive/monitoring limitations. \\
 \bottomrule
 \end{longtable}}
 
-The actual tone labels are 445 positive, 456 neutral and 423 negative, totaling
-1,324 narratives. Labels retain the W3 VADER convention with boundaries
-$\pm0.05$. They concern language in official narratives, not risk, public
-sentiment or confirmed causal explanation. The keyword selector retains a valid
-group after filtering; it resets only when that group becomes unavailable.
+For April--June 2025, NOAA reports 1,320 records across Oklahoma. Hail leads
+the ranking with 675. The station measured 650.5 mm in those months, compared
+with 271.7 mm in the same months of 2024. Both periods contain 91 observed
+days. The event-type filter affects NOAA counts. The rainfall comparison and
+calendar use the station's own measurements.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.84\textwidth]{assets/station_context.png}
-\caption{Actual station-only temperature context. The curve is a historical
-monthly mean, not a forecast or an Oklahoma-wide measurement.}
+\caption{Actual station-only temperature context. The curve shows monthly rainfall totals for the selected station and period.}
 \end{figure}
 
 \subsection{Four analytical perspectives}
@@ -268,18 +257,15 @@ The applications follow the instructor's audience-specific narrative and
 layout-first approach \cite{visualization}. A local CSS grid prioritizes
 overview cards, then comparisons, then methods and evidence. Cards use readable
 numbers; tables paginate instead of extending the whole page horizontally.
-Bar charts show rates/counts, lines show temporal observations, and the donut
-is limited to three categories. No 3D effects or mixed-unit severity axis is used.
+Bar charts show rates and counts. Lines show change through time, and the Cividis calendar compares observed months and years. No 3D effects or mixed-unit severity axis is used.
 
-NOAA and GHCN retain consistent blue/orange source encodings. Text tone uses
-green, gray and red-orange with labels and legends, so meaning does not depend
-on color alone. Source annotations, descriptive headings, axes, units and hover
+NOAA and GHCN use source labels, units and distinct colors throughout. Source annotations, descriptive headings, axes, units and hover
 context accompany charts. Variable controls reset incompatible positive-rain
 populations; month-of-year selection is reserved for calendar-month statistics.
 
 Manual refresh validates a full publication before swapping the cached snapshot.
 Valid filter selections are retained; invalid options are reset. Empty selection,
-no text coverage, undefined scale, checksum/schema failure and unavailable
+incomplete coverage, undefined scale, checksum/schema failure and unavailable
 current conditions have distinct messages. Both interfaces were browser-reviewed
 at 1920$\times$1080 without page-level horizontal overflow. This is a practical
 layout check, not a formal accessibility certification.
@@ -323,7 +309,7 @@ volumes. Two partitions were reprocessed: NOAA Oklahoma 2021 and GHCN station
 zero new accepted records and zero rejected records in these repetitions.
 Thus the new exported snapshots do not imply new physical events.
 
-The subsequent Gold run \GoldRun{} succeeded at its first attempt for both
+The original Gold run \GoldRun{} succeeded at its first attempt for both
 tasks. It published \SnapshotRows{} snapshot rows, \UniqueRecords{} unique source
 records and \RepeatedRows{} repeated export rows, then \RunAudits{} selected
 ingestion-audit rows, two replay-state rows and 25 policy rows. All demonstrated
@@ -332,31 +318,26 @@ DAGs were paused after verification. Full task timestamps, identifiers, counts, 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\textwidth]{assets/airflow_run.png}
 \caption{Actual Airflow run-list excerpt with the current successful W4 Gold run.
-The original full screenshot remains in the visual documentation; earlier failures
-belong to historical runs and are not hidden or reclassified.}
+The original full screenshot is preserved in the dated evidence folder.}
 \end{figure}
 
-The browser evidence records both interfaces before and after Refresh: they
-changed from the W3 batch to this exact W4 run identifier. Refresh does not query
+The revised captures show both applications using the weather-only projection of this recorded Gold batch. Refresh does not query
 weather services. The publication generated by Airflow and the one loaded by
-the applications share a batch and validated manifest. The integration command
+the applications share a batch identity and have separate validated manifests. The integration command
 sequences historical stages before Gold; a fully autonomous cross-DAG
 Silver-to-Gold trigger is not claimed.
 
 \subsection{Tests and reproduction}
 The isolated Windows/Python 3.12 dashboard environment uses Dash 3.2.0, Plotly
 6.3.0, Dash Bootstrap Components 2.0.4, Pandas 2.3.3 and PyArrow 18.1.0.
-The 30-distribution pinned installation passed \path{pip check}. Current W4
-regression tests pass \TestsPassed{} cases with zero failures, errors or skips,
+The 30-distribution pinned installation passed \path{pip check}. The revised suite passes 50 Workshop 4 regression tests and seven business calculation tests,
 covering data loading/publication, calculations, real Dash callback POSTs,
 filters, refresh failure/recovery, local assets and registered HTML reports.
 The Airflow context task also succeeded with its existing Pandas 2.1.4 stack.
 
-A fresh local clone plus an overlay of the authorized uncommitted work passed
-the same \TestsPassed{} application tests, excluding ignored datasets, database
-state, secrets and environment directories. It reused the prepared dependency
-environment independently of production data. All ten
-registered W3 delivery-artifact hashes remain unchanged.
+The earlier fresh clone passed its dated test suite without copying ignored
+datasets, database state, secrets or virtual environments. The resubmitted
+outputs are registered with their own hashes.
 
 \subsection{Isolated clean-state rehearsal}
 A second local source clone was tested with its own Compose project, loopback
@@ -365,8 +346,8 @@ captures and the reviewed Silver baseline were restored offline using the README
 commands; ignored production data, environments and secrets were not copied.
 The source paths accepted 1,324 NOAA and 1,095 GHCN records into the empty database,
 with zero unchanged and zero rejected records. The manual Gold run
-\path{w4_integration_gold_20261128T172301} succeeded, producing 650 governance
-and 607 storytelling rows and reconciling to 19,039 unique source records.
+\path{w4_integration_gold_20261128T172301} succeeded, producing the historical weather summaries
+and reconciling to 19,039 unique source records.
 Its 24,972 snapshot rows and 5,933 repeated exports belong to this isolated
 rehearsal, not to the main dashboard batch. The application suite also passed
 58 tests in that source clone. The existing built container image and prepared
@@ -406,15 +387,11 @@ weather. The analytical boundary remains explicit:
 statewide exposure.
 \item No current NWS Gold, validated CHI, current anomaly comparison or geographic
 allocation is fabricated to fill the functional interface.
-\item Narrative analysis is limited to registered NOAA 2021 text. The NOAA/GHCN source comparison measures record volume; tone charts apply to
-NOAA narratives only. GHCN numerical measurements have no comparable sentiment
-field, so a two-source sentiment comparison is not defined.
 \item Two technical invariant limits are defined; acceptable null/outlier-rate
 thresholds are not invented. Technical schema compliance is not full domain QC.
 \item Operational source freshness is not inferred from replay state, context
 publication time or a successful historical backfill.
-\item Record-level drill-down, exact global keywords and final-project database
-database queries are not provided by these aggregate Parquet views.
+\item Record-level drill-down and direct database queries are not provided by these aggregate Parquet views.
 \end{itemize}
 These boundaries define the delivered analytical product and its valid interpretation. No claim of forecasting hazards, official warning
 status or unrecorded professor/team acceptance is made.

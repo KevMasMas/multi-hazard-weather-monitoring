@@ -1,10 +1,13 @@
 """Audience-specific views; only validated Gold frames enter these functions."""
+from calendar import month_abbr
+
 from dash import html
 import pandas as pd
 import plotly.graph_objects as go
 
-from dashboard.analytics import (SOURCE_LABELS, TONE_COLORS, quality_cards, select_months,
-                                station_series, tone_summary, selected_keywords)
+from dashboard.analytics import (SOURCE_LABELS, event_type_ranking, quality_cards,
+                                  select_months, station_month_grid,
+                                  station_period_comparison, station_series)
 from dashboard.components import (COLORS, context, empty_figure, figure_base, graph,
                                   metric, number, panel, table)
 
@@ -107,78 +110,171 @@ def governance_view(snapshot, error, sources, field, start, end, variable, popul
     return html.Div(sections)
 
 
-def storytelling_view(snapshot, error, start, end, event_type, variable, keyword_key):
+STATION_TITLES = {
+    'TMAX': 'Mean daily high',
+    'TMIN': 'Mean daily low',
+    'PRCP': 'Accumulated precipitation',
+}
+STATION_COLORS = {'TMAX': '#B95313', 'TMIN': '#5F4795', 'PRCP': '#006B83'}
+
+
+def ranking_figure(ranking, event_type):
+    if ranking.empty:
+        return empty_figure('No NOAA reports in these months')
+    colors = [COLORS[0] if event_type in ('__all__', event) else '#8495A6'
+              for event in ranking.event_type]
+    labels = [f'{event} • selected' if event == event_type else event for event in ranking.event_type]
+    fig = go.Figure(go.Bar(x=ranking.record_count.tolist(), y=labels, orientation='h',
+                           marker_color=colors, text=ranking.record_count.map('{:,}'.format).tolist(),
+                           textposition='auto', hovertemplate='%{y}<br>%{x:,} records<extra></extra>'))
+    figure_base(fig, '', 'NOAA Storm Events · all types in the selected months')
+    fig.update_xaxes(title='Reported records', rangemode='tozero', tickformat=',d')
+    fig.update_yaxes(autorange='reversed', automargin=True)
+    return fig
+
+
+def station_calendar_figure(story, variable):
+    months = story[story.source == 'ghcn_daily'].period
+    if months.empty:
+        return empty_figure('No station history available')
+    grid = station_month_grid(story, months.min(), months.max(), variable)
+    if grid.empty or grid.isna().all().all():
+        return empty_figure('No complete station months available')
+    unit = 'mm' if variable == 'PRCP' else '°C'
+    values = grid.astype(object).where(grid.notna(), None).values.tolist()
+    years = [str(year) for year in grid.index]
+    fig = go.Figure(go.Heatmap(
+        x=[month_abbr[int(month)] for month in grid.columns], y=years, z=values,
+        colorscale='Cividis', zmin=0 if variable == 'PRCP' else None, xgap=2, ygap=2,
+        colorbar=dict(title=unit, thickness=12),
+        hoverongaps=False, hovertemplate=f'%{{x}} %{{y}}<br>%{{z:.1f}} {unit}<extra></extra>',
+    ))
+    figure_base(fig, 'Year', 'GHCN-Daily · USW00013967')
+    fig.update_xaxes(title='Calendar month', type='category', dtick=1, tickangle=0)
+    fig.update_yaxes(type='category', autorange='reversed', dtick=1)
+    fig.update_layout(plot_bgcolor='#e8edf2')
+    return fig
+
+
+def station_cards(comparison, variable):
+    unit = 'mm' if variable == 'PRCP' else '°C'
+    current = comparison['current']
+    observed = comparison['current_observed_days']
+    expected = comparison['current_expected_days']
+    status = comparison['status']
+    current_note = 'Will Rogers station · USW00013967'
+    if observed and observed < expected:
+        current_note += ' · partial coverage'
+    value = 'Unavailable' if current is None else f'{current:,.1f} {unit}'
+    if status == 'ok':
+        delta = f'{comparison["delta"]:+,.1f} {unit}'
+        reference = (f'{comparison["reference_start"]} to {comparison["reference_end"]} '
+                     f'· {comparison["reference"]:,.1f} {unit}')
+        if comparison['percent_delta'] is not None:
+            reference += f' · {comparison["percent_delta"]:+.1f}%'
+        elif variable == 'PRCP':
+            reference += ' · percentage unavailable at 0 mm'
+    else:
+        delta = 'Unavailable'
+        reference = {
+            'overlapping_reference': 'Choose up to 12 months for a separate prior-year reference.',
+            'unavailable_current': 'No station measurements in the selected months.',
+            'incomplete_current': 'The selected months have gaps in station coverage.',
+            'unavailable_reference': 'The same months one year earlier are outside the available coverage.',
+            'incomplete_reference': 'The same months one year earlier have gaps in station coverage.',
+        }.get(status, 'A comparable period is unavailable.')
+    coverage = f'{observed:,} / {expected:,}' if expected else 'Unavailable'
+    return [
+        metric(STATION_TITLES[variable], value, current_note),
+        metric('Change from the same months last year', delta, reference),
+        metric('Station days measured', coverage, 'Selected variable · measured / calendar days'),
+    ]
+
+
+def storytelling_view(snapshot, error, start, end, event_type, variable):
     if snapshot is None:
         return no_data(error)
+    if not start or not end or start > end:
+        return html.Div([context(snapshot, error),
+                         html.P('Select a valid range of observation months.', className='alert')])
+
     story = snapshot.frame('storytelling')
     selected = select_months(story, start, end)
     noaa = selected[selected.source == 'noaa_storm_events']
     if event_type != '__all__':
         noaa = noaa[noaa.event_type == event_type]
-    station = station_series(story, start, end, variable)
-    text, tone_counts, trend = tone_summary(story, start, end, event_type)
-    terms = selected_keywords(text, keyword_key)
-    events = noaa.groupby('period', as_index=False).record_count.sum()
-    events['source'] = 'noaa_storm_events'
-    event_fig = source_lines(events, 'record_count', 'Reported event records',
-                             'Source: NOAA Gold · statewide records, not independent storms')
-    station_fig = empty_figure('No station data for this selection')
-    if len(station):
-        station_fig = go.Figure(go.Scatter(x=station.period, y=station.value, mode='lines+markers',
-            line_color=COLORS[1], name=variable))
-        figure_base(station_fig, f'{variable} ({station.unit.iloc[0]})', 'Source: GHCN Gold · USW00013967 only')
-    comparison = selected.groupby(['source', 'period'], as_index=False).record_count.sum()
-    comp_fig = source_lines(comparison, 'record_count', 'Source records',
-                            'Source: weather Gold · different populations, not relative hazard intensity')
-    donut = empty_figure('No narrative coverage for this selection')
-    tone_fig = empty_figure('No narrative coverage for this selection')
-    if not text.empty:
-        donut = go.Figure(go.Pie(labels=list(tone_counts), values=list(tone_counts.values()), hole=.6,
-            marker_colors=[TONE_COLORS[t] for t in tone_counts], textinfo='label+percent',
-            hovertemplate='%{label}: %{value} narratives<extra></extra>'))
-        figure_base(donut, '', 'Source: registered 2021 NOAA narrative Gold · lexical tone only')
-        tone_fig = go.Figure(go.Scatter(x=trend.period, y=trend.score, mode='lines+markers',
-            customdata=trend[['text_records']], line_color=COLORS[0],
-            hovertemplate='%{x}<br>Score %{y:.3f}<br>%{customdata[0]} narratives<extra></extra>'))
-        figure_base(tone_fig, 'Weighted mean lexical score', 'Source: narrative Gold · weighted by text_record_count')
-        tone_fig.update_yaxes(range=[-1, 1])
-    keyword_fig = empty_figure('Choose an available single narrative group')
-    if not terms.empty:
-        keyword_fig = go.Figure(go.Bar(y=terms.keyword, x=terms.frequency, orientation='h',
-            marker_color=terms.tone.map(TONE_COLORS), customdata=terms[['tone', 'mean_keyword_sentiment']],
-            hovertemplate='%{y}: %{x} occurrences<br>%{customdata[0]} · score %{customdata[1]:.3f}<extra></extra>'))
-        figure_base(keyword_fig, 'Keyword', 'Source: narrative Gold · exact top five within selected group only')
-        keyword_fig.update_xaxes(title='Token occurrences', rangemode='tozero')
-        keyword_fig.update_yaxes(autorange='reversed')
+    event_label = 'All reported types' if event_type == '__all__' else event_type
     count = int(noaa.record_count.sum())
-    summary = (f'In {start} to {end}, the selected NOAA view contains {count:,} reported event records. '
-        f'The selected narrative view covers {int(text.text_record_count.sum()):,} texts. '
-        'Station measurements describe USW00013967 only. These views show historical patterns and '
-        'associations; they do not establish causes, present-day conditions or forecasts.')
-    return html.Div([context(snapshot, error),
-        html.Div([metric('NOAA reported records', number(count) if len(noaa) else 'No matching data', 'Selected months and event type'),
-            metric('Station scope', 'USW00013967', f'{variable} · station-only measurements'),
-            metric('Narratives in selection', number(int(text.text_record_count.sum())) if len(text) else 'Unavailable', 'Registered NOAA 2021 text only'),
-            metric('Analysis scope', 'Historical', 'NOAA records and USW00013967 station measurements')], className='metrics'),
-        html.Div([panel('What was reported over time?', [graph(event_fig, 'event-chart')],
-                        f'{start} to {end} · {event_type if event_type != "__all__" else "all available NOAA types"}'),
-                  panel('Station measurements through the observed years', [graph(station_fig, 'station-chart')],
-                        'Temperature: monthly mean. Rain: monthly reported precipitation total.')], className='two-columns'),
-        panel('How do the source record volumes compare?', [graph(comp_fig, 'source-chart')],
-              'Both sources · selected months; NOAA event-type filter does not alter this source-coverage comparison.'),
-        html.Div([panel('Tone of official event narratives', [graph(donut, 'tone-donut')],
-                        'Positive / neutral / negative words do not measure weather severity or public opinion.'),
-                  panel('How does narrative tone vary by month?', [graph(tone_fig, 'tone-trend')],
-                        'Only groups with actual text; months without text are unavailable, not neutral.')], className='two-columns'),
-        panel('Which words appear in the selected narrative group?', [graph(keyword_fig, 'keyword-chart')],
-              'Single month/type/unit group · color indicates associated lexical tone: green positive, gray neutral, red-orange negative.'),
-        panel('What do these observations tell us?', [html.P(summary), html.P(
-            'Review source coverage, unusual observations and missing components before interpreting patterns. '
-            'No automated emergency recommendation is generated.')], 'Descriptive context and exploratory diagnostic interpretation.'),
-        panel('Predictive perspective and limitations', [html.P(
-            'This system does not forecast future weather hazards. Historical seasonal patterns provide context '
-            'for interpreting observed conditions. Historical patterns are not forecasts. No trained prediction '
-            'model or operational warning is represented in these views.'),
-            html.P('The displayed results cover recorded historical observations. Station averages describe '
-                     'USW00013967; these aggregate views do not calculate county risk, a Compound Hazard Index '
-                     'or live-condition anomalies.')])])
+    comparison = station_period_comparison(story, start, end, variable)
+    ranking = event_type_ranking(story, start, end)
+
+    months = pd.period_range(start, end, freq='M').astype(str)
+    month_ticks = dict(type='date', tick0=f'{start}-01', tickformat='%b %Y',
+                       dtick='M1' if len(months) <= 12 else 'M6')
+    events = noaa.groupby('period').record_count.sum().reindex(months)
+    # A missing monthly aggregate does not establish a zero for the selected event type.
+    event_fig = empty_figure('No NOAA reports for this selection')
+    if not noaa.empty:
+        event_fig = go.Figure(go.Bar(x=months.tolist(), y=events.tolist(), marker_color=COLORS[0],
+                                      hovertemplate='%{x}<br>%{y:,} records<extra></extra>'))
+        figure_base(event_fig, 'Reported records', 'NOAA Storm Events · Oklahoma')
+        event_fig.update_xaxes(title='Event month', **month_ticks)
+        event_fig.update_yaxes(rangemode='tozero', tickformat=',d')
+
+    station = station_series(story, start, end, variable)
+    unit = 'mm' if variable == 'PRCP' else '°C'
+    station_name = 'Monthly precipitation' if variable == 'PRCP' else STATION_TITLES[variable]
+    station_fig = empty_figure('No station data for this selection')
+    if not station.empty:
+        values = station.set_index('period').value.reindex(months)
+        station_fig = go.Figure(go.Scatter(
+            x=months.tolist(), y=values.tolist(), mode='lines+markers', name=station_name,
+            line_color=STATION_COLORS[variable], connectgaps=False,
+            hovertemplate=f'%{{x|%b %Y}}<br>%{{y:.1f}} {unit}<extra></extra>'))
+        figure_base(station_fig, f'{station_name} ({unit})', 'GHCN-Daily · USW00013967')
+        station_fig.update_xaxes(title='Observation month', **month_ticks)
+        if variable == 'PRCP':
+            station_fig.update_yaxes(rangemode='tozero')
+
+    volume = selected.groupby(['source', 'period'], as_index=False).record_count.sum()
+    source_chart = source_lines(volume, 'record_count', 'Source records', 'Weather Gold · reported record volumes')
+    reported = f'{count:,} reported event records' if count else 'No matching reports in Gold'
+    return html.Div([
+        context(snapshot, error) if error else None,
+        html.Div([html.H2(f'{start} to {end}'), html.Span('Historical observations', className='status-badge')],
+                 className='business-selection'),
+        html.Div([metric('NOAA reported records', number(count) if count else 'Unavailable', event_label),
+                  *station_cards(comparison, variable)], className='metrics'),
+        html.Section([
+            html.H2('What was reported in Oklahoma?'),
+            html.P(f'{reported} · {event_label}. A storm can generate multiple source records.',
+                   className='business-caption'),
+            html.Div([
+                panel('Reported activity by month', [graph(event_fig, 'event-chart')],
+                      'Months without a matching report have no bar.'),
+                panel('Most reported event types', [graph(ranking_figure(ranking, event_type), 'event-ranking')],
+                      'Up to eight types across all NOAA reports in the selected months.'),
+            ], className='two-columns'),
+        ], className='business-section'),
+        html.Section([
+            html.H2('What did the station measure?'),
+            html.P('Will Rogers station · USW00013967. These readings describe the station site.',
+                   className='business-caption'),
+            html.Div([
+                panel('Station measurements by month', [graph(station_fig, 'station-chart')],
+                      'Observed totals for rain and means of daily values for temperature.'),
+                panel('Seasonal context across years', [graph(station_calendar_figure(story, variable),
+                                                            'station-heatmap')],
+                      'Full station history for the selected variable. Blank cells have incomplete or unavailable coverage.'),
+            ], className='two-columns'),
+        ], className='business-section'),
+        panel('How should we interpret these results?', [
+            html.P('NOAA reports statewide activity. GHCN measurements provide local context for the station. '
+                   'Use coverage and comparable months when investigating unusual readings.'),
+            html.P('Historical patterns are not forecasts. Refer to official NWS products for current conditions and alerts.'),
+        ], class_name='business-interpretation'),
+        html.Details([html.Summary('Source coverage and Gold publication'),
+                      panel('Source record volumes', [graph(source_chart, 'source-chart')],
+                            'The two sources count different record types. This chart follows the month filters.'),
+                      context(snapshot, None)], className='panel business-detail'),
+    ])
