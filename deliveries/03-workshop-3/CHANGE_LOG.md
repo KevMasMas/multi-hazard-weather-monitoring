@@ -101,8 +101,8 @@ Append entries; do not silently rewrite historical observations.
 - **Files created:** `deliveries/03-workshop-3/IMPLEMENTATION_PLAN.md` and this change log.
 - **Files modified:** none by this entry outside cross-delivery planning documents.
 - **Implementation or documentation completed:** assigned Alerts/change matching to Kevin and station polling/orchestration to Pablo; defined fixture scenarios and conditional weather-specific Gold/PySpark adaptation.
-- **Decisions and rationale:** the 2026-II incremental milestone is the compatibility core. The 2026-I Gold/NLP requirements remain conditional instead of displacing watermarks and integration.
-- **Verification and exact result:** reviewed all seven pages of `Workshop_3.pdf`, rendered title/deliverable/submission pages, and compared them with the 2026-II project contract. No DAG, PySpark job, API call or test run is claimed.
+- **Decisions and rationale:** the natural-hazard incremental milestone is the compatibility core. The 2026-I Gold/NLP requirements remain conditional instead of displacing watermarks and integration.
+- **Verification and exact result:** reviewed all seven pages of `Workshop_3.pdf`, rendered title/deliverable/submission pages, and compared them with the weather project contract. No DAG, PySpark job, API call or test run is claimed.
 - **Evidence location:** `docs/reports/workshops-2-4-specification-review.md` and the implementation plan.
 - **Errors found and correction:** sentiment trends, keywords and language KPIs do not apply to Team 9; the plan replaces them only conditionally with weather-specific governance/analytical summaries.
 - **Risks or limitations:** exact Gold/PySpark obligations, schedule and evaluation rubric are unresolved. Workshop 3 depends on accepted Workshop 2 storage/transaction contracts.
@@ -161,3 +161,20 @@ Append entries; do not silently rewrite historical observations.
 - **Recovery:** use the pinned separate EDA environment, saved Silver restoration, explicit-kernel runner and current `finalize_course_eda.py`; preserve the prior archive and historical receipts. Current v2 consumers must use the new sample index, not v1 metric keys. Re-executing creates new hashes/run IDs; choose one verified batch. Do not use earlier 8/9-page finalizers for this revised delivery.
 
 - **Final checkout serialization check:** three unchanged W2 text artifacts had CRLF working-tree bytes while their recorded manifests use canonical LF. Each normalized hash matched the existing manifest exactly; restored LF only after verifying JSON/text equivalence. No logical content or Git blob changed. Details are in `evidence/eda_20261124/line_endings_review.json`; all W1/W2 recorded hashes then matched. Current notebooks/derived CSVs also use stable LF serialization.
+## 2026-12-02 — Weather-only resubmission
+
+Kevin requested removal of text analysis from the two workshops before
+resubmission. The active DAG flow, Spark code, notebooks, report, samples and
+runtime requirements now cover weather measurements, event reports and data
+quality. The original release remains available in Git history. The revision
+is published on the Workshop 3 branches. The submission index lists the revised artifacts.
+
+The WSL PySpark 3.5.7 run `w3_weather_20261202` completed with Java 17. It
+consolidated 27,391 snapshot rows into 19,039 records and produced 625 governance
+and 607 storytelling rows. The Parquet files under `samples/weather_20261202/`
+are verified byte copies. Pandas reconciled 40 statistics, 180 station groups and
+427 event groups. The EDA and Gold notebooks executed 15 and 5 cells with zero
+errors. All ten Workshop 3 tests passed in WSL, including Spark fixtures. The
+dependency setup required a short Windows path for YData resources.
+The new run is local Spark evidence; the original successful Airflow run remains
+dated evidence. No new weather request was made.

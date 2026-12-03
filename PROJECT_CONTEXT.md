@@ -1,5 +1,8 @@
 # Project Context
 
+The current Workshop 3 resubmission is documented in `workshop_3/README.md`.
+The 2 December 2026 revision uses weather-only quality checks and Gold summaries.
+
 ## Reopened W3 delivery and selected course methods - 2026-11-24
 
 Kevin reported extra submission time and authorized revision using the latest
@@ -66,7 +69,7 @@ This file is the durable context for Team 9's semester project. Update it when t
 ## Identity
 
 - Course: Data Analysis Programming
-- Semester: 2026-II
+- Semester: 2026-III
 - Institution: Universidad Distrital Francisco Jose de Caldas
 - Team: 9 (the only two-person team)
 - Students: Pablo Garzon Gomez (20232020341) and Kevin David Rincon Valencia (20232020356)

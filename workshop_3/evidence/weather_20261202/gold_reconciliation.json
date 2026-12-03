@@ -1,0 +1,27 @@
+{
+  "manifest": "workshop_3/samples/weather_20261202/manifest.json",
+  "manifest_sha256": "B83C3470E130B4E0D7B306D6ED1E5A29EB665A1E8166C229D1A8566F66781B5F",
+  "counts": {
+    "snapshot_rows": 27391,
+    "unique_business_records": 19039,
+    "source_counts": {
+      "noaa_storm_events": 13561,
+      "ghcn_daily": 5478
+    },
+    "repeated_snapshot_rows": 8352
+  },
+  "gold_rows": {
+    "governance": 625,
+    "storytelling": 607
+  },
+  "matching_pandas_shape_statistics": 40,
+  "matching_station_month_groups": 180,
+  "matching_storm_month_type_unit_groups": 427,
+  "output_hashes_verified": true,
+  "unique_gold_keys": true,
+  "source_record_totals_reconciled": true,
+  "no_temperature_or_event_magnitude_sums": true,
+  "zero_iqr_not_fabricated": true,
+  "weather_network": false,
+  "method": "Independent Pandas reconciliation of verified Silver folder"
+}

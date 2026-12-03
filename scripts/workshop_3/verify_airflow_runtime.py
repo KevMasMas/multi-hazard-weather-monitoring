@@ -47,8 +47,8 @@ def main():
         if not path.is_relative_to(EVIDENCE.resolve()):raise ValueError('Resume receipt outside runtime evidence')
     try:
         if args.stage=='historical':
-            expected={'weather_bronze_ingestion':{'publish_bronze','verify_text_coverage','trigger_silver'},
-                      'weather_silver_processing':{'validate_manifest_path','wait_for_exact_bronze','load_and_export','publish_narrative'}}
+            expected={'weather_bronze_ingestion':{'publish_bronze','trigger_silver'},
+                      'weather_silver_processing':{'validate_manifest_path','wait_for_exact_bronze','load_and_export'}}
             for dag,ids in expected.items():
                 actual={t['task_id'] for t in api('/dags/'+dag+'/tasks')['tasks']}
                 if not ids.issubset(actual):raise ValueError('Updated DAG is not loaded: '+dag)
@@ -58,21 +58,6 @@ def main():
                 runpy.run_path(str(ROOT/'scripts/workshop_2/run_airflow_verification.py'),run_name='__main__')
             proof=json.loads(path.read_text(encoding='utf-8'))
             for run in proof['runs']:
-                bronze=ROOT/run['output']['bronze_path']
-                payload=json.loads(bronze.read_text(encoding='utf-8'))
-                run['bronze_quality_profile']=payload['quality_profile']
-                task='/dags/weather_silver_processing/dagRuns/'+quote(run['silver_run_id'],safe='')+'/taskInstances/publish_narrative/xcomEntries/return_value'
-                try:
-                    value=api(task)['value']
-                except HTTPError as error:
-                    # A successful GHCN task returns None: Airflow stores no XCom.
-                    # That is source-specific non-applicability, not task failure.
-                    if error.code!=404 or not run['partition'].startswith('USW'):raise
-                    value=None
-                if isinstance(value,str):
-                    try:value=json.loads(value)
-                    except json.JSONDecodeError:pass
-                run['narrative_output']=value
                 for layer,dag in [('bronze','weather_bronze_ingestion'),('silver','weather_silver_processing')]:
                     assert expected[dag].issubset({t['task_id'] for t in run[layer]['tasks']})
                     assert all(t['state']=='success' for t in run[layer]['tasks'])
